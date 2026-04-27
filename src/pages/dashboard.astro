@@ -1,0 +1,1195 @@
+---
+import Layout from '../layouts/Layout.astro';
+import MascotLogo from '../components/MascotLogo.astro';
+import ProfileDropdown from '../components/ProfileDropdown.astro';
+
+// Local asset paths
+const wordmarkUrl        = '/assets/ui/wordmark.svg';
+const bellIconUrl        = '/assets/icons/bell.svg';
+const userAvatarUrl      = '/assets/ui/user-avatar.png';
+const homeIconUrl        = '/assets/icons/nav-home.svg';
+const exploreIconUrl     = '/assets/icons/nav-explore.svg';
+const jobsIconUrl        = '/assets/icons/nav-jobs.svg';
+const chatsIconUrl       = '/assets/icons/nav-chats.svg';
+const profileIconUrl     = '/assets/icons/nav-profile.svg';
+const postJobArrowUrl    = '/assets/icons/post-job-arrow.svg';
+const collapseArrowUrl   = '/assets/icons/collapse-arrow.svg';
+const filterIconUrl      = '/assets/icons/filter.svg';
+const heartIconUrl       = '/assets/icons/heart.svg';
+const candidatePhotoUrl  = '/assets/ui/candidate-photo.jpg';
+const candidateAvatarUrl = '/assets/ui/candidate-avatar.png';
+const eyeIconUrl         = '/assets/icons/eye.svg';
+const mdiWorkUrl         = '/assets/icons/mdi-work.svg';
+const rejectIconUrl      = '/assets/icons/btn-reject.svg';
+const chatIconUrl        = '/assets/icons/btn-chat.svg';
+const acceptIconUrl      = '/assets/icons/btn-accept.svg';
+const swipeArrowUrl      = '/assets/icons/swipe-arrow.svg';
+---
+
+<Layout title="People — WorkGlobal">
+  <div class="app">
+
+    <!-- ═══════════════════════ HEADER ═══════════════════════ -->
+    <header class="header">
+      <div class="header-left">
+        <MascotLogo size="sm" />
+        <div style="padding-top: 8px;">
+          <img src={wordmarkUrl} alt="workglobal" class="wordmark" />
+        </div>
+      </div>
+      <div class="header-right">
+        <img src={bellIconUrl} alt="Notifications" class="header-icon" />
+        <div id="profile-avatar-btn" style="cursor:pointer; width:40px; height:40px; border-radius:50%; overflow:hidden;">
+          <img src={userAvatarUrl} alt="User avatar" class="user-avatar" />
+        </div>
+      </div>
+    </header>
+
+    <!-- ═══════════════════════ BODY ═══════════════════════ -->
+    <div class="body">
+
+      <!-- ─────────── SIDEBAR ─────────── -->
+      <aside class="sidebar">
+        <nav class="nav-list">
+          <a href="#" class="nav-item active">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+            </svg>
+            <span class="nav-label">Home</span>
+          </a>
+          <a href="#" class="nav-item">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="10"/>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+            </svg>
+            <span class="nav-label">Explore</span>
+          </a>
+          <a href="/jobs" class="nav-item">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+              <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+            </svg>
+            <span class="nav-label">Jobs</span>
+          </a>
+          <a href="/chats" class="nav-item">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span class="nav-label">Chats</span>
+          </a>
+          <a href="#" class="nav-item">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span class="nav-label">Profile</span>
+          </a>
+        </nav>
+
+        <!-- Promo block -->
+        <div class="promo-block">
+          <div class="promo-texts">
+            <p class="promo-eyebrow">HIRING FASTER</p>
+            <p class="promo-headline">Find Your Best Match Today</p>
+            <p class="promo-body">Post a job and let the right candidates come to you.</p>
+          </div>
+          <button class="post-job-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+            Post a Job
+          </button>
+        </div>
+
+        <!-- Collapse arrow -->
+        <button class="collapse-btn" aria-label="Collapse sidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+      </aside>
+
+      <!-- ─────────── MAIN CONTENT ─────────── -->
+      <main class="main">
+
+        <!-- Title bar -->
+        <div class="title-bar">
+          <h1 class="page-title">People</h1>
+          <div class="title-actions">
+            <button class="action-icon-btn" aria-label="Filter">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/>
+              </svg>
+            </button>
+            <button class="action-icon-btn heart-btn" id="heart-btn" aria-label="Liked Candidates">
+              <svg id="heart-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- People card -->
+        <div class="people-card">
+
+          <!-- ───── LEFT PHOTO PANEL ───── -->
+          <div class="photo-panel" style={`background-image: url('${candidatePhotoUrl}')`}>
+            <!-- top gradient for legibility -->
+            <div class="photo-top-gradient"></div>
+            <!-- bottom content overlay -->
+            <div class="photo-bottom">
+              <div class="photo-info">
+                <div class="candidate-name-row">
+                  <span class="candidate-name">Bella Black</span>
+                  <span class="candidate-age">, 24</span>
+                </div>
+                <div class="candidate-location">
+                  <img src="https://flagcdn.com/w20/us.png" alt="US flag" width="18" height="13" style="border-radius: 2px;" />
+                  <span>Michigan, USA</span>
+                </div>
+              </div>
+
+              <!-- Like button -->
+              <button class="like-btn" aria-label="Like">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#BD2835" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+              </button>
+
+              <!-- Tags -->
+              <div class="photo-tags">
+                <span class="tag tag-match">94% Match</span>
+                <span class="tag tag-grey">Product Designer</span>
+                <span class="tag tag-grey">4+ yrs experience</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ───── RIGHT DETAIL PANEL ───── -->
+          <div class="detail-panel">
+            <div class="dp-scroll">
+
+              <!-- ── Profile header ── -->
+              <div class="dp-profile-header">
+                <div class="dp-profile-top">
+                  <img src="https://www.figma.com/api/mcp/asset/cf62f5e4-907b-444f-8339-8e97128187b9" alt="Bella Black" class="dp-avatar" width="64" height="64" />
+                  <div class="dp-profile-meta">
+                    <p class="dp-name">Bella Black</p>
+                    <p class="dp-title">Product Designer</p>
+                  </div>
+                </div>
+                <div class="dp-contact">
+                  <div class="dp-contact-row">
+                    <img src="https://www.figma.com/api/mcp/asset/1e5560b1-097a-4b45-8770-42ebd8503e6c" alt="" width="16" height="16" />
+                    <span>San Francisco, United States</span>
+                  </div>
+                  <div class="dp-contact-row">
+                    <img src="https://www.figma.com/api/mcp/asset/67c81dac-b156-4592-8b27-ab5000e79e93" alt="" width="16" height="16" />
+                    <span>bellablack@gmail.com</span>
+                  </div>
+                </div>
+                <div class="dp-pills-row">
+                  <div class="dp-pill">
+                    <img src="https://www.figma.com/api/mcp/asset/9de2918b-4fd2-4063-b519-850b110d3c77" alt="" width="18" height="18" />
+                    <span>English (Fluent)</span>
+                  </div>
+                  <div class="dp-pill">
+                    <img src="https://www.figma.com/api/mcp/asset/cacf0609-9a81-42b9-bc3b-6cb63123372e" alt="" width="18" height="18" />
+                    <span>5+ years</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ── Insights ── -->
+              <div class="dp-section">
+                <h3 class="dp-section-title">Insights</h3>
+                <div class="dp-insight-row">
+                  <div class="dp-insight-left">
+                    <img src="https://www.figma.com/api/mcp/asset/31c3b04a-7f15-48aa-9e8c-f22f10908638" alt="" width="18" height="18" />
+                    <span class="dp-insight-label">Verification Status</span>
+                  </div>
+                  <div class="dp-insight-right">
+                    <img src="https://www.figma.com/api/mcp/asset/ae357910-5bf4-4d04-bc39-c6fceb5adf3c" alt="" width="16" height="16" />
+                    <span class="dp-insight-value verified">Verified</span>
+                  </div>
+                </div>
+                <div class="dp-insight-row">
+                  <div class="dp-insight-left">
+                    <img src="https://www.figma.com/api/mcp/asset/19196c3b-eda4-4979-981b-caf0b8ceed5e" alt="" width="18" height="18" />
+                    <span class="dp-insight-label">Profile Visits</span>
+                  </div>
+                  <span class="dp-insight-value">256 views</span>
+                </div>
+                <div class="dp-insight-row">
+                  <div class="dp-insight-left">
+                    <img src="https://www.figma.com/api/mcp/asset/7995ca8a-ef7b-492a-8b53-cca72d870044" alt="" width="18" height="18" />
+                    <span class="dp-insight-label">Joined</span>
+                  </div>
+                  <span class="dp-insight-value">2 years ago</span>
+                </div>
+              </div>
+
+              <!-- ── Professional Summary ── -->
+              <div class="dp-section">
+                <h3 class="dp-section-title">Professional Summary</h3>
+                <p class="dp-body-text dp-justify">
+                  Product Designer with 4+ years of experience designing intuitive, user-centered web and mobile applications across multiple domains. Strong background in user research, information architecture, wireframing, and high-fidelity UI design, with a focus on translating complex requirements into clear, scalable product experiences. Experienced in collaborating closely with product managers, developers, and stakeholders to deliver implementation-ready designs that align business goals with user needs. Passionate about creating accessible, impactful solutions through data-driven and iterative design processes.
+                </p>
+              </div>
+
+              <!-- ── Key Competencies ── -->
+              <div class="dp-section">
+                <h3 class="dp-section-title-sm">Key Competencies</h3>
+                <div class="dp-chips-wrap">
+                  <span class="dp-chip dp-chip-blue">User Experience Design</span>
+                  <span class="dp-chip dp-chip-blue">User Interface Design</span>
+                  <span class="dp-chip dp-chip-blue">Web Design</span>
+                  <span class="dp-chip dp-chip-blue">Mobile App Design</span>
+                  <span class="dp-chip dp-chip-blue">UX Researcher</span>
+                </div>
+              </div>
+
+              <!-- ── Work Experience ── -->
+              <div class="dp-section">
+                <h3 class="dp-section-title-sm">Work Experience</h3>
+                <div class="dp-exp-item dp-border-b">
+                  <img src="https://www.figma.com/api/mcp/asset/03087d1b-1f2d-428a-b896-0cb2ccc60cb4" alt="" class="dp-exp-logo" width="36" height="36" />
+                  <div class="dp-exp-meta">
+                    <p class="dp-exp-company">Wordpress</p>
+                    <p class="dp-exp-role">Product Designer</p>
+                  </div>
+                  <span class="dp-exp-date">May 2018 - Present</span>
+                </div>
+                <div class="dp-exp-item dp-border-b">
+                  <img src="https://www.figma.com/api/mcp/asset/03087d1b-1f2d-428a-b896-0cb2ccc60cb4" alt="" class="dp-exp-logo" width="36" height="36" />
+                  <div class="dp-exp-meta">
+                    <p class="dp-exp-company">Wordpress</p>
+                    <p class="dp-exp-role">Product Designer</p>
+                  </div>
+                  <span class="dp-exp-date">Apr 2016 - May 2018</span>
+                </div>
+                <div class="dp-exp-item">
+                  <img src="https://www.figma.com/api/mcp/asset/03087d1b-1f2d-428a-b896-0cb2ccc60cb4" alt="" class="dp-exp-logo" width="36" height="36" />
+                  <div class="dp-exp-meta">
+                    <p class="dp-exp-company">Wordpress</p>
+                    <p class="dp-exp-role">Product Designer</p>
+                  </div>
+                  <span class="dp-exp-date">Apr 2014 - Apr 2016</span>
+                </div>
+              </div>
+
+              <!-- ── Education ── -->
+              <div class="dp-section">
+                <h3 class="dp-section-title-sm">Education</h3>
+                <div class="dp-exp-item dp-align-start dp-border-b">
+                  <div class="dp-edu-icon">
+                    <img src="https://www.figma.com/api/mcp/asset/89001c1b-e2eb-444b-81da-6fb95733db37" alt="" width="20" height="20" />
+                  </div>
+                  <div class="dp-exp-meta">
+                    <p class="dp-exp-company">Masters in Interaction Design</p>
+                    <p class="dp-exp-role">University of Technology</p>
+                  </div>
+                  <span class="dp-exp-date">May 2018 - Present</span>
+                </div>
+                <div class="dp-exp-item dp-align-start">
+                  <div class="dp-edu-icon">
+                    <img src="https://www.figma.com/api/mcp/asset/89001c1b-e2eb-444b-81da-6fb95733db37" alt="" width="20" height="20" />
+                  </div>
+                  <div class="dp-exp-meta">
+                    <p class="dp-exp-company">Bachelor in Industrial Design</p>
+                    <p class="dp-exp-role">University of Technology</p>
+                  </div>
+                  <span class="dp-exp-date">Apr 2014 - Apr 2016</span>
+                </div>
+              </div>
+
+              <!-- ── Skills ── -->
+              <div class="dp-section">
+                <h3 class="dp-section-title-sm">Skills</h3>
+                <div class="dp-chips-wrap">
+                  <span class="dp-chip dp-chip-green">User Research</span>
+                  <span class="dp-chip dp-chip-green">Prototyping</span>
+                  <span class="dp-chip dp-chip-green">Visualization</span>
+                  <span class="dp-chip dp-chip-green">Figma</span>
+                  <span class="dp-chip dp-chip-green">Time Management</span>
+                  <span class="dp-chip dp-chip-green">Communication</span>
+                  <span class="dp-chip dp-chip-green">Leadership</span>
+                  <span class="dp-chip dp-chip-green">Problem Solving</span>
+                  <span class="dp-chip dp-chip-green">Adobe Suite</span>
+                  <span class="dp-chip dp-chip-green">Microsoft Office</span>
+                </div>
+              </div>
+
+              <!-- ── Achievements ── -->
+              <div class="dp-section">
+                <h3 class="dp-section-title-sm">Achievements</h3>
+                <ul class="dp-bullet-list">
+                  <li>Designed and shipped user-centric web and mobile products.</li>
+                  <li>Collaborated closely with product and engineering teams.</li>
+                  <li>Improved usability through research and iteration.</li>
+                </ul>
+              </div>
+
+              <!-- ── Languages ── -->
+              <div class="dp-section">
+                <h3 class="dp-section-title-sm">Languages</h3>
+                <div class="dp-chips-wrap">
+                  <span class="dp-chip dp-chip-purple">English (Fluent)</span>
+                  <span class="dp-chip dp-chip-purple">German (Beginner)</span>
+                  <span class="dp-chip dp-chip-purple">Urdu (Native)</span>
+                </div>
+              </div>
+
+              <!-- ── Projects ── -->
+              <div class="dp-section">
+                <h3 class="dp-section-title-sm">Projects</h3>
+                <div class="dp-project-item">
+                  <div class="dp-bullet-dot"></div>
+                  <div class="dp-project-body">
+                    <p class="dp-project-title">Modelling of Dam spillway</p>
+                    <p class="dp-project-desc">Prepared a model of Dam spillway and also presented presentation on different types of dams and spillway and their functions.</p>
+                  </div>
+                </div>
+                <div class="dp-project-item">
+                  <div class="dp-bullet-dot"></div>
+                  <div class="dp-project-body">
+                    <p class="dp-project-title">Modelling of Dam spillway</p>
+                    <p class="dp-project-desc">Prepared a model of Dam spillway and also presented presentation on different types of dams and spillway and their functions.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ── Interests ── -->
+              <div class="dp-section">
+                <h3 class="dp-section-title-sm">Interests</h3>
+                <div class="dp-chips-wrap">
+                  <span class="dp-chip dp-chip-blue">Video Gaming</span>
+                  <span class="dp-chip dp-chip-blue">Photography</span>
+                  <span class="dp-chip dp-chip-blue">Music</span>
+                  <span class="dp-chip dp-chip-blue">Badminton</span>
+                </div>
+              </div>
+
+            </div><!-- /dp-scroll -->
+
+            <!-- Bottom action area -->
+            <div class="actions-area">
+              <div class="action-btns">
+                <!-- Reject — left -->
+                <button class="act-btn act-reject" aria-label="Reject">
+                  <img src="https://www.figma.com/api/mcp/asset/7bdf130c-be03-43ab-b1af-6acd2f3381ee" alt="" width="24" height="24" />
+                </button>
+
+                <!-- Chat + Accept — grouped right -->
+                <div class="act-right-group">
+                  <button class="act-btn act-chat" aria-label="Chat">
+                    <img src="https://www.figma.com/api/mcp/asset/e4738243-53f1-4670-bb6d-4c3491d9d948" alt="" width="24" height="24" />
+                  </button>
+                  <button class="act-btn act-accept" aria-label="Accept">
+                    <img src="https://www.figma.com/api/mcp/asset/2b5eb01e-930a-4ab2-ad73-c496ac2327be" alt="" width="24" height="24" />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /detail-panel -->
+        </div><!-- /people-card -->
+      </main>
+    </div><!-- /body -->
+    <ProfileDropdown />
+  </div><!-- /app -->
+</Layout>
+
+<style>
+  /* ── Reset ── */
+  * { box-sizing: border-box; }
+
+  /* ── App shell ── */
+  .app {
+    height: 100vh;
+    min-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #F3F5F7;
+    font-family: 'Urbanist', sans-serif;
+  }
+
+  /* ══════════════ HEADER ══════════════ */
+  .header {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 40px;
+    background: #fff;
+    border-bottom: 1px solid #E5E9EC;
+    box-shadow: 0px 4px 20px -4px rgba(19, 64, 108, 0.1);
+    z-index: 10;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .wordmark {
+    height: 24px;
+    width: 112.5px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 96px;
+    justify-content: flex-end;
+  }
+
+  .header-icon {
+    width: 40px; height: 40px;
+    object-fit: contain;
+    cursor: pointer;
+  }
+
+  .user-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  /* ══════════════ BODY ══════════════ */
+  .body {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    padding: 24px 30px 24px 28px;
+    gap: 20px;
+  }
+
+  /* ══════════════ SIDEBAR ══════════════ */
+  .sidebar {
+    flex: 0 0 195px;
+    background: #053F5C;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 16px;
+    position: relative;
+    overflow: visible;
+  }
+
+  /* Nav list */
+  .nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-radius: 24px;
+    color: #8FA8BC;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 400;
+    width: 100%;
+    transition: color 0.15s, background 0.15s;
+    cursor: pointer;
+  }
+
+  .nav-item:hover:not(.active) { color: rgba(255,255,255,0.8); }
+
+  .nav-item.active {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.18);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0px 4px 16px rgba(0,0,0,0.2);
+  }
+
+  .nav-icon {
+    width: 20px; height: 20px;
+    flex-shrink: 0;
+  }
+
+  .nav-label { white-space: nowrap; z-index: 1; }
+
+  /* Promo block */
+  .promo-block {
+    width: 100%;
+    padding: 16px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.14);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+  }
+
+  .promo-texts {
+    display: flex;
+    flex-direction: column;
+    gap: 4.566px;
+    width: 133.936px;
+  }
+
+  .promo-eyebrow {
+    margin: 0;
+    font-size: 10px;
+    font-weight: 400;
+    color: #CDD1D8;
+    line-height: 1.6;
+  }
+
+  .promo-headline {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.56;
+    letter-spacing: 0.2px;
+  }
+
+  .promo-body {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+    color: #CDD1D8;
+    line-height: 1.6;
+  }
+
+  .post-job-btn {
+    width: 131px;
+    height: 36px;
+    padding: 0 12px;
+    background: #FFA62B;
+    border: none;
+    border-radius: 18px;
+    font-family: 'Urbanist', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    overflow: clip;
+    transition: background 0.15s, transform 0.1s;
+    white-space: nowrap;
+  }
+  .post-job-btn:hover  { background: #f09520; }
+  .post-job-btn:active { transform: scale(0.97); }
+
+  /* Collapse btn */
+  .collapse-btn {
+    position: absolute;
+    top: 52px;
+    right: -14px;
+    width: 28px; height: 28px;
+    background: #fff;
+    border: 1.5px solid #E0E6EC;
+    border-radius: 50%;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #053F5C;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    transition: box-shadow 0.15s, transform 0.15s;
+    z-index: 20;
+  }
+  .collapse-btn:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    transform: scale(1.08);
+  }
+
+  /* ══════════════ MAIN ══════════════ */
+  .main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  /* Title bar */
+  .title-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    flex-shrink: 0;
+  }
+
+  .page-title {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 600;
+    color: #0F1729;
+    line-height: 1;
+  }
+
+  .title-actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  .action-icon-btn {
+    width: 40px; height: 40px;
+    border: 1px solid #E5E9EC;
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .action-icon-btn:hover { background: #EFF6FD; }
+
+  /* ══════════════ PEOPLE CARD ══════════════ */
+  .people-card {
+    flex: 1;
+    display: flex;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(5,63,92,0.1);
+    min-height: 0;
+  }
+
+  /* ── Left photo panel ── */
+  .photo-panel {
+    flex: 0 0 43%;
+    position: relative;
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-color: #1a2a3a;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .photo-top-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(0,0,0,0.4) 0%,
+      transparent 35%,
+      transparent 55%,
+      rgba(0,0,0,0.75) 100%
+    );
+    pointer-events: none;
+  }
+
+  .photo-bottom {
+    position: relative;
+    z-index: 2;
+    padding: 0 24px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .photo-info { display: flex; flex-direction: column; gap: 6px; }
+
+  .candidate-name-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0;
+  }
+
+  .candidate-name {
+    font-size: 24px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .candidate-age {
+    font-size: 24px;
+    font-weight: 400;
+    color: #fff;
+  }
+
+  .candidate-location {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.85);
+  }
+
+  .like-btn {
+    position: absolute;
+    right: 24px;
+    bottom: 84px;
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #BD2835;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .like-btn:hover  { transform: scale(1.08); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
+  .like-btn:active { transform: scale(0.95); }
+
+  .photo-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .tag-match {
+    background: #FAF5FF;
+    color: #9333EA;
+    border: 1px solid #E9D5FF;
+  }
+
+  .tag-grey {
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(4px);
+  }
+
+  /* ══════════════ DETAIL PANEL ══════════════ */
+  .detail-panel {
+    flex: 1;
+    background: #F9FAFB;
+    border-left: 1px solid #E5E9EC;
+    border-top: 1px solid #E5E9EC;
+    border-right: 1px solid #E5E9EC;
+    border-radius: 0 24px 0 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .dp-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 30px 20px 30px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    scrollbar-width: thin;
+    scrollbar-color: #CDD1D8 transparent;
+  }
+  .dp-scroll::-webkit-scrollbar { width: 4px; }
+  .dp-scroll::-webkit-scrollbar-track { background: transparent; }
+  .dp-scroll::-webkit-scrollbar-thumb { background: #CDD1D8; border-radius: 2px; }
+
+  /* ── Profile header ── */
+  .dp-profile-header {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #DDE1E4;
+  }
+
+  .dp-profile-top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .dp-avatar {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .dp-profile-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .dp-name {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: #0F1729;
+    line-height: 1;
+  }
+
+  .dp-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 400;
+    color: #5D646D;
+    line-height: 1;
+  }
+
+  .dp-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .dp-contact-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 14px;
+    color: #5D646D;
+  }
+
+  .dp-pills-row {
+    display: flex;
+    gap: 16px;
+  }
+
+  .dp-pill {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    background: #D4E7F9;
+    border: 1px solid #BADBFB;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 400;
+    color: #053F5C;
+  }
+
+  /* ── Sections ── */
+  .dp-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px 0;
+  }
+
+  .dp-section-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #0F1729;
+  }
+
+  .dp-section-title-sm {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #0F1729;
+  }
+
+  /* ── Insights ── */
+  .dp-insight-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .dp-insight-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dp-insight-label {
+    font-size: 14px;
+    font-weight: 400;
+    color: #3A3E44;
+  }
+
+  .dp-insight-value {
+    font-size: 14px;
+    font-weight: 500;
+    color: #3A3E44;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dp-insight-value.verified { color: #068C38; }
+
+  /* ── Body text ── */
+  .dp-body-text {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+    color: #3A3E44;
+    line-height: 20px;
+  }
+
+  .dp-justify { text-align: justify; }
+
+  /* ── Chips ── */
+  .dp-chips-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .dp-chip {
+    display: inline-flex;
+    align-items: center;
+    height: 24px;
+    padding: 0 8px;
+    border-radius: 16px;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+
+  .dp-chip-blue  { background: #E6F1FD; border-color: #9DC7F3; color: #054B91; }
+  .dp-chip-green { background: #E8FDE9; border-color: #A2D595; color: #068C38; }
+  .dp-chip-purple { background: #FAF5FF; border-color: #E4C7FF; color: #9333EA; }
+
+  /* ── Work Experience / Education ── */
+  .dp-exp-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 16px;
+  }
+
+  .dp-align-start { align-items: flex-start; }
+
+  .dp-border-b { border-bottom: 1px solid #DDE1E4; }
+
+  .dp-exp-logo {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .dp-edu-icon {
+    width: 36px; height: 36px;
+    border-radius: 18px;
+    background: #D4E7F9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .dp-exp-meta {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .dp-exp-company {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+    color: #000;
+    line-height: 20px;
+  }
+
+  .dp-exp-role {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 400;
+    color: #5F6F84;
+    line-height: 16px;
+  }
+
+  .dp-exp-date {
+    font-size: 12px;
+    font-weight: 500;
+    color: #000;
+    white-space: nowrap;
+    text-align: right;
+    line-height: 20px;
+  }
+
+  /* ── Bullet list ── */
+  .dp-bullet-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .dp-bullet-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 400;
+    color: #3A3E44;
+  }
+
+  .dp-bullet-list li::before {
+    content: '';
+    width: 4px; height: 4px;
+    border-radius: 4px;
+    background: #3A3E44;
+    flex-shrink: 0;
+    margin-top: 7px;
+  }
+
+  /* ── Projects ── */
+  .dp-project-item {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .dp-bullet-dot {
+    width: 4px; height: 4px;
+    border-radius: 4px;
+    background: #3A3E44;
+    flex-shrink: 0;
+    margin-top: 7px;
+  }
+
+  .dp-project-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+  }
+
+  .dp-project-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3A3E44;
+    line-height: normal;
+  }
+
+  .dp-project-desc {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 400;
+    color: #3A3E44;
+    line-height: normal;
+  }
+
+  /* Actions area */
+  .actions-area {
+    margin-top: auto;
+    padding: 20px 30px 24px;
+    border-top: 1px solid #E5E9EC;
+    background: #F9FAFB;
+    border-radius: 0 0 24px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .action-btns {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .act-right-group {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .act-btn {
+    width: 64px; height: 64px;
+    border-radius: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.15s, opacity 0.15s;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .act-btn:hover  { transform: scale(1.06); }
+  .act-btn:active { transform: scale(0.94); }
+
+  .act-reject {
+    background: #fff;
+    border: 4px solid #053F5C;
+    box-shadow: inset 0px 4px 8px 0px #053F5C;
+  }
+
+  .act-chat {
+    background: #fff;
+    border: 3px solid #86C5FF;
+    box-shadow: inset 0px 4px 8px 0px #053F5C;
+  }
+
+  .act-accept {
+    background: linear-gradient(137.46deg, #5299DC 16.679%, #065C87 53.075%, #053F5C 89.47%);
+    border: none;
+    box-shadow: none;
+  }
+
+  /* Heart button active state */
+  .heart-btn.liked svg { stroke: #BD2835; fill: #BD2835; }
+
+  @keyframes heart-pop {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.45); }
+    70%  { transform: scale(0.88); }
+    100% { transform: scale(1); }
+  }
+  .heart-btn.pop svg { animation: heart-pop 0.45s ease forwards; }
+</style>
+
+<script>
+  const heartBtn = document.getElementById('heart-btn');
+  const acceptBtn = document.querySelector('.act-accept');
+
+  function triggerHeartAndNavigate() {
+    if (!heartBtn) return;
+    heartBtn.classList.add('liked', 'pop');
+    heartBtn.addEventListener('animationend', () => {
+      heartBtn.classList.remove('pop');
+      window.location.href = '/liked';
+    }, { once: true });
+  }
+
+  heartBtn?.addEventListener('click', () => {
+    window.location.href = '/liked';
+  });
+
+  acceptBtn?.addEventListener('click', () => {
+    triggerHeartAndNavigate();
+  });
+</script>

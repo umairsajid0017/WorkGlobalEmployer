@@ -1,0 +1,632 @@
+---
+import Layout from '../layouts/Layout.astro';
+import MascotLogo from '../components/MascotLogo.astro';
+import ProfileDropdown from '../components/ProfileDropdown.astro';
+
+const wordmarkUrl   = '/assets/ui/wordmark.svg';
+const userAvatarUrl = '/assets/ui/user-avatar.png';
+
+/* ── Figma assets ── */
+const imgEllipse464  = 'https://www.figma.com/api/mcp/asset/19521a8b-e79e-4a2c-a85a-9c86e14adfdb';
+const imgImg         = 'https://www.figma.com/api/mcp/asset/1976160f-a952-46aa-8a7a-c3c0abace464';
+const imgImg1        = 'https://www.figma.com/api/mcp/asset/97079bb1-1f94-45e3-8496-afc372184a53';
+const imgEllipse465  = 'https://www.figma.com/api/mcp/asset/14dcc6e8-3f9a-47f9-aab7-b2346b8cb710';
+const imgEllipse466  = 'https://www.figma.com/api/mcp/asset/0ac55343-d694-4125-8610-f6516e594380';
+const imgMynauiSearch= 'https://www.figma.com/api/mcp/asset/ecd0996f-136d-4731-9cf0-960153a7abbc';
+const imgVector      = 'https://www.figma.com/api/mcp/asset/ca6d455b-0577-4fe8-a362-c3a150b6b629';
+const imgStar        = 'https://www.figma.com/api/mcp/asset/062419ff-5a13-4cc6-926d-88185d679fb7';
+const imgStar1       = 'https://www.figma.com/api/mcp/asset/3a7ddb88-0650-472d-9879-1db3bb65a20f';
+const imgFePicture   = 'https://www.figma.com/api/mcp/asset/944b2f5d-e7aa-4fad-b492-d637b2350932';
+const imgGroup       = 'https://www.figma.com/api/mcp/asset/7d9cda04-4e54-4c96-ba28-763898b6fe34';
+const imgMic         = 'https://www.figma.com/api/mcp/asset/319a8c80-d469-4e7c-9ce5-0bc3718afbf7';
+
+type Chat = {
+  id: string; name: string; role: string; location: string;
+  lastMsg: string; time: string; unread: number; starred: boolean;
+  archived: boolean; viaJobPost: boolean; online: boolean;
+  tab: string; avatarSrc: string; avatarSrcLg: string; avatarSrcSm: string;
+};
+
+const chats: Chat[] = [
+  { id:'1',  name:'Bella Black',    role:'Product Designer',    location:'San Francisco, United States', lastMsg:'Write new message',                   time:'Just now', unread:0, starred:false, archived:false, viaJobPost:false, online:false, tab:'active',   avatarSrc:imgEllipse464, avatarSrcLg:imgEllipse466, avatarSrcSm:imgEllipse465 },
+  { id:'2',  name:'Sarah Mitchell', role:'UX Researcher',        location:'London, UK',                   lastMsg:"Perfect! I'll send over the final...", time:'2m',       unread:3, starred:false, archived:false, viaJobPost:true,  online:true,  tab:'active',   avatarSrc:imgImg,        avatarSrcLg:imgImg,        avatarSrcSm:imgImg        },
+  { id:'3',  name:'Sarah Mitchell', role:'UX Researcher',        location:'London, UK',                   lastMsg:"Perfect! I'll send over the final...", time:'2m',       unread:0, starred:true,  archived:false, viaJobPost:false, online:true,  tab:'active',   avatarSrc:imgImg1,       avatarSrcLg:imgImg1,       avatarSrcSm:imgImg1       },
+  { id:'4',  name:'Sarah Mitchell', role:'UX Researcher',        location:'London, UK',                   lastMsg:"Perfect! I'll send over the final...", time:'1h',       unread:0, starred:false, archived:false, viaJobPost:false, online:true,  tab:'active',   avatarSrc:imgImg1,       avatarSrcLg:imgImg1,       avatarSrcSm:imgImg1       },
+  { id:'5',  name:'David Thompson', role:'Product Manager',      location:'Toronto, Canada',              lastMsg:"Perfect! I'll send over the final...", time:'1h',       unread:0, starred:false, archived:false, viaJobPost:false, online:true,  tab:'active',   avatarSrc:imgImg1,       avatarSrcLg:imgImg1,       avatarSrcSm:imgImg1       },
+  { id:'6',  name:'David Thompson', role:'Product Manager',      location:'Toronto, Canada',              lastMsg:"Perfect! I'll send over the final...", time:'1h',       unread:0, starred:false, archived:false, viaJobPost:false, online:true,  tab:'active',   avatarSrc:imgImg1,       avatarSrcLg:imgImg1,       avatarSrcSm:imgImg1       },
+  { id:'7',  name:'David Thompson', role:'Product Manager',      location:'Toronto, Canada',              lastMsg:"Perfect! I'll send over the final...", time:'1h',       unread:0, starred:false, archived:false, viaJobPost:false, online:true,  tab:'active',   avatarSrc:imgImg1,       avatarSrcLg:imgImg1,       avatarSrcSm:imgImg1       },
+  { id:'8',  name:'David Thompson', role:'Product Manager',      location:'Toronto, Canada',              lastMsg:"Perfect! I'll send over the final...", time:'1h',       unread:0, starred:false, archived:false, viaJobPost:false, online:true,  tab:'active',   avatarSrc:imgImg1,       avatarSrcLg:imgImg1,       avatarSrcSm:imgImg1       },
+  { id:'9',  name:'Priya Sharma',   role:'Full Stack Developer', location:'Mumbai, India',                lastMsg:'My availability is flexible.',         time:'Fri',      unread:0, starred:false, archived:false, viaJobPost:false, online:false, tab:'requests', avatarSrc:imgImg1,       avatarSrcLg:imgImg1,       avatarSrcSm:imgImg1       },
+  { id:'10', name:'Carlos Mendez',  role:'DevOps Engineer',      location:'Madrid, Spain',                lastMsg:'Excited about this opportunity!',       time:'Thu',      unread:2, starred:false, archived:false, viaJobPost:true,  online:false, tab:'requests', avatarSrc:imgImg1,       avatarSrcLg:imgImg1,       avatarSrcSm:imgImg1       },
+];
+---
+
+<Layout title="Chats — WorkGlobal">
+<div class="app">
+
+  <!-- ═══ HEADER ═══ -->
+  <header class="header">
+    <div class="header-left">
+      <MascotLogo size="sm" />
+      <div style="padding-top:8px">
+        <img src={wordmarkUrl} alt="workglobal" class="wordmark" />
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="hdr-icon-btn" aria-label="Notifications">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+      </button>
+      <div class="user-avatar-wrap" id="profile-avatar-btn" style="cursor:pointer">
+        <img src={userAvatarUrl} alt="User" class="user-avatar" />
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══ BODY ═══ -->
+  <div class="body">
+
+    <!-- ── Sidebar ── -->
+    <aside class="sidebar">
+      <nav class="nav-list">
+        <a href="/dashboard" class="nav-item">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+          <span class="nav-label">Home</span>
+        </a>
+        <a href="#" class="nav-item">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          <span class="nav-label">Explore</span>
+        </a>
+        <a href="/jobs" class="nav-item">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          <span class="nav-label">Jobs</span>
+        </a>
+        <a href="/chats" class="nav-item active">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span class="nav-label">Chats</span>
+        </a>
+        <a href="#" class="nav-item">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span class="nav-label">Profile</span>
+        </a>
+      </nav>
+      <div class="promo-block">
+        <div class="promo-texts">
+          <p class="promo-eyebrow">HIRING FASTER</p>
+          <p class="promo-headline">Find Your Best Match Today</p>
+          <p class="promo-body">Post a job and let the right candidates come to you.</p>
+        </div>
+        <a href="/post-job" class="post-job-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          Post a Job
+        </a>
+      </div>
+      <button class="collapse-btn" aria-label="Collapse sidebar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+    </aside>
+
+    <!-- ── Chats Main ── -->
+    <main class="chats-main">
+
+      <!-- Title row -->
+      <div class="chats-title-row">
+        <h1 class="chats-title">Chats</h1>
+        <button class="chats-search-btn" aria-label="Search">
+          <img src={imgMynauiSearch} alt="Search" width="32" height="32" />
+        </button>
+      </div>
+
+      <!-- Tabs bar -->
+      <div class="tabs-bar">
+        <button class="tab-btn active" data-tab="active">Active</button>
+        <button class="tab-btn" data-tab="requests">Requests</button>
+      </div>
+
+      <!-- Filter chips -->
+      <div class="filter-row" id="filter-row">
+        <div class="filter-chip primary-chip" id="primary-chip-btn">
+          <span id="primary-chip-label">Primary</span>
+          <img src={imgVector} alt="" width="8" height="6" style="transform:rotate(180deg); display:block;" />
+        </div>
+        <button class="filter-chip" id="read-chip">Read</button>
+        <button class="filter-chip active-chip" id="unread-chip">Unread</button>
+
+        <!-- Primary dropdown -->
+        <div class="primary-dropdown hidden" id="primary-dropdown">
+          <div class="pd-item" data-value="all"><span class="pd-radio active"></span><span>All</span></div>
+          <div class="pd-item" data-value="primary"><span class="pd-radio"></span><span>Primary</span></div>
+          <div class="pd-item" data-value="archived"><span class="pd-radio"></span><span>Archived</span></div>
+          <div class="pd-item" data-value="starred"><span class="pd-radio"></span><span>Starred</span></div>
+        </div>
+      </div>
+
+      <!-- Content: list + divider + window -->
+      <div class="chats-content">
+
+        <!-- Chat list -->
+        <div class="chat-list-col" id="chat-list">
+          {chats.map((chat) => (
+            <div
+              class={`chat-item${chat.id === '1' ? ' selected' : ''}${chat.unread > 0 ? ' has-unread' : ''}`}
+              data-id={chat.id}
+              data-tab={chat.tab}
+              data-unread={chat.unread > 0 ? 'true' : 'false'}
+              data-starred={chat.starred ? 'true' : 'false'}
+              data-archived="false"
+            >
+              <div class="ci-av-wrap">
+                <img src={chat.avatarSrc} alt={chat.name} class="ci-av" width="48" height="48" />
+                {chat.online && <span class="ci-online"></span>}
+              </div>
+              <div class="ci-info">
+                <div class="ci-top">
+                  <div class="ci-name-row">
+                    <span class="ci-name">{chat.name}</span>
+                    {chat.viaJobPost && <span class="ci-via">Via Job Post</span>}
+                  </div>
+                  <div class="ci-meta">
+                    {chat.starred && <img src={imgStar} alt="" class="ci-star" width="16" height="16" />}
+                    <span class="ci-time">{chat.time}</span>
+                  </div>
+                </div>
+                <div class="ci-bottom">
+                  <span class="ci-last">{chat.lastMsg}</span>
+                  {chat.unread > 0 && <span class="ci-badge">{chat.unread}</span>}
+                </div>
+              </div>
+              <button class="ci-dots" aria-label="Options">
+                <svg width="4" height="16" viewBox="0 0 4 18" fill="#5D646D"><circle cx="2" cy="2" r="2"/><circle cx="2" cy="9" r="2"/><circle cx="2" cy="16" r="2"/></svg>
+              </button>
+              <div class="ci-dropdown hidden">
+                <button class="cid-opt star-opt">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  Starred
+                </button>
+                <button class="cid-opt archive-opt">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+                  Archive
+                </button>
+                <button class="cid-opt delete-opt">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E53935" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6M9 6V4h6v2"/></svg>
+                  <span style="color:#E53935">Delete</span>
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- Divider -->
+        <div class="chats-divider"></div>
+
+        <!-- Chat window -->
+        <div class="chat-window">
+
+          <!-- Header -->
+          <div class="win-header">
+            <div class="win-hdr-left">
+              <div class="win-hdr-av-wrap">
+                <img src={imgEllipse465} alt="Bella Black" class="win-hdr-av" id="win-hdr-av" width="40" height="40" />
+                <span class="win-hdr-dot hidden" id="win-hdr-dot"></span>
+              </div>
+              <div class="win-hdr-info">
+                <span class="win-hdr-name" id="win-hdr-name">Bella Black</span>
+                <span class="win-hdr-role" id="win-hdr-role">Product Designer</span>
+              </div>
+            </div>
+            <button class="win-star-btn" id="win-star-btn" aria-label="Star">
+              <img src={imgStar1} alt="Star" id="win-star-img" width="24" height="24" />
+            </button>
+          </div>
+
+          <!-- Body -->
+          <div class="win-body" id="win-body">
+            <!-- Empty state -->
+            <div class="win-empty" id="win-empty">
+              <img src={imgEllipse466} alt="" class="win-empty-av" id="win-empty-av" width="64" height="64" />
+              <div class="win-empty-text">
+                <p class="wen-name" id="wen-name">Bella Black</p>
+                <p class="wen-role" id="wen-role">Product Designer</p>
+                <p class="wen-loc"  id="wen-loc">San Francisco, United States</p>
+              </div>
+              <a class="win-view-btn" id="win-view-btn" href="/applicant-detail?tab=under-review&name=Bella+Black">View Profile</a>
+            </div>
+            <!-- Thread -->
+            <div class="win-thread hidden" id="win-thread"></div>
+          </div>
+
+          <!-- Footer -->
+          <div class="win-footer">
+            <div class="win-input-bar">
+              <input type="text" id="msg-input" class="msg-input" placeholder="Write message..." autocomplete="off" />
+              <div class="win-icons">
+                <button class="wib-btn" id="picture-btn" title="Image">
+                  <input type="file" id="image-input" accept="image/*" style="display:none" />
+                  <img src={imgFePicture} alt="" width="24" height="24" />
+                </button>
+                <button class="wib-btn" id="attach-btn" title="Attach">
+                  <input type="file" id="file-input" style="display:none" />
+                  <img src={imgGroup} alt="" width="24" height="24" />
+                </button>
+              </div>
+            </div>
+            <button class="mic-btn" id="mic-btn" title="Voice / Send">
+              <img src={imgMic} alt="Mic" id="mic-img" width="24" height="24" />
+            </button>
+          </div>
+
+        </div><!-- /chat-window -->
+      </div><!-- /chats-content -->
+    </main>
+
+  </div><!-- /body -->
+
+  <ProfileDropdown />
+</div><!-- /app -->
+
+<div class="rec-toast hidden" id="rec-toast">
+  <span class="rec-dot"></span> Recording… release to send
+</div>
+</Layout>
+
+<style>
+* { box-sizing: border-box; }
+.app { height:100vh; min-width:1200px; display:flex; flex-direction:column; overflow:hidden; background:#fff; font-family:'Urbanist',sans-serif; }
+
+/* HEADER */
+.header { flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; padding:12px 40px; background:#fff; border-bottom:1px solid #E5E9EC; box-shadow:0px 4px 20px -4px rgba(19,64,108,0.1); z-index:10; }
+.header-left { display:flex; align-items:center; gap:8px; }
+.wordmark { height:24px; width:112.5px; object-fit:contain; display:block; }
+.header-right { display:flex; align-items:center; gap:16px; }
+.hdr-icon-btn { width:40px; height:40px; border:1px solid #E5E9EC; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; color:#3A3E44; transition:background .15s; }
+.hdr-icon-btn:hover { background:#EFF6FD; }
+.user-avatar-wrap { width:40px; height:40px; border-radius:50%; overflow:hidden; }
+.user-avatar { width:40px; height:40px; object-fit:cover; }
+
+/* BODY */
+.body { flex:1; display:flex; overflow:hidden; padding:24px 30px 24px 28px; gap:20px; }
+
+/* SIDEBAR */
+.sidebar { flex:0 0 195px; background:#053F5C; border-radius:24px; display:flex; flex-direction:column; justify-content:space-between; padding:16px; position:relative; overflow:visible; }
+.nav-list { display:flex; flex-direction:column; gap:8px; width:100%; }
+.nav-item { display:flex; align-items:center; gap:12px; padding:10px 16px; border-radius:24px; color:#8FA8BC; text-decoration:none; font-size:15px; font-weight:400; width:100%; transition:color .15s,background .15s; }
+.nav-item:hover:not(.active) { color:rgba(255,255,255,0.8); }
+.nav-item.active { background:rgba(255,255,255,0.12); backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,0.18); color:#fff; font-weight:600; box-shadow:0 4px 16px rgba(0,0,0,0.2); }
+.nav-icon { width:20px; height:20px; flex-shrink:0; }
+.nav-label { white-space:nowrap; }
+.promo-block { width:100%; padding:16px; border-radius:20px; display:flex; flex-direction:column; gap:16px; background:rgba(255,255,255,0.08); backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,0.14); }
+.promo-texts { display:flex; flex-direction:column; gap:4px; width:133px; }
+.promo-eyebrow { margin:0; font-size:10px; color:#CDD1D8; }
+.promo-headline { margin:0; font-size:20px; font-weight:600; color:#fff; line-height:1.56; }
+.promo-body { margin:0; font-size:14px; color:#CDD1D8; line-height:1.6; }
+.post-job-btn { width:131px; height:36px; padding:0 12px; background:#FFA62B; border:none; border-radius:18px; font-family:'Urbanist',sans-serif; font-size:14px; font-weight:500; color:#fff; cursor:pointer; display:flex; align-items:center; gap:8px; transition:background .15s; text-decoration:none; }
+.post-job-btn:hover { background:#f09520; }
+.collapse-btn { position:absolute; top:52px; right:-14px; width:28px; height:28px; background:#fff; border:1.5px solid #E0E6EC; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; color:#053F5C; box-shadow:0 2px 8px rgba(0,0,0,0.12); z-index:20; }
+
+/* ══ CHATS MAIN ══ */
+.chats-main { flex:1; display:flex; flex-direction:column; gap:0; min-width:0; overflow:hidden; }
+
+.chats-title-row { display:flex; align-items:center; justify-content:space-between; flex-shrink:0; margin-bottom:16px; }
+.chats-title { margin:0; font-size:32px; font-weight:600; color:#0F1729; line-height:normal; }
+.chats-search-btn { background:none; border:none; cursor:pointer; padding:4px; border-radius:50%; display:flex; align-items:center; transition:background .15s; }
+.chats-search-btn:hover { background:#F3F5F7; }
+
+/* Tabs */
+.tabs-bar { flex-shrink:0; display:flex; align-items:center; gap:36px; background:#fff; border-bottom:1px solid #E5E9EC; box-shadow:0px 4px 8px 0px rgba(0,0,0,0.05); margin-bottom:24px; }
+.tab-btn { height:42px; background:none; border:none; border-bottom:2px solid transparent; font-family:'Urbanist',sans-serif; font-size:16px; font-weight:400; color:#8C95A3; cursor:pointer; padding:0 2px; display:flex; align-items:center; white-space:nowrap; transition:color .15s,border-color .15s; margin-bottom:-1px; }
+.tab-btn.active { color:#053F5C; font-weight:600; border-bottom-color:#053F5C; }
+
+/* Filters */
+.filter-row { flex-shrink:0; display:flex; align-items:center; gap:8px; position:relative; margin-bottom:24px; }
+.filter-chip { display:inline-flex; align-items:center; gap:8px; padding:6px 16px; border-radius:18px; font-family:'Urbanist',sans-serif; font-size:14px; font-weight:400; border:1px solid #CDD1D8; background:#fff; color:#0F1729; cursor:pointer; transition:background .15s,border-color .15s,color .15s; white-space:nowrap; }
+.filter-chip:hover:not(.primary-chip) { background:#F3F5F7; }
+.primary-chip { background:#D4E7F9; border-color:#053F5C; color:#053F5C; font-weight:500; }
+.active-chip  { background:#D4E7F9; border-color:#053F5C; color:#053F5C; font-weight:500; }
+
+.primary-dropdown { position:absolute; top:calc(100% + 6px); left:0; z-index:50; background:#fff; border:1px solid #E5E9EC; border-radius:12px; box-shadow:0 8px 24px rgba(5,63,92,0.12); padding:6px 0; min-width:160px; }
+.pd-item { display:flex; align-items:center; gap:10px; padding:10px 16px; cursor:pointer; font-size:14px; color:#0F1729; transition:background .12s; }
+.pd-item:hover { background:#F3F5F7; }
+.pd-radio { width:16px; height:16px; border-radius:50%; border:2px solid #CDD1D8; flex-shrink:0; transition:border-color .15s,background .15s; }
+.pd-radio.active { border-color:#053F5C; background:#053F5C; }
+.hidden { display:none !important; }
+
+/* ══ CONTENT ROW ══ */
+.chats-content { flex:1; display:flex; overflow:hidden; min-height:0; }
+
+/* Chat list */
+.chat-list-col { flex:0 0 380px; display:flex; flex-direction:column; gap:12px; overflow-y:auto; padding-right:2px; scrollbar-width:thin; scrollbar-color:#CDD1D8 transparent; }
+.chat-list-col::-webkit-scrollbar { width:4px; }
+.chat-list-col::-webkit-scrollbar-thumb { background:#CDD1D8; border-radius:2px; }
+
+/* Chat item */
+.chat-item { flex-shrink:0; display:flex; align-items:center; gap:12px; padding:16px; border-radius:16px; background:#fff; border:1px solid #E5E9EC; box-shadow:0px 1px 2px 0px rgba(0,0,0,0.05); cursor:pointer; position:relative; transition:background .15s,border-color .15s; }
+.chat-item:hover:not(.selected) { background:#F3F5F7; }
+.chat-item:hover .ci-time { visibility:hidden; }
+.chat-item:hover .ci-dots  { opacity:1; pointer-events:all; }
+.chat-item.selected { background:#EFF6FD; border:1.5px solid #053F5C; }
+.chat-item.has-unread { background:#EFF6FD; }
+
+.ci-av-wrap { position:relative; flex-shrink:0; }
+.ci-av { width:48px; height:48px; border-radius:50%; object-fit:cover; display:block; }
+.ci-online { position:absolute; bottom:0; right:0; width:13.7px; height:13.7px; background:#068C38; border-radius:50%; border:1.5px solid #fff; }
+
+.ci-info { flex:1; min-width:0; display:flex; flex-direction:column; gap:4px; }
+.ci-top  { display:flex; align-items:center; justify-content:space-between; gap:6px; }
+.ci-name-row { display:flex; align-items:center; gap:8px; min-width:0; overflow:hidden; }
+.ci-name { font-size:16px; font-weight:600; color:#0F1729; line-height:24px; white-space:nowrap; }
+.ci-via  { display:inline-flex; align-items:center; justify-content:center; padding:2px 6px; border-radius:16px; background:#E6F1FD; border:1px solid #8DB7E4; font-size:12px; font-weight:500; color:#054B91; white-space:nowrap; flex-shrink:0; }
+.ci-meta { display:flex; align-items:center; gap:4px; flex-shrink:0; }
+.ci-star { width:16px; height:16px; }
+.ci-time { font-size:12px; color:#5F6F84; line-height:16px; white-space:nowrap; }
+.ci-bottom { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.ci-last  { font-size:14px; color:#B9C0CE; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1; min-width:0; }
+.chat-item.has-unread .ci-last,
+.chat-item.selected   .ci-last { color:#5D646D; }
+.ci-badge { flex-shrink:0; width:16px; height:16px; background:#053F5C; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:600; color:#fff; }
+
+.ci-dots { position:absolute; right:14px; top:50%; transform:translateY(-50%); width:28px; height:28px; background:#E5E9EC; border:none; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; opacity:0; pointer-events:none; transition:opacity .15s,background .15s; z-index:5; }
+.ci-dots:hover { background:#D0D6DD; }
+.ci-dropdown { position:absolute; right:8px; top:calc(100% - 4px); z-index:100; background:#fff; border:1px solid #E5E9EC; border-radius:12px; box-shadow:0 8px 24px rgba(5,63,92,0.14); padding:6px 0; min-width:150px; }
+.cid-opt { display:flex; align-items:center; gap:10px; width:100%; padding:10px 16px; background:none; border:none; font-family:'Urbanist',sans-serif; font-size:14px; color:#0F1729; cursor:pointer; text-align:left; transition:background .12s; }
+.cid-opt:hover { background:#F3F5F7; }
+
+/* Divider */
+.chats-divider { flex:0 0 1px; background:#E5E9EC; align-self:stretch; margin:0 24px; }
+
+/* ══ CHAT WINDOW ══ */
+.chat-window { flex:1; display:flex; flex-direction:column; background:#F9FAFB; border-radius:24px; overflow:hidden; min-width:0; }
+
+.win-header { flex-shrink:0; background:#D4E7F9; border-bottom:1px solid #DDE1E4; border-radius:24px 24px 0 0; padding:24px; display:flex; align-items:center; justify-content:space-between; }
+.win-hdr-left { display:flex; align-items:center; gap:8px; }
+.win-hdr-av-wrap { position:relative; flex-shrink:0; }
+.win-hdr-av  { width:40px; height:40px; border-radius:50%; object-fit:cover; display:block; }
+.win-hdr-dot { position:absolute; bottom:1px; right:1px; width:11px; height:11px; background:#068C38; border-radius:50%; border:2px solid #D4E7F9; }
+.win-hdr-info { display:flex; flex-direction:column; gap:4px; }
+.win-hdr-name { font-size:16px; font-weight:600; color:#0F1729; white-space:nowrap; }
+.win-hdr-role { font-size:12px; color:#5D646D; white-space:nowrap; }
+.win-star-btn { background:none; border:none; cursor:pointer; padding:4px; border-radius:50%; display:flex; align-items:center; justify-content:center; transition:background .15s; }
+.win-star-btn:hover { background:rgba(5,63,92,0.08); }
+
+.win-body { flex:1; overflow-y:auto; display:flex; flex-direction:column; scrollbar-width:thin; scrollbar-color:#CDD1D8 transparent; }
+.win-body::-webkit-scrollbar { width:3px; }
+.win-body::-webkit-scrollbar-thumb { background:#CDD1D8; border-radius:2px; }
+
+/* Empty state */
+.win-empty { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:40px 24px; }
+.win-empty-av { width:64px; height:64px; border-radius:50%; object-fit:cover; }
+.win-empty-text { display:flex; flex-direction:column; gap:4px; align-items:center; }
+.wen-name { margin:0; font-size:20px; font-weight:600; color:#0F1729; text-align:center; }
+.wen-role { margin:0; font-size:16px; color:#5D646D; text-align:center; }
+.wen-loc  { margin:0; font-size:14px; color:#5D646D; text-align:center; }
+.win-view-btn { display:inline-flex; align-items:center; justify-content:center; height:36px; padding:0 30px; background:none; border:2px solid #053F5C; border-radius:22px; font-family:'Urbanist',sans-serif; font-size:14px; font-weight:500; color:#053F5C; text-decoration:none; cursor:pointer; transition:background .15s; }
+.win-view-btn:hover { background:#EFF6FD; }
+
+/* Thread */
+.win-thread { flex:1; display:flex; flex-direction:column; gap:12px; padding:24px; overflow-y:auto; scrollbar-width:thin; scrollbar-color:#CDD1D8 transparent; }
+.win-thread::-webkit-scrollbar { width:3px; }
+.win-thread::-webkit-scrollbar-thumb { background:#CDD1D8; border-radius:2px; }
+.thr-date { text-align:center; font-size:12px; color:#9CA3B0; padding:4px 12px; background:#E5E9EC; border-radius:12px; align-self:center; margin-bottom:4px; }
+.bw { display:flex; flex-direction:column; gap:3px; max-width:65%; }
+.bw.sent { align-self:flex-end; align-items:flex-end; }
+.bw.recv { align-self:flex-start; align-items:flex-start; }
+.bubble { padding:10px 14px; border-radius:16px; font-size:14px; line-height:1.5; }
+.b-sent { background:#053F5C; color:#fff; border-bottom-right-radius:4px; }
+.b-recv { background:#F3F5F7; color:#0F1729; border-bottom-left-radius:4px; }
+.bt { font-size:11px; color:#9CA3B0; padding:0 4px; }
+
+/* Footer */
+.win-footer { flex-shrink:0; padding:12px 24px 24px; display:flex; align-items:center; gap:8px; }
+.win-input-bar { flex:1; display:flex; align-items:center; justify-content:space-between; background:#F1F4F5; border-radius:20px; height:40px; padding:0 16px; gap:8px; }
+.msg-input { flex:1; background:none; border:none; outline:none; font-family:'Urbanist',sans-serif; font-size:14px; color:#0F1729; }
+.msg-input::placeholder { color:#5F6F84; }
+.win-icons { display:flex; align-items:center; gap:8px; }
+.wib-btn { background:none; border:none; cursor:pointer; padding:0; display:flex; align-items:center; justify-content:center; border-radius:50%; width:28px; height:28px; transition:background .15s; }
+.wib-btn:hover { background:#E0E5E8; }
+.mic-btn { flex-shrink:0; width:40px; height:40px; background:#053F5C; border:none; border-radius:20px; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:background .15s; }
+.mic-btn:hover { background:#042f46; }
+.mic-btn.recording { background:#E53935; }
+
+/* Recording toast */
+.rec-toast { position:fixed; bottom:80px; left:50%; transform:translateX(-50%); background:#1F2937; color:#fff; border-radius:24px; padding:10px 20px; display:flex; align-items:center; gap:10px; font-size:14px; font-weight:500; z-index:999; box-shadow:0 4px 16px rgba(0,0,0,0.3); pointer-events:none; }
+.rec-dot { width:10px; height:10px; background:#E53935; border-radius:50%; animation:pulse 1s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+</style>
+
+<script>
+interface Msg { from:string; text:string; time:string; }
+interface CD  { id:string; name:string; role:string; location:string; avSrc:string; avLg:string; avSm:string; online:boolean; tab:string; unread:number; starred:boolean; archived:boolean; msgs:Msg[]; }
+
+const iE464 = 'https://www.figma.com/api/mcp/asset/19521a8b-e79e-4a2c-a85a-9c86e14adfdb';
+const iImg  = 'https://www.figma.com/api/mcp/asset/1976160f-a952-46aa-8a7a-c3c0abace464';
+const iImg1 = 'https://www.figma.com/api/mcp/asset/97079bb1-1f94-45e3-8496-afc372184a53';
+const iE465 = 'https://www.figma.com/api/mcp/asset/14dcc6e8-3f9a-47f9-aab7-b2346b8cb710';
+const iE466 = 'https://www.figma.com/api/mcp/asset/0ac55343-d694-4125-8610-f6516e594380';
+const iStarY= 'https://www.figma.com/api/mcp/asset/062419ff-5a13-4cc6-926d-88185d679fb7';
+const iStar0= 'https://www.figma.com/api/mcp/asset/3a7ddb88-0650-472d-9879-1db3bb65a20f';
+
+const S: Record<string,CD> = {
+  '1': {id:'1', name:'Bella Black',    role:'Product Designer',    location:'San Francisco, United States', avSrc:iE464, avLg:iE466, avSm:iE465, online:false, tab:'active',   unread:0, starred:false, archived:false, msgs:[]},
+  '2': {id:'2', name:'Sarah Mitchell', role:'UX Researcher',        location:'London, UK',                   avSrc:iImg,  avLg:iImg,  avSm:iImg,  online:true,  tab:'active',   unread:3, starred:false, archived:false, msgs:[]},
+  '3': {id:'3', name:'Sarah Mitchell', role:'UX Researcher',        location:'London, UK',                   avSrc:iImg1, avLg:iImg1, avSm:iImg1, online:true,  tab:'active',   unread:0, starred:true,  archived:false, msgs:[]},
+  '4': {id:'4', name:'Sarah Mitchell', role:'UX Researcher',        location:'London, UK',                   avSrc:iImg1, avLg:iImg1, avSm:iImg1, online:true,  tab:'active',   unread:0, starred:false, archived:false, msgs:[]},
+  '5': {id:'5', name:'David Thompson', role:'Product Manager',      location:'Toronto, Canada',              avSrc:iImg1, avLg:iImg1, avSm:iImg1, online:true,  tab:'active',   unread:0, starred:false, archived:false, msgs:[]},
+  '6': {id:'6', name:'David Thompson', role:'Product Manager',      location:'Toronto, Canada',              avSrc:iImg1, avLg:iImg1, avSm:iImg1, online:true,  tab:'active',   unread:0, starred:false, archived:false, msgs:[]},
+  '7': {id:'7', name:'David Thompson', role:'Product Manager',      location:'Toronto, Canada',              avSrc:iImg1, avLg:iImg1, avSm:iImg1, online:true,  tab:'active',   unread:0, starred:false, archived:false, msgs:[]},
+  '8': {id:'8', name:'David Thompson', role:'Product Manager',      location:'Toronto, Canada',              avSrc:iImg1, avLg:iImg1, avSm:iImg1, online:true,  tab:'active',   unread:0, starred:false, archived:false, msgs:[]},
+  '9': {id:'9', name:'Priya Sharma',   role:'Full Stack Developer', location:'Mumbai, India',                avSrc:iImg1, avLg:iImg1, avSm:iImg1, online:false, tab:'requests', unread:0, starred:false, archived:false, msgs:[
+    {from:'them', text:"Hi! I saw your Full Stack Developer posting and I'm very interested.", time:'10:00 AM'},
+    {from:'me',   text:'Hi Priya! Your profile looks impressive, thanks for reaching out.',   time:'10:05 AM'},
+    {from:'them', text:"Thank you! I have 5 years experience in React and Node.js.",          time:'10:07 AM'},
+    {from:'me',   text:"Would you be free for a video call this week?",                       time:'10:15 AM'},
+    {from:'them', text:'Absolutely! My availability is flexible.',                            time:'10:16 AM'},
+  ]},
+  '10':{id:'10',name:'Carlos Mendez',  role:'DevOps Engineer',      location:'Madrid, Spain',                avSrc:iImg1, avLg:iImg1, avSm:iImg1, online:false, tab:'requests', unread:2, starred:false, archived:false, msgs:[
+    {from:'them', text:'Hello! I came across your DevOps Engineer position.',   time:'2:30 PM'},
+    {from:'them', text:"I've worked with Kubernetes, Terraform and AWS for 4 years.", time:'2:31 PM'},
+  ]},
+};
+
+let curTab='active', selId='1', primFilter='all', rdFilter:'all'|'read'|'unread'='all';
+let mr:MediaRecorder|null=null, isRec=false;
+
+const CL   = document.getElementById('chat-list')!;
+const tabs = document.querySelectorAll<HTMLButtonElement>('.tab-btn');
+const pChip= document.getElementById('primary-chip-btn')!;
+const pDrop= document.getElementById('primary-dropdown')!;
+const pLbl = document.getElementById('primary-chip-label')!;
+const rdCh = document.getElementById('read-chip')!;
+const unCh = document.getElementById('unread-chip')!;
+const hAv  = document.getElementById('win-hdr-av')  as HTMLImageElement;
+const hDot = document.getElementById('win-hdr-dot')!;
+const hName= document.getElementById('win-hdr-name')!;
+const hRole= document.getElementById('win-hdr-role')!;
+const sSBtn= document.getElementById('win-star-btn')!;
+const sSImg= document.getElementById('win-star-img') as HTMLImageElement;
+const wEmp = document.getElementById('win-empty')!;
+const wThr = document.getElementById('win-thread')!;
+const eAv  = document.getElementById('win-empty-av') as HTMLImageElement;
+const eNm  = document.getElementById('wen-name')!;
+const eRl  = document.getElementById('wen-role')!;
+const eLc  = document.getElementById('wen-loc')!;
+const vBtn = document.getElementById('win-view-btn') as HTMLAnchorElement;
+const wBdy = document.getElementById('win-body')!;
+const mIn  = document.getElementById('msg-input')   as HTMLInputElement;
+const micB = document.getElementById('mic-btn')!;
+const picB = document.getElementById('picture-btn')!;
+const attB = document.getElementById('attach-btn')!;
+const fIn  = document.getElementById('file-input')  as HTMLInputElement;
+const iIn  = document.getElementById('image-input') as HTMLInputElement;
+const rT   = document.getElementById('rec-toast')!;
+
+function ts(){return new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});}
+
+function vis(c:CD){
+  if(c.tab!==curTab) return false;
+  if(c.archived && primFilter!=='archived') return false;
+  if(primFilter==='archived' && !c.archived) return false;
+  if(primFilter==='starred'  && !c.starred)  return false;
+  if(rdFilter==='read'   &&  c.unread>0) return false;
+  if(rdFilter==='unread' && !c.unread)   return false;
+  return true;
+}
+
+function refresh(){
+  CL.querySelectorAll<HTMLElement>('.chat-item').forEach(el=>{
+    const c=S[el.dataset.id!];
+    el.style.display=(!c||!vis(c))?'none':'flex';
+  });
+}
+
+function select(id:string){
+  const c=S[id]; if(!c) return;
+  selId=id; c.unread=0;
+  CL.querySelectorAll<HTMLElement>('.chat-item').forEach(el=>{
+    el.classList.toggle('selected',el.dataset.id===id);
+    if(el.dataset.id===id) el.classList.remove('has-unread');
+  });
+  hAv.src=c.avSm; hAv.alt=c.name;
+  hName.textContent=c.name; hRole.textContent=c.role;
+  if(c.online) hDot.classList.remove('hidden'); else hDot.classList.add('hidden');
+  sSImg.src=c.starred?iStarY:iStar0;
+  sSBtn.classList.toggle('starred',c.starred);
+  eAv.src=c.avLg; eAv.alt=c.name;
+  eNm.textContent=c.name; eRl.textContent=c.role; eLc.textContent=c.location;
+  vBtn.href=`/applicant-detail?tab=under-review&name=${encodeURIComponent(c.name)}`;
+  renderBody(c); refresh();
+}
+
+function renderBody(c:CD){
+  wThr.innerHTML='';
+  if(!c.msgs.length){ wEmp.classList.remove('hidden'); wThr.classList.add('hidden'); return; }
+  wEmp.classList.add('hidden'); wThr.classList.remove('hidden');
+  const dl=document.createElement('div'); dl.className='thr-date'; dl.textContent='Today'; wThr.appendChild(dl);
+  c.msgs.forEach(m=>{
+    const w=document.createElement('div'); w.className=`bw ${m.from==='me'?'sent':'recv'}`;
+    const b=document.createElement('div'); b.className=`bubble ${m.from==='me'?'b-sent':'b-recv'}`; b.textContent=m.text;
+    const t=document.createElement('span'); t.className='bt'; t.textContent=m.time;
+    w.appendChild(b); w.appendChild(t); wThr.appendChild(w);
+  });
+  setTimeout(()=>{ wBdy.scrollTop=wBdy.scrollHeight; },30);
+}
+
+function send(txt:string){
+  if(!txt.trim()) return;
+  const c=S[selId]; if(!c) return;
+  c.msgs.push({from:'me',text:txt.trim(),time:ts()});
+  renderBody(c); mIn.value='';
+  const el=CL.querySelector<HTMLElement>(`.chat-item[data-id="${selId}"] .ci-last`);
+  if(el) el.textContent=txt.trim();
+}
+
+tabs.forEach(b=>b.addEventListener('click',()=>{
+  tabs.forEach(x=>x.classList.remove('active')); b.classList.add('active');
+  curTab=b.dataset.tab!; refresh();
+  const f=CL.querySelector<HTMLElement>('.chat-item:not([style*="none"])');
+  if(f) select(f.dataset.id!);
+}));
+
+CL.addEventListener('click',e=>{
+  const tgt=e.target as HTMLElement;
+  const item=tgt.closest<HTMLElement>('.chat-item'); if(!item) return;
+  CL.querySelectorAll('.ci-dropdown').forEach(d=>d.classList.add('hidden'));
+  if(tgt.closest('.ci-dots')){ e.stopPropagation(); item.querySelector<HTMLElement>('.ci-dropdown')!.classList.toggle('hidden'); return; }
+  if(tgt.closest('.star-opt')){
+    e.stopPropagation();
+    const id=item.dataset.id!; S[id].starred=!S[id].starred;
+    const si=item.querySelector<HTMLImageElement>('.ci-star');
+    if(S[id].starred){
+      if(!si){ const img=document.createElement('img'); img.src=iStarY; img.alt=''; img.className='ci-star'; img.width=16; img.height=16; item.querySelector('.ci-meta')!.prepend(img); }
+    } else { si?.remove(); }
+    if(id===selId){ sSImg.src=S[id].starred?iStarY:iStar0; sSBtn.classList.toggle('starred',S[id].starred); }
+    item.querySelector('.ci-dropdown')!.classList.add('hidden');
+    if(primFilter==='starred') refresh(); return;
+  }
+  if(tgt.closest('.archive-opt')){ e.stopPropagation(); S[item.dataset.id!].archived=!S[item.dataset.id!].archived; item.querySelector('.ci-dropdown')!.classList.add('hidden'); refresh(); return; }
+  if(tgt.closest('.delete-opt')){ e.stopPropagation(); item.style.display='none'; delete S[item.dataset.id!]; return; }
+  select(item.dataset.id!);
+});
+
+document.addEventListener('click',e=>{
+  if(!(e.target as HTMLElement).closest('.chat-item')) CL.querySelectorAll('.ci-dropdown').forEach(d=>d.classList.add('hidden'));
+  if(!(e.target as HTMLElement).closest('#primary-chip-btn') && !(e.target as HTMLElement).closest('#primary-dropdown')) pDrop.classList.add('hidden');
+});
+
+pChip.addEventListener('click',e=>{ e.stopPropagation(); pDrop.classList.toggle('hidden'); });
+pDrop.querySelectorAll<HTMLElement>('.pd-item').forEach(it=>it.addEventListener('click',()=>{
+  primFilter=it.dataset.value!;
+  pDrop.querySelectorAll('.pd-radio').forEach(r=>r.classList.remove('active'));
+  it.querySelector('.pd-radio')!.classList.add('active');
+  pLbl.textContent=it.dataset.value==='all'?'Primary':it.querySelector('span:last-child')!.textContent!;
+  pDrop.classList.add('hidden'); refresh();
+}));
+
+rdCh.addEventListener('click',()=>{ rdFilter=rdFilter==='read'?'all':'read'; rdCh.classList.toggle('active-chip',rdFilter==='read'); unCh.classList.remove('active-chip'); refresh(); });
+unCh.addEventListener('click',()=>{ rdFilter=rdFilter==='unread'?'all':'unread'; unCh.classList.toggle('active-chip',rdFilter==='unread'); rdCh.classList.remove('active-chip'); refresh(); });
+
+sSBtn.addEventListener('click',()=>{ const c=S[selId]; if(!c) return; c.starred=!c.starred; sSImg.src=c.starred?iStarY:iStar0; sSBtn.classList.toggle('starred',c.starred); });
+
+mIn.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); send(mIn.value); } });
+micB.addEventListener('click',()=>{ if(mIn.value.trim()){ send(mIn.value); return; } });
+micB.addEventListener('mousedown',async()=>{
+  if(mIn.value.trim()) return;
+  try {
+    const st=await navigator.mediaDevices.getUserMedia({audio:true});
+    const ch:BlobPart[]=[]; mr=new MediaRecorder(st);
+    mr.ondataavailable=e=>ch.push(e.data);
+    mr.onstop=()=>{ st.getTracks().forEach(t=>t.stop()); if(ch.length) send('🎙️ Voice message'); };
+    mr.start(); isRec=true; micB.classList.add('recording'); rT.classList.remove('hidden');
+  } catch { send('🎙️ [Mic denied]'); }
+});
+function stopRec(){ if(isRec&&mr){ mr.stop(); isRec=false; micB.classList.remove('recording'); rT.classList.add('hidden'); } }
+micB.addEventListener('mouseup',stopRec);
+micB.addEventListener('mouseleave',stopRec);
+
+picB.addEventListener('click',e=>{ e.stopPropagation(); iIn.click(); });
+iIn.addEventListener('change',()=>{ if(iIn.files?.[0]){ send(`📷 ${iIn.files[0].name}`); iIn.value=''; } });
+attB.addEventListener('click',e=>{ e.stopPropagation(); fIn.click(); });
+fIn.addEventListener('change',()=>{ if(fIn.files?.[0]){ send(`📎 ${fIn.files[0].name}`); fIn.value=''; } });
+
+refresh(); select('1');
+</script>

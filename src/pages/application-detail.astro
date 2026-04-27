@@ -1,0 +1,684 @@
+---
+import Layout from '../layouts/Layout.astro';
+import MascotLogo from '../components/MascotLogo.astro';
+import ProfileDropdown from '../components/ProfileDropdown.astro';
+
+const wordmarkUrl   = '/assets/ui/wordmark.svg';
+const userAvatarUrl = '/assets/ui/user-avatar.png';
+
+/* ── Figma assets (node 52513-7464) ── */
+const backArrowIcon       = 'https://www.figma.com/api/mcp/asset/0c421f85-0ee7-4f82-b1bc-ee8aef6e056b'; // Frame1 back arrow
+const notifFrame          = 'https://www.figma.com/api/mcp/asset/49a8c9b3-da59-4cfc-bff7-2c6b5b1c037f';
+const userAvatar2         = 'https://www.figma.com/api/mcp/asset/86588f44-ce6e-48ab-80d5-2ca90d5ed411';
+const downloadArrowIcon   = 'https://www.figma.com/api/mcp/asset/1f474698-a99e-4050-958d-f8c6af773f32'; // Vector10 – CV download arrow
+const cvResumeImg         = 'https://www.figma.com/api/mcp/asset/0b2a7c98-7900-45b3-bd15-259cf82dbb5d'; // image18 – resume
+const videoThumbImg       = 'https://www.figma.com/api/mcp/asset/922b1a84-6fd9-4bb6-86f3-db7c4228d47b'; // Frame427319393
+const videoMicIcon        = 'https://www.figma.com/api/mcp/asset/cbc68dd8-fd79-48ab-aea8-ee89b52af823'; // IconFrame mic
+const videoPlayIcon       = 'https://www.figma.com/api/mcp/asset/37041878-697e-4b9b-9565-cf7bbd5f7cba'; // MobileMainController
+const videoCamIcon        = 'https://www.figma.com/api/mcp/asset/c28290f2-df58-4fff-be20-2e3794d16d8b'; // IconFrame1 cam
+const rejectIcon          = 'https://www.figma.com/api/mcp/asset/5a78466a-e434-47c8-8163-a5b59d780188'; // Frame2 X
+const downloadBtnIcon     = 'https://www.figma.com/api/mcp/asset/63fdd5ef-00f9-4619-8726-f2ec06f56965'; // ic:round-download
+const acceptIconBtn       = 'https://www.figma.com/api/mcp/asset/eb346325-6251-4912-93ec-2cf4f34caee8'; // Frame accept checkmark
+---
+
+<Layout title="Application — WorkGlobal">
+<div class="app">
+
+  <!-- ═══ HEADER ═══ -->
+  <header class="header">
+    <div class="header-left">
+      <MascotLogo size="sm" />
+      <div style="padding-top:8px">
+        <img src={wordmarkUrl} alt="workglobal" class="wordmark" />
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="hdr-notif">
+        <img src={notifFrame} alt="" width="40" height="40" />
+      </div>
+      <div class="user-avatar-wrap" id="profile-avatar-btn" style="cursor:pointer">
+        <img src={userAvatar2} alt="User" class="user-avatar" />
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══ PAGE ═══ -->
+  <div class="page-wrap">
+
+    <!-- Title row -->
+    <div class="page-title-row">
+      <a href="/applicant-detail" class="back-btn" id="back-btn" aria-label="Back">
+        <img src={backArrowIcon} alt="back" width="11" height="20" />
+      </a>
+      <h1 class="page-heading" id="page-heading">Bella Black's Application</h1>
+    </div>
+
+    <!-- ═══ Main content ═══ -->
+    <div class="main-content" id="printable-area">
+
+      <!-- ── Left column ── -->
+      <div class="col-left">
+
+        <!-- Cover Letter -->
+        <div class="cover-letter-card">
+          <h2 class="card-title">Cover Letter</h2>
+          <div class="cover-letter-body">
+            <p><strong>Job Title: Product Designer</strong></p>
+            <p>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa mi. Aliquam in hendrerit urna. Pellentesque sit amet sapien fringilla, mattis ligula consectetur, ultrices mauris. Maecenas vitae mattis tellus. Nullam quis imperdiet augue. Vestibulum auctor ornare leo, non suscipit magna interdum eu. Curabitur pellentesque nibh nibh, at maximus ante fermentum sit amet. Pellentesque commodo lacus at sodales sodales. Quisque sagittis orci ut diam condimentum, vel euismod erat placerat. In iaculis arcu eros, eget tempus orci facilisis id. Praesent lorem orci, mattis non efficitur id, ultricies vel nibh. Sed volutpat lacus vitae gravida viverra. Fusce vel tempor elit. Proin tempus, magna id scelerisque vestibulum, nulla ex pharetra sapien, tempor posuere massa neque nec felis. Aliquam sem ipsum, vehicula ac tortor vel, egestas ulla.
+            </p>
+            <p>Yours truly,</p>
+            <p>XYZ</p>
+          </div>
+        </div>
+
+        <!-- CV heading + download -->
+        <div class="cv-header-row">
+          <h2 class="section-heading">CV</h2>
+          <button class="download-btn" id="btn-download-cv" aria-label="Download CV">
+            <img src={downloadArrowIcon} alt="" width="10" height="12" />
+            <span>Download</span>
+          </button>
+        </div>
+
+        <!-- CV preview -->
+        <div class="cv-preview">
+          <img src={cvResumeImg} alt="CV Resume" class="cv-img" id="cv-img" />
+        </div>
+
+      </div>
+
+      <!-- ── Right column: Screening Q&A ── -->
+      <div class="col-right">
+        <h2 class="section-heading">Screening Q/A</h2>
+
+        <!-- Eligibility -->
+        <div class="qa-card">
+          <h3 class="qa-category">Eligibility</h3>
+          <p class="qa-question">Are you legally eligible to work or study in the target country?</p>
+          <div class="qa-answer-box">Yes</div>
+        </div>
+
+        <!-- Background -->
+        <div class="qa-card">
+          <h3 class="qa-category">Background</h3>
+          <p class="qa-question">What is your highest level of education completed?</p>
+          <div class="qa-answer-box">Bachelors</div>
+        </div>
+
+        <!-- Skills -->
+        <div class="qa-card">
+          <h3 class="qa-category">Skills</h3>
+          <p class="qa-question">Which skills do you currently have?</p>
+          <div class="qa-chips-wrap">
+            <span class="qa-chip">Python</span>
+            <span class="qa-chip">Research</span>
+            <span class="qa-chip">R Language</span>
+          </div>
+        </div>
+
+        <!-- Motivation -->
+        <div class="qa-card">
+          <h3 class="qa-category">Motivation</h3>
+          <p class="qa-question">Why are you applying for this opportunity?</p>
+          <div class="qa-textarea-box">
+            <div class="qa-textarea-text">
+              Hello Team, I'm excited to apply for the Product Designer role. With 5 years of experience in user-centered design. I'm excited to apply for the Product Designer role. With 5 years of experience in user-centered design
+            </div>
+            <div class="qa-textarea-footer">
+              <span class="qa-char-count">450/500</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Availability -->
+        <div class="qa-card">
+          <h3 class="qa-category">Availability</h3>
+          <p class="qa-question">When can you start?</p>
+          <div class="qa-answer-box">01/27/2026</div>
+        </div>
+      </div>
+
+    </div><!-- /main-content -->
+
+    <!-- ═══ Interview Response ═══ -->
+    <div class="interview-section">
+      <h2 class="section-heading">Interview Response</h2>
+      <div class="video-player">
+        <!-- Background video frame -->
+        <img src={videoThumbImg} alt="" class="video-bg" />
+        <div class="video-gradient"></div>
+
+        <!-- Controls -->
+        <div class="video-controls">
+          <button class="video-ctrl-btn" aria-label="Microphone">
+            <img src={videoMicIcon} alt="" width="32" height="32" />
+          </button>
+          <button class="video-play-btn" id="btn-video-play" aria-label="Play/Pause">
+            <img src={videoPlayIcon} alt="" width="96" height="96" />
+          </button>
+          <button class="video-ctrl-btn" aria-label="Camera">
+            <img src={videoCamIcon} alt="" width="32" height="32" />
+          </button>
+        </div>
+
+        <!-- Progress bar + info -->
+        <div class="video-progress-area">
+          <div class="video-info-row">
+            <span class="video-title" id="video-title">Bella Black's Interview</span>
+            <span class="video-time" id="video-time">1:48 / 4:32</span>
+          </div>
+          <div class="video-progress-track">
+            <div class="video-progress-fill" id="video-progress" style="width: 38.49%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Bottom action bar ═══ -->
+    <div class="action-bar">
+      <button class="action-btn action-reject" id="btn-reject" aria-label="Reject">
+        <img src={rejectIcon} alt="" width="24" height="24" />
+      </button>
+      <div class="action-right-group">
+        <button class="action-btn action-download" id="btn-download-app" aria-label="Download application">
+          <img src={downloadBtnIcon} alt="" width="24" height="24" />
+        </button>
+        <button class="action-btn action-accept" id="btn-accept" aria-label="Accept">
+          <img src={acceptIconBtn} alt="" width="24" height="24" />
+        </button>
+      </div>
+    </div>
+
+  </div><!-- /page-wrap -->
+</div>
+  <ProfileDropdown />
+</Layout>
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+img { display: block; }
+button { cursor: pointer; font-family: inherit; border: none; background: none; }
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  background: #fff;
+  font-family: 'Urbanist', 'Inter', sans-serif;
+}
+
+/* ── Header ── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 40px;
+  border-bottom: 1px solid #E5E9EC;
+  background: #fff;
+  flex-shrink: 0;
+  box-shadow: 0 4px 20px -4px rgba(19,64,108,0.10);
+  z-index: 10;
+}
+.header-left  { display: flex; align-items: center; gap: 10px; }
+.header-right { display: flex; align-items: center; gap: 16px; }
+.wordmark     { height: 18px; }
+.hdr-notif    { width: 40px; height: 40px; flex-shrink: 0; }
+.user-avatar-wrap { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; }
+.user-avatar { width: 100%; height: 100%; object-fit: cover; }
+
+/* ── Page wrap ── */
+.page-wrap {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 150px 0;
+  gap: 24px;
+}
+.page-wrap::-webkit-scrollbar { width: 4px; }
+.page-wrap::-webkit-scrollbar-track { background: transparent; }
+.page-wrap::-webkit-scrollbar-thumb { background: #CDD1D8; border-radius: 2px; }
+
+/* ── Title row ── */
+.page-title-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+.back-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; border-radius: 8px;
+  text-decoration: none; flex-shrink: 0;
+  transition: background .15s;
+}
+.back-btn:hover { background: #F3F5F7; }
+.page-heading {
+  font-size: 24px;
+  font-weight: 600;
+  color: #0F1729;
+  line-height: normal;
+}
+
+/* ── Main two-column content ── */
+.main-content {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+/* ── Left column ── */
+.col-left {
+  width: 553px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Cover Letter card */
+.cover-letter-card {
+  background: #EFF6FD;
+  border-radius: 24px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.card-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #0F1729;
+}
+.cover-letter-body {
+  font-size: 14px;
+  font-weight: 400;
+  color: #0F1729;
+  line-height: 20px;
+  text-align: justify;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cover-letter-body strong { font-weight: 600; }
+
+/* CV header row */
+.cv-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.section-heading {
+  font-size: 20px;
+  font-weight: 600;
+  color: #0F1729;
+}
+.download-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  border: 1px solid #053F5C;
+  border-radius: 14px;
+  padding: 6px 16px;
+  height: 28px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #053F5C;
+  cursor: pointer;
+  transition: background .15s;
+}
+.download-btn:hover { background: #EFF6FD; }
+
+/* CV preview */
+.cv-preview {
+  border: 1px solid #E5E9EC;
+  border-radius: 24px;
+  overflow: hidden;
+  width: 100%;
+}
+.cv-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 24px;
+}
+
+/* ── Right column ── */
+.col-right {
+  flex: 1;
+  background: #F9FAFB;
+  border-radius: 24px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Q&A cards */
+.qa-card {
+  border: 1px solid #E5E9EC;
+  border-radius: 12px;
+  padding: 16px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.qa-category {
+  font-size: 18px;
+  font-weight: 600;
+  color: #0F1729;
+}
+.qa-question {
+  font-size: 16px;
+  font-weight: 400;
+  color: #3A3E44;
+  line-height: normal;
+}
+.qa-answer-box {
+  border: 1px solid #E5E9EC;
+  border-radius: 12px;
+  padding: 8px 16px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 400;
+  color: #0F1729;
+  line-height: 24px;
+}
+.qa-chips-wrap {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.qa-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 12px;
+  background: #D4E7F9;
+  border: 1px solid #053F5C;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #053F5C;
+  letter-spacing: 0.28px;
+  text-transform: capitalize;
+}
+.qa-textarea-box {
+  border: 1px solid #E5E9EC;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+}
+.qa-textarea-text {
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 400;
+  color: #0F1729;
+  line-height: 24px;
+  letter-spacing: -0.5px;
+  min-height: 124px;
+}
+.qa-textarea-footer {
+  border-top: 1px solid #E5E9EC;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: flex-end;
+}
+.qa-char-count {
+  font-size: 12px;
+  font-weight: 400;
+  color: #5D646D;
+}
+
+/* ── Interview section ── */
+.interview-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  flex-shrink: 0;
+}
+.video-player {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  border-radius: 32px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 40px;
+  gap: 202px;
+}
+.video-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 32px;
+  pointer-events: none;
+}
+.video-gradient {
+  position: absolute;
+  inset: 0;
+  border-radius: 32px;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 69.7%, rgba(0,0,0,0.8) 96%), linear-gradient(90deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.3) 100%);
+  pointer-events: none;
+}
+.video-controls {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: auto;
+}
+.video-ctrl-btn {
+  width: 64px; height: 64px;
+  border-radius: 32px;
+  border: 1px solid #fff;
+  background: rgba(0,0,0,0.25);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background .15s;
+  box-shadow: inset -0.73px 0.73px 0.73px 0 rgba(255,255,255,0.35);
+}
+.video-ctrl-btn:hover { background: rgba(0,0,0,0.4); }
+.video-play-btn {
+  width: 96px; height: 96px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform .15s;
+}
+.video-play-btn:hover { transform: scale(1.05); }
+.video-play-btn img { width: 96px; height: 96px; }
+.video-progress-area {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.video-info-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  color: #fff;
+}
+.video-title { font-size: 20px; font-weight: 400; }
+.video-time  { font-size: 16px; font-weight: 400; line-height: 1; }
+.video-progress-track {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  background: rgba(217,217,217,0.4);
+  border-radius: 2px;
+}
+.video-progress-fill {
+  position: absolute;
+  left: 0; top: 0;
+  height: 100%;
+  background: #fff;
+  border-radius: 2px;
+}
+
+/* ── Bottom action bar ── */
+.action-bar {
+  flex-shrink: 0;
+  padding: 24px 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.action-btn {
+  width: 64px; height: 64px;
+  border-radius: 32px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform .1s;
+}
+.action-btn:hover { transform: scale(1.05); }
+.action-reject {
+  border: 4px solid #053F5C;
+  background: #fff;
+  box-shadow: inset 0 4px 8px #053F5C;
+}
+.action-right-group {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.action-download {
+  border: 3px solid #86C5FF;
+  background: #fff;
+  box-shadow: inset 0 4px 8px #053F5C;
+}
+.action-accept {
+  background: linear-gradient(137.46deg, #5299DC 16.68%, #065C87 53.08%, #053F5C 89.47%);
+  border: none;
+}
+
+/* ── Print styles (for PDF generation) ── */
+@media print {
+  .header, .page-title-row, .action-bar, .interview-section { display: none !important; }
+  .app { height: auto; overflow: visible; }
+  .page-wrap { overflow: visible; padding: 20px 24px; }
+  .main-content { page-break-inside: avoid; }
+  .col-left, .col-right { break-inside: avoid; }
+}
+</style>
+
+<script>
+// ── Read URL params ──
+const params  = new URLSearchParams(window.location.search);
+const tab     = params.get('tab')  || 'under-review';
+const name    = params.get('name') || 'Bella Black';
+
+// ── Set page heading + video title with applicant name ──
+const decoded = decodeURIComponent(name);
+const heading = document.getElementById('page-heading');
+if (heading) heading.textContent = `${decoded}'s Application`;
+const videoTitle = document.getElementById('video-title');
+if (videoTitle) videoTitle.textContent = `${decoded}'s Interview`;
+
+// ── Back button ──
+const backBtn = document.getElementById('back-btn') as HTMLAnchorElement;
+if (backBtn) backBtn.href = `/applicant-detail?tab=${tab}&name=${encodeURIComponent(name)}`;
+
+// ── CV Download: download the CV image ──
+document.getElementById('btn-download-cv')?.addEventListener('click', () => {
+  const cvImg = document.getElementById('cv-img') as HTMLImageElement;
+  if (!cvImg) return;
+  const a = document.createElement('a');
+  a.href = cvImg.src;
+  a.download = `${decoded}_CV.png`;
+  a.target = '_blank';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+});
+
+// ── Download application (PDF via print) ──
+document.getElementById('btn-download-app')?.addEventListener('click', () => {
+  window.print();
+});
+
+// ── Reject button ──
+document.getElementById('btn-reject')?.addEventListener('click', () => {
+  const stored = JSON.parse(localStorage.getItem('removedFromShortlisted') || '[]') as string[];
+  // If from shortlisted tab, remove from shortlisted
+  if (tab === 'shortlisted') {
+    if (!stored.includes(decoded)) stored.push(decoded);
+    localStorage.setItem('removedFromShortlisted', JSON.stringify(stored));
+  }
+  // Mark as rejected
+  const rejected = JSON.parse(localStorage.getItem('rejectedApplicants') || '[]') as string[];
+  if (!rejected.includes(decoded)) rejected.push(decoded);
+  localStorage.setItem('rejectedApplicants', JSON.stringify(rejected));
+  window.location.href = '/applicants?tab=rejected';
+});
+
+// ── Accept / Shortlist button ──
+document.getElementById('btn-accept')?.addEventListener('click', () => {
+  const shortlisted = JSON.parse(localStorage.getItem('shortlistedApplicants') || '[]') as string[];
+  if (!shortlisted.includes(decoded)) shortlisted.push(decoded);
+  localStorage.setItem('shortlistedApplicants', JSON.stringify(shortlisted));
+  window.location.href = '/applicants?tab=shortlisted';
+});
+
+// ── Simple video progress bar interaction ──
+let isPlaying = false;
+let progressPct = 38.49;
+let intervalId: ReturnType<typeof setInterval> | null = null;
+
+const progressFill = document.getElementById('video-progress') as HTMLElement;
+const timeEl       = document.getElementById('video-time') as HTMLElement;
+
+function pctToTime(pct: number): string {
+  const totalSecs = 272; // 4:32
+  const elapsed   = Math.round((pct / 100) * totalSecs);
+  const m = Math.floor(elapsed / 60);
+  const s = elapsed % 60;
+  return `${m}:${s.toString().padStart(2,'0')} / 4:32`;
+}
+
+document.getElementById('btn-video-play')?.addEventListener('click', () => {
+  isPlaying = !isPlaying;
+  if (isPlaying) {
+    intervalId = setInterval(() => {
+      progressPct = Math.min(progressPct + 0.2, 100);
+      if (progressFill) progressFill.style.width = progressPct + '%';
+      if (timeEl) timeEl.textContent = pctToTime(progressPct);
+      if (progressPct >= 100 && intervalId) { clearInterval(intervalId); intervalId = null; isPlaying = false; }
+    }, 200);
+  } else {
+    if (intervalId) { clearInterval(intervalId); intervalId = null; }
+  }
+});
+
+// Click on progress track to seek
+document.querySelector('.video-progress-track')?.addEventListener('click', (e: Event) => {
+  const track = e.currentTarget as HTMLElement;
+  const rect  = track.getBoundingClientRect();
+  const x     = (e as MouseEvent).clientX - rect.left;
+  progressPct = Math.max(0, Math.min(100, (x / rect.width) * 100));
+  if (progressFill) progressFill.style.width = progressPct + '%';
+  if (timeEl) timeEl.textContent = pctToTime(progressPct);
+});
+</script>

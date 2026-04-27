@@ -1,0 +1,500 @@
+---
+import Layout from '../layouts/Layout.astro';
+import MascotLogo from '../components/MascotLogo.astro';
+import ProfileDropdown from '../components/ProfileDropdown.astro';
+
+const wordmarkUrl   = '/assets/ui/wordmark.svg';
+const userAvatarUrl = '/assets/ui/user-avatar.png';
+
+/* ── Figma assets ── */
+const backArrow      = 'https://www.figma.com/api/mcp/asset/3d8eadf7-a971-4a83-9199-aedd9c0a37d1';
+const editIcon       = 'https://www.figma.com/api/mcp/asset/00d08106-079b-45d5-8d01-35497b0fcdd5';
+const locationIcon   = 'https://www.figma.com/api/mcp/asset/18c9a15d-8aac-4e01-bc82-2d234cbfe626';
+const viewsIcon      = 'https://www.figma.com/api/mcp/asset/796a29a0-fc0d-487d-a8b7-5b133b5ac1d4';
+const langIcon       = 'https://www.figma.com/api/mcp/asset/440dfc62-9213-4e89-a094-7b04889987e0';
+const expIcon        = 'https://www.figma.com/api/mcp/asset/e0b7027e-13f3-4c41-9fea-4e8a4d354ac4';
+const visaIcon       = 'https://www.figma.com/api/mcp/asset/650a4062-a2ac-4e2e-8361-12cba057e748';
+const fulltimeIcon   = 'https://www.figma.com/api/mcp/asset/29a57772-ad61-4b79-8306-bc5083e695cd';
+const chevronRight   = 'https://www.figma.com/api/mcp/asset/24f2e0d3-d572-452a-852f-e3388d7c3630';
+const applicantsIcon = 'https://www.figma.com/api/mcp/asset/efe5efe1-f788-4c43-8a3c-ea9cefb79db9'; // purple
+const aiIcon         = 'https://www.figma.com/api/mcp/asset/e6d4ef65-aae7-4bef-9b91-88ded04d8784';
+const shortlistIcon  = 'https://www.figma.com/api/mcp/asset/061249aa-134e-4831-bf36-c95e2a76815d';
+const postedIcon     = 'https://www.figma.com/api/mcp/asset/6ed7422e-0d8e-43df-98f2-a60aa6747675'; // green
+const benefitReloc   = 'https://www.figma.com/api/mcp/asset/b3ce2874-3018-45b7-bf1d-3269790f129f';
+const benefitHealth  = 'https://www.figma.com/api/mcp/asset/cb658c09-ef66-42d8-96d4-72b3993ea318';
+const benefitPto     = 'https://www.figma.com/api/mcp/asset/a46b7086-1793-40e0-9e04-b7a313266655';
+const benefitLearn   = 'https://www.figma.com/api/mcp/asset/107fdd3d-5745-4499-bc3d-fa07c65d90fb';
+const benefitEquip   = 'https://www.figma.com/api/mcp/asset/a70922ff-4d51-4911-a65c-36ee2994aa25';
+const industryIcon   = 'https://www.figma.com/api/mcp/asset/a77ae7bd-159e-4f2d-a196-7794d995e3d5';
+const sizeIcon       = 'https://www.figma.com/api/mcp/asset/b8d74afb-23fe-43d9-ac00-6b1e7b417507';
+---
+
+<Layout title="Senior Product Designer — WorkGlobal">
+<div class="app">
+
+  <!-- ═══ HEADER ═══ -->
+  <header class="header">
+    <div class="header-left">
+      <MascotLogo size="sm" />
+      <div style="padding-top:8px">
+        <img src={wordmarkUrl} alt="workglobal" class="wordmark" />
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="hdr-icon-btn" aria-label="Notifications">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+      </button>
+      <div class="user-avatar-wrap" id="profile-avatar-btn" style="cursor:pointer">
+        <img src={userAvatarUrl} alt="User" class="user-avatar" />
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══ SCROLL BODY ═══ -->
+  <div class="scroll-body">
+    <div class="page-content">
+
+      <!-- ── Top section ── -->
+      <div class="top-section">
+
+        <!-- Row 1: back + title + edit -->
+        <div class="title-row">
+          <div class="title-left">
+            <a href="/jobs" class="back-btn" aria-label="Back to jobs">
+              <img src={backArrow} alt="" width="17" height="28" />
+            </a>
+            <div class="title-block">
+              <div class="title-line">
+                <h1 class="job-title">Senior Product Designer</h1>
+                <span class="status-badge active">Active</span>
+              </div>
+              <p class="company-name">TechFlow Solutions</p>
+            </div>
+          </div>
+          <button class="edit-btn" aria-label="Edit job">
+            <img src={editIcon} alt="" width="26" height="26" />
+          </button>
+        </div>
+
+        <!-- Row 2: location + views -->
+        <div class="meta-row">
+          <div class="meta-item">
+            <img src={locationIcon} alt="" width="20" height="20" />
+            <span>San Francisco, United States</span>
+          </div>
+          <div class="meta-item">
+            <img src={viewsIcon} alt="" width="20" height="20" />
+            <span>107 views</span>
+          </div>
+        </div>
+
+        <!-- Row 3: salary + remote -->
+        <div class="salary-row">
+          <div class="salary">
+            <span class="salary-amount">$85K – $120K</span>
+            <span class="salary-unit">/year</span>
+          </div>
+          <span class="remote-tag">Remote</span>
+        </div>
+
+        <!-- Row 4: info chips -->
+        <div class="chips-row">
+          <div class="info-chip">
+            <img src={langIcon} alt="" width="18" height="18" />
+            <span>English (Fluent)</span>
+          </div>
+          <div class="info-chip">
+            <img src={expIcon} alt="" width="18" height="18" />
+            <span>5+ years</span>
+          </div>
+          <div class="info-chip">
+            <img src={visaIcon} alt="" width="18" height="18" />
+            <span>Visa sponsorship</span>
+          </div>
+          <div class="info-chip">
+            <img src={fulltimeIcon} alt="" width="18" height="18" />
+            <span>Full-time</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Two-column body ── -->
+      <div class="body-cols">
+
+        <!-- LEFT: Job Description -->
+        <div class="desc-panel">
+          <div class="desc-section">
+            <h2 class="desc-title">Job Description</h2>
+            <p class="desc-body">We are seeking a talented Senior Product Designer to join our growing team. You will be responsible for creating exceptional user experiences across our product suite and working closely with cross-functional teams to bring innovative solutions to life.</p>
+          </div>
+          <div class="desc-section">
+            <h3 class="desc-subtitle">Responsibilities</h3>
+            <ul class="bullet-list">
+              <li>Lead end-to-end design process from research to final implementation</li>
+              <li>Create wireframes, prototypes, and high-fidelity mockups</li>
+              <li>Collaborate with product managers and engineers daily</li>
+              <li>Conduct user research and usability testing</li>
+              <li>Maintain and evolve design system components</li>
+            </ul>
+          </div>
+          <div class="desc-section">
+            <h3 class="desc-subtitle">Required Skills</h3>
+            <ul class="bullet-list">
+              <li>5+ years of product design experience</li>
+              <li>Expert proficiency in Figma and design tools</li>
+              <li>Strong portfolio demonstrating UX/UI work</li>
+              <li>Understanding of front-end development principles</li>
+              <li>Excellent communication and presentation skills</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- RIGHT: Insights + Benefits -->
+        <div class="right-col">
+
+          <!-- Application Insights -->
+          <div class="insights-section">
+            <h2 class="section-title">Application Insights</h2>
+            <div class="insight-grid">
+              <a href="/applicants" class="insight-card purple" style="text-decoration:none;color:inherit;">
+                <div class="insight-left">
+                  <div class="insight-icon-wrap purple-bg">
+                    <img src={applicantsIcon} alt="" width="20" height="20" />
+                  </div>
+                  <div class="insight-text">
+                    <span class="insight-label">Applicants</span>
+                    <span class="insight-value">47</span>
+                  </div>
+                </div>
+                <img src={chevronRight} alt="" width="5" height="10" />
+              </a>
+              <div class="insight-card yellow">
+                <div class="insight-left">
+                  <div class="insight-icon-wrap yellow-bg">
+                    <img src={aiIcon} alt="" width="20" height="20" />
+                  </div>
+                  <div class="insight-text">
+                    <span class="insight-label">AI Matches</span>
+                    <span class="insight-value">8</span>
+                  </div>
+                </div>
+                <img src={chevronRight} alt="" width="5" height="10" />
+              </div>
+              <div class="insight-card blue">
+                <div class="insight-left">
+                  <div class="insight-icon-wrap blue-bg">
+                    <img src={shortlistIcon} alt="" width="20" height="20" />
+                  </div>
+                  <div class="insight-text">
+                    <span class="insight-label">Shortlisted</span>
+                    <span class="insight-value">3</span>
+                  </div>
+                </div>
+                <img src={chevronRight} alt="" width="5" height="10" />
+              </div>
+              <div class="insight-card green">
+                <div class="insight-left">
+                  <div class="insight-icon-wrap green-bg">
+                    <img src={postedIcon} alt="" width="20" height="20" />
+                  </div>
+                  <div class="insight-text">
+                    <span class="insight-label">Posted</span>
+                    <span class="insight-value">3 <small>days ago</small></span>
+                  </div>
+                </div>
+                <img src={chevronRight} alt="" width="5" height="10" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Benefits & Perks -->
+          <div class="benefits-panel">
+            <h2 class="section-title">Benefits &amp; Perks</h2>
+            <div class="benefits-list">
+              <div class="benefit-item">
+                <img src={benefitReloc} alt="" width="40" height="40" />
+                <div class="benefit-text">
+                  <span class="benefit-name">Relocation Support</span>
+                  <span class="benefit-desc">Full relocation package included</span>
+                </div>
+              </div>
+              <div class="benefit-item">
+                <img src={benefitHealth} alt="" width="40" height="40" />
+                <div class="benefit-text">
+                  <span class="benefit-name">Health Insurance</span>
+                  <span class="benefit-desc">Medical, dental, and vision coverage</span>
+                </div>
+              </div>
+              <div class="benefit-item">
+                <img src={benefitPto} alt="" width="40" height="40" />
+                <div class="benefit-text">
+                  <span class="benefit-name">Paid Time Off</span>
+                  <span class="benefit-desc">25 days vacation + public holidays</span>
+                </div>
+              </div>
+              <div class="benefit-item">
+                <img src={benefitLearn} alt="" width="40" height="40" />
+                <div class="benefit-text">
+                  <span class="benefit-name">Learning Budget</span>
+                  <span class="benefit-desc">$2000 annual professional development</span>
+                </div>
+              </div>
+              <div class="benefit-item">
+                <img src={benefitEquip} alt="" width="40" height="40" />
+                <div class="benefit-text">
+                  <span class="benefit-name">Equipment Provided</span>
+                  <span class="benefit-desc">Latest MacBook Pro and accessories</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /right-col -->
+      </div><!-- /body-cols -->
+
+      <!-- ── About company ── -->
+      <div class="about-panel">
+        <h2 class="about-title">About TechFlow Solutions</h2>
+        <p class="about-body">TechFlow Solutions is a leading technology company specializing in enterprise software solutions. We help businesses transform their operations through innovative digital products and services.</p>
+        <div class="about-meta">
+          <div class="about-meta-item">
+            <img src={industryIcon} alt="" width="18" height="18" />
+            <span>Industry: Technology &amp; Software</span>
+          </div>
+          <div class="about-meta-item">
+            <img src={sizeIcon} alt="" width="18" height="18" />
+            <span>Company Size: 500–1000 employees</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /page-content -->
+  </div><!-- /scroll-body -->
+
+  <!-- ═══ STICKY FOOTER ═══ -->
+  <div class="sticky-footer">
+    <button class="btn-outline">Pause Job</button>
+    <button class="btn-filled">Close Job</button>
+  </div>
+
+</div><!-- /app -->
+  <ProfileDropdown />
+</Layout>
+
+<style>
+* { box-sizing: border-box; }
+
+.app {
+  height: 100vh; min-width: 1100px;
+  display: flex; flex-direction: column; overflow: hidden;
+  background: #fff; font-family: 'Urbanist', sans-serif;
+}
+
+/* HEADER */
+.header {
+  flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 40px; background: #fff;
+  border-bottom: 1px solid #E5E9EC;
+  box-shadow: 0px 4px 20px -4px rgba(19,64,108,0.1); z-index: 10;
+}
+.header-left  { display: flex; align-items: center; gap: 8px; }
+.wordmark     { height: 24px; width: 112.5px; object-fit: contain; display: block; }
+.header-right { display: flex; align-items: center; gap: 16px; }
+.hdr-icon-btn {
+  width: 40px; height: 40px; border: 1px solid #E5E9EC; border-radius: 50%;
+  background: #fff; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: #3A3E44; transition: background 0.15s;
+}
+.hdr-icon-btn:hover { background: #EFF6FD; }
+.user-avatar-wrap { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; }
+.user-avatar { width: 40px; height: 40px; object-fit: cover; }
+
+/* SCROLL BODY */
+.scroll-body {
+  flex: 1; overflow-y: auto; overflow-x: hidden;
+  scrollbar-width: thin; scrollbar-color: #CDD1D8 transparent;
+}
+.scroll-body::-webkit-scrollbar { width: 4px; }
+.scroll-body::-webkit-scrollbar-thumb { background: #CDD1D8; border-radius: 2px; }
+
+.page-content {
+  max-width: 1140px; margin: 0 auto;
+  padding: 24px 40px 24px; display: flex; flex-direction: column; gap: 24px;
+}
+
+/* ── TOP SECTION ── */
+.top-section {
+  display: flex; flex-direction: column; gap: 16px;
+  padding-bottom: 24px; border-bottom: 1px solid #DDE1E4;
+}
+
+/* Title row */
+.title-row {
+  display: flex; align-items: flex-start; justify-content: space-between;
+}
+.title-left { display: flex; align-items: flex-start; gap: 16px; }
+.back-btn {
+  display: flex; align-items: center; flex-shrink: 0;
+  margin-top: 4px; text-decoration: none;
+}
+.title-block { display: flex; flex-direction: column; gap: 4px; }
+.title-line  { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.job-title   { margin: 0; font-size: 24px; font-weight: 600; color: #0F1729; white-space: nowrap; }
+.status-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 24px; padding: 0 8px; border-radius: 16px;
+  font-size: 12px; font-weight: 500; border: 1px solid; flex-shrink: 0;
+}
+.status-badge.active { background: #EFF6FF; border-color: #ADCCF4; color: #1D4ED8; }
+.company-name { margin: 0; font-size: 16px; color: #5D646D; }
+.edit-btn {
+  width: 64px; height: 64px; border-radius: 50%; flex-shrink: 0;
+  background: #EFF6FD; border: 2.9px solid #86C5FF;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background 0.15s;
+}
+.edit-btn:hover { background: #D4E7F9; }
+
+/* Meta row */
+.meta-row { display: flex; align-items: center; gap: 24px; }
+.meta-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 16px; color: #5D646D;
+}
+
+/* Salary row */
+.salary-row { display: flex; align-items: center; justify-content: space-between; }
+.salary     { display: flex; align-items: baseline; gap: 4px; }
+.salary-amount { font-size: 20px; font-weight: 600; color: #068C38; }
+.salary-unit   { font-size: 16px; color: #5F6F84; }
+.remote-tag {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 30px; padding: 0 16px; border-radius: 16px;
+  font-size: 14px; font-weight: 500;
+  background: #E8FDE9; border: 1px solid #A2D595; color: #068C38;
+}
+
+/* Info chips row */
+.chips-row { display: flex; gap: 16px; }
+.info-chip {
+  flex: 1; display: flex; align-items: center; gap: 8px;
+  padding: 9px 13px; border-radius: 8px;
+  background: #D4E7F9; border: 1px solid #BADBFB;
+  font-size: 14px; color: #053F5C;
+}
+
+/* ── BODY COLUMNS ── */
+.body-cols {
+  display: flex; gap: 24px; align-items: flex-start;
+}
+
+/* LEFT: description */
+.desc-panel {
+  flex: 1; background: #F9FAFB; border-radius: 16px;
+  padding: 16px; display: flex; flex-direction: column; gap: 16px;
+  min-width: 0;
+}
+.desc-section { display: flex; flex-direction: column; gap: 8px; }
+.desc-title    { margin: 0; font-size: 18px; font-weight: 700; color: #0F1729; }
+.desc-subtitle { margin: 0; font-size: 16px; font-weight: 600; color: #0F1729; }
+.desc-body     { margin: 0; font-size: 14px; color: #3A3E44; line-height: 20px; }
+.bullet-list {
+  margin: 0; padding: 0; list-style: none;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.bullet-list li {
+  display: flex; align-items: flex-start; gap: 8px;
+  font-size: 14px; color: #3A3E44; line-height: normal;
+}
+.bullet-list li::before {
+  content: ''; flex-shrink: 0;
+  width: 4px; height: 4px; border-radius: 50%;
+  background: #3A3E44; margin-top: 6px;
+}
+
+/* RIGHT column */
+.right-col {
+  flex: 1; display: flex; flex-direction: column; gap: 24px; min-width: 0;
+}
+
+/* Application Insights */
+.insights-section { display: flex; flex-direction: column; gap: 16px; }
+.section-title { margin: 0; font-size: 18px; font-weight: 600; color: #0F1729; }
+.insight-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+}
+.insight-card {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px; border-radius: 16px; border: 1px solid; cursor: pointer;
+  transition: opacity 0.15s;
+}
+.insight-card:hover { opacity: 0.85; }
+.insight-card.purple { background: #FAF5FF; border-color: #E4C7FF; }
+.insight-card.yellow { background: #FFF8E7; border-color: #FEE6A8; }
+.insight-card.blue   { background: #EFF6FF; border-color: #BBD2FF; }
+.insight-card.green  { background: #E8FDE9; border-color: #A2D595; }
+.insight-left { display: flex; align-items: center; gap: 16px; }
+.insight-icon-wrap {
+  width: 40px; height: 40px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.purple-bg { background: #EBE0FC; }
+.yellow-bg { background: rgba(245,159,10,0.15); }
+.blue-bg   { background: #C6E2F9; }
+.green-bg  { background: #BDF6C4; }
+.insight-text { display: flex; flex-direction: column; gap: 2px; }
+.insight-label { font-size: 12px; color: #65758B; }
+.insight-value { font-size: 20px; font-weight: 700; color: #131414; line-height: 1.2; }
+.insight-value small { font-size: 12px; font-weight: 400; color: #131414; }
+
+/* Benefits */
+.benefits-panel {
+  border: 1px solid #E5E9EC; border-radius: 16px;
+  padding: 16px; display: flex; flex-direction: column; gap: 16px;
+}
+.benefits-list { display: flex; flex-direction: column; gap: 12px; }
+.benefit-item  { display: flex; align-items: center; gap: 12px; }
+.benefit-text  { display: flex; flex-direction: column; gap: 4px; }
+.benefit-name  { font-size: 14px; font-weight: 500; color: #0F1729; }
+.benefit-desc  { font-size: 12px; color: #5F6F84; line-height: 16px; }
+
+/* ── ABOUT PANEL ── */
+.about-panel {
+  background: #EFF6FD; border: 1px solid #BADBFB; border-radius: 16px;
+  padding: 16px; display: flex; flex-direction: column; gap: 16px;
+}
+.about-title { margin: 0; font-size: 18px; font-weight: 600; color: #053F5C; }
+.about-body  { margin: 0; font-size: 14px; color: #3A3E44; line-height: 20px; }
+.about-meta  { display: flex; flex-direction: column; gap: 8px; }
+.about-meta-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; color: #3A3E44;
+}
+
+/* ── STICKY FOOTER ── */
+.sticky-footer {
+  flex: 0 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 40px;
+  background: #fff;
+  box-shadow: 0px -4px 20px 0px rgba(0,0,0,0.12);
+  border-radius: 24px 24px 0 0;
+}
+.btn-outline {
+  width: 155px; height: 48px; border-radius: 24px;
+  border: 2px solid #053F5C; background: #fff;
+  font-family: 'Urbanist', sans-serif; font-size: 16px; font-weight: 600;
+  color: #053F5C; cursor: pointer; transition: background 0.15s;
+}
+.btn-outline:hover { background: #EFF6FD; }
+.btn-filled {
+  width: 155px; height: 48px; border-radius: 24px;
+  border: none; background: #053F5C;
+  font-family: 'Urbanist', sans-serif; font-size: 16px; font-weight: 600;
+  color: #fff; cursor: pointer; transition: background 0.15s;
+}
+.btn-filled:hover { background: #042f46; }
+</style>
