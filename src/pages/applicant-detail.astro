@@ -1,0 +1,988 @@
+---
+import Layout from '../layouts/Layout.astro';
+import MascotLogo from '../components/MascotLogo.astro';
+import ProfileDropdown from '../components/ProfileDropdown.astro';
+
+const wordmarkUrl   = '/assets/ui/wordmark.svg';
+const userAvatarUrl = '/assets/ui/user-avatar.png';
+
+/* ── Figma assets (Under Review design 52513:5642) ── */
+const photoBg         = 'https://www.figma.com/api/mcp/asset/2c51079f-c46a-4baf-8dd7-1e58c19b5a4a';
+const flagImg         = 'https://www.figma.com/api/mcp/asset/aafbbf7a-58a1-423b-877a-13ff9406545d';
+const profileAvatar   = 'https://www.figma.com/api/mcp/asset/5d1f92b6-fd78-406b-8ca3-2f6d5fe46519';
+const workExpAvatar   = 'https://www.figma.com/api/mcp/asset/86ce53fe-8a7c-4752-a6d8-913ff3c24b60';
+const matchTagIcon    = 'https://www.figma.com/api/mcp/asset/eb0f9c69-6c9e-4f97-9af7-ff46ddc7c830';
+const backArrowIcon   = 'https://www.figma.com/api/mcp/asset/641671db-6349-49f6-857a-176af13ddc5d';
+const locationIcon    = 'https://www.figma.com/api/mcp/asset/25b4b647-9d14-4016-80dd-1551caa8dc10';
+const emailIcon       = 'https://www.figma.com/api/mcp/asset/fb44d528-43ed-4ba0-98c4-aa647cb573db';
+const langIcon        = 'https://www.figma.com/api/mcp/asset/3d96e1e7-4d5f-4ac2-9938-1325c04050ef';
+const expIcon         = 'https://www.figma.com/api/mcp/asset/27dcc6d9-6668-4e32-abc6-8ed1cbbee912';
+const workIconInsight = 'https://www.figma.com/api/mcp/asset/e6c28f98-93be-44a2-a947-cd321efadecb';
+const verifyIcon      = 'https://www.figma.com/api/mcp/asset/8f3aabd5-3684-4161-a861-f6e44c7cbbb1';
+const viewIcon        = 'https://www.figma.com/api/mcp/asset/c31a0b04-ed76-4f9e-8a36-9e95917d7462';
+const joinedIcon      = 'https://www.figma.com/api/mcp/asset/dc322304-c1f6-4d9b-8e09-8fa3cde26ea6';
+const folderDocsIcon  = 'https://www.figma.com/api/mcp/asset/bbfbf7b1-d62f-4f79-866b-5a298b8f4eea';
+const arrowRightIcon  = 'https://www.figma.com/api/mcp/asset/e72bd4b3-f840-4b00-9b0c-662808f145fa';
+const graduateCap     = 'https://www.figma.com/api/mcp/asset/7b09bc26-4099-4d5d-82ba-b6e722e0db0c';
+const notifFrame      = 'https://www.figma.com/api/mcp/asset/49a8c9b3-da59-4cfc-bff7-2c6b5b1c037f';
+const userAvatar2     = 'https://www.figma.com/api/mcp/asset/86588f44-ce6e-48ab-80d5-2ca90d5ed411';
+
+/* Action button icons */
+const acceptIcon = 'https://www.figma.com/api/mcp/asset/68fe297e-2e9d-495d-bb56-211d9e87be67';
+const rejectIcon = 'https://www.figma.com/api/mcp/asset/05e2a84f-2dfb-418c-bcf6-91a297e29375';
+const chatIcon   = 'https://www.figma.com/api/mcp/asset/ff831bd5-c844-4438-8c64-9d701fe936a5';
+
+/* Skill chip data */
+const competencies = ['User Experience Design','User Interface Design','Web Design','Mobile App Design','UX Researcher'];
+const skills       = ['User Research','Prototyping','Visualization','Figma','Time Management','Communication','Leadership','Problem Solving','Adobe Suite','Microsoft Office'];
+const languages    = ['English (Fluent)','German (Beginner)','Urdu (Native)'];
+const interests    = ['Video Gaming','Photography','Music','Badminton'];
+const workExp = [
+  { company:'Wordpress', role:'Product Designer', period:'May 2018 - Present' },
+  { company:'Wordpress', role:'Product Designer', period:'Apr 2016 - May 2018' },
+  { company:'Wordpress', role:'Product Designer', period:'Apr 2014 - Apr 2016' },
+];
+const education = [
+  { degree:'Masters in Interaction Design',   school:'University of Technology', period:'May 2018 - Present' },
+  { degree:'Bachelor in Industrial Design',   school:'University of Technology', period:'Apr 2014 - Apr 2016' },
+];
+
+function chipClass(skill: string) {
+  const blue = competencies.includes(skill) || interests.includes(skill);
+  const purple = languages.some(l => l === skill);
+  if (blue)   return 'chip-blue';
+  if (purple) return 'chip-purple';
+  return 'chip-green';
+}
+---
+
+<Layout title="Applicant Profile — WorkGlobal">
+<div class="app" id="profile-page" data-variant="under-review">
+
+  <!-- ═══ HEADER ═══ -->
+  <header class="header">
+    <div class="header-left">
+      <MascotLogo size="sm" />
+      <div style="padding-top:8px">
+        <img src={wordmarkUrl} alt="workglobal" class="wordmark" />
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="hdr-notif">
+        <img src={notifFrame} alt="" width="40" height="40" />
+      </div>
+      <div class="user-avatar-wrap" id="profile-avatar-btn" style="cursor:pointer">
+        <img src={userAvatar2} alt="User" class="user-avatar" />
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══ PAGE ═══ -->
+  <div class="page-wrap">
+
+    <!-- Page title row -->
+    <div class="page-title-row">
+      <a href="/applicants" class="back-btn" id="back-btn" aria-label="Back">
+        <img src={backArrowIcon} alt="back" width="16" height="28" />
+      </a>
+      <div class="title-text">
+        <h1 class="page-heading">Applicants</h1>
+        <p class="page-subheading">Senior Product Designer</p>
+      </div>
+    </div>
+
+    <!-- ═══ Profile card ═══ -->
+    <div class="profile-card">
+
+      <!-- LEFT: Photo panel -->
+      <div class="photo-panel">
+        <div class="photo-bg">
+          <img src={photoBg} alt="" class="photo-img" />
+          <div class="photo-gradient"></div>
+        </div>
+        <div class="photo-info">
+          <div class="photo-name-row">
+            <div class="photo-name-age">
+              <span class="photo-name" id="photo-name">Bella Black</span>
+              <span class="photo-age">24</span>
+            </div>
+            <!-- Status badge on photo — only shortlisted/rejected -->
+            <span class="status-badge badge-shortlisted variant-shortlisted">Shortlisted</span>
+            <span class="status-badge badge-rejected variant-rejected">Rejected</span>
+          </div>
+          <div class="photo-location">
+            <img src={flagImg} alt="" width="18" height="12" />
+            <span>Michigan, USA</span>
+          </div>
+          <div class="photo-tags">
+            <span class="match-tag-photo">
+              <img src={matchTagIcon} alt="" width="10" height="10" />
+              94% Match
+            </span>
+            <span class="people-tag">Product Designer</span>
+            <span class="people-tag">4+ yrs experience</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Info panel -->
+      <div class="info-panel">
+
+        <!-- Scrollable content -->
+        <div class="info-scroll">
+
+          <!-- ── Profile header ── -->
+          <div class="profile-hdr border-bottom">
+            <div class="profile-hdr-left">
+              <img src={profileAvatar} alt="Bella Black" class="profile-avatar" width="64" height="64" />
+              <div class="profile-hdr-names">
+                <div class="profile-name-row">
+                  <span class="profile-name" id="profile-name">Bella Black</span>
+                  <!-- Status badge next to name — shortlisted/rejected only -->
+                  <span class="status-badge badge-shortlisted variant-shortlisted">Shortlisted</span>
+                  <span class="status-badge badge-rejected variant-rejected">Rejected</span>
+                </div>
+                <span class="profile-role">Product Designer</span>
+              </div>
+            </div>
+            <!-- Chat button — shortlisted/rejected only -->
+            <button class="chat-btn variant-shortlisted variant-rejected" aria-label="Chat">
+              <img src={chatIcon} alt="" width="24" height="24" />
+            </button>
+          </div>
+
+          <!-- Contact info -->
+          <div class="contact-row border-bottom-partial">
+            <div class="contact-item">
+              <img src={locationIcon} alt="" width="16" height="16" />
+              <span>San Francisco, United States</span>
+            </div>
+            <div class="contact-item">
+              <img src={emailIcon} alt="" width="16" height="16" />
+              <span>bellablack@gmail.com</span>
+            </div>
+          </div>
+
+          <!-- Language + Experience chips -->
+          <div class="lang-exp-row">
+            <div class="lang-chip">
+              <img src={langIcon} alt="" width="18" height="18" />
+              <span>English (Fluent)</span>
+            </div>
+            <div class="lang-chip">
+              <img src={expIcon} alt="" width="18" height="18" />
+              <span>5+ years</span>
+            </div>
+          </div>
+
+          <!-- Date label -->
+          <p class="applied-date">
+            <span class="variant-under-review">Applied on 09/12/2025</span>
+            <span class="variant-shortlisted">Shortlisted on 09/12/2025</span>
+            <span class="variant-rejected">Rejected on 09/12/2025</span>
+          </p>
+
+          <!-- Applicant Insights -->
+          <div class="section-divider"></div>
+          <div class="insights-section">
+            <h3 class="section-title-lg">Applicant Insights</h3>
+            <div class="insight-row">
+              <div class="insight-label">
+                <img src={workIconInsight} alt="" width="18" height="18" />
+                <span>Verification Status</span>
+              </div>
+              <div class="insight-value green">
+                <img src={verifyIcon} alt="" width="16" height="16" />
+                <span>Verified</span>
+              </div>
+            </div>
+            <div class="insight-row">
+              <div class="insight-label">
+                <img src={viewIcon} alt="" width="18" height="18" />
+                <span>Profile Visits</span>
+              </div>
+              <span class="insight-value">256 views</span>
+            </div>
+            <div class="insight-row">
+              <div class="insight-label">
+                <img src={joinedIcon} alt="" width="18" height="18" />
+                <span>Joined</span>
+              </div>
+              <span class="insight-value">2 years ago</span>
+            </div>
+          </div>
+
+          <!-- Application link -->
+          <a href="/application-detail" class="app-link" id="app-link">
+            <div class="app-link-left">
+              <img src={folderDocsIcon} alt="" width="24" height="24" />
+              <span>Application</span>
+            </div>
+            <img src={arrowRightIcon} alt="" width="6" height="12" />
+          </a>
+
+          <!-- Professional Summary -->
+          <div class="section-divider"></div>
+          <div class="content-section">
+            <h3 class="section-title-lg">Professional Summary</h3>
+            <p class="summary-text">
+              Product Designer with 4+ years of experience designing intuitive, user-centered web and mobile applications across multiple domains. Strong background in user research, information architecture, wireframing, and high-fidelity UI design, with a focus on translating complex requirements into clear, scalable product experiences. Experienced in collaborating closely with product managers, developers, and stakeholders to deliver implementation-ready designs that align business goals with user needs. Passionate about creating accessible, impactful solutions through data-driven and iterative design processes.
+            </p>
+          </div>
+
+          <!-- Key Competencies -->
+          <div class="content-section">
+            <h3 class="section-title">Key Competencies</h3>
+            <div class="chips-wrap">
+              {competencies.map(s => (
+                <span class={`skill-chip chip-blue`}>{s}</span>
+              ))}
+            </div>
+          </div>
+
+          <!-- Work Experience -->
+          <div class="content-section">
+            <h3 class="section-title">Work Experience</h3>
+            {workExp.map((w, i) => (
+              <div class={`exp-item${i < workExp.length - 1 ? ' border-bottom-partial' : ''}`}>
+                <img src={workExpAvatar} alt="" width="36" height="36" class="exp-avatar" />
+                <div class="exp-details">
+                  <span class="exp-company">{w.company}</span>
+                  <span class="exp-role">{w.role}</span>
+                </div>
+                <span class="exp-period">{w.period}</span>
+              </div>
+            ))}
+          </div>
+
+          <!-- Education -->
+          <div class="content-section">
+            <h3 class="section-title">Education</h3>
+            {education.map((e, i) => (
+              <div class={`exp-item${i < education.length - 1 ? ' border-bottom-partial' : ''}`}>
+                <div class="edu-icon">
+                  <img src={graduateCap} alt="" width="20" height="20" />
+                </div>
+                <div class="exp-details">
+                  <span class="exp-company">{e.degree}</span>
+                  <span class="exp-role">{e.school}</span>
+                </div>
+                <span class="exp-period">{e.period}</span>
+              </div>
+            ))}
+          </div>
+
+          <!-- Skills -->
+          <div class="content-section">
+            <h3 class="section-title">Skills</h3>
+            <div class="chips-wrap">
+              {skills.map(s => (
+                <span class="skill-chip chip-green">{s}</span>
+              ))}
+            </div>
+          </div>
+
+          <!-- Achievements -->
+          <div class="content-section">
+            <h3 class="section-title">Achievements</h3>
+            <ul class="bullet-list">
+              <li>Designed and shipped user-centric web and mobile products.</li>
+              <li>Collaborated closely with product and engineering teams.</li>
+              <li>Improved usability through research and iteration.</li>
+            </ul>
+          </div>
+
+          <!-- Languages -->
+          <div class="content-section">
+            <h3 class="section-title">Languages</h3>
+            <div class="chips-wrap">
+              {languages.map(l => (
+                <span class="skill-chip chip-purple">{l}</span>
+              ))}
+            </div>
+          </div>
+
+          <!-- Projects -->
+          <div class="content-section">
+            <h3 class="section-title">Projects</h3>
+            <ul class="project-list">
+              <li>
+                <strong>Modelling of Dam spillway</strong>
+                <p>Prepared a model of Dam spillway and also presented presentation on different types of dams and spillway and their functions.</p>
+              </li>
+              <li>
+                <strong>Modelling of Dam spillway</strong>
+                <p>Prepared a model of Dam spillway and also presented presentation on different types of dams and spillway and their functions.</p>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Interests -->
+          <div class="content-section">
+            <h3 class="section-title">Interests</h3>
+            <div class="chips-wrap">
+              {interests.map(s => (
+                <span class="skill-chip chip-blue">{s}</span>
+              ))}
+            </div>
+          </div>
+
+        </div><!-- /info-scroll -->
+
+        <!-- ── Bottom action bar ── -->
+        <div class="action-bar">
+
+          <!-- Under Review actions: X + chat + checkmark -->
+          <div class="actions-under-review variant-under-review">
+            <button class="action-btn action-reject" aria-label="Reject">
+              <img src={rejectIcon} alt="" width="24" height="24" />
+            </button>
+            <div class="actions-right-group">
+              <button class="action-btn action-chat" aria-label="Chat">
+                <img src={chatIcon} alt="" width="24" height="24" />
+              </button>
+              <button class="action-btn action-accept" aria-label="Accept">
+                <img src={acceptIcon} alt="" width="24" height="24" />
+              </button>
+            </div>
+          </div>
+
+          <!-- Shortlisted action: Remove from Shortlist -->
+          <button class="remove-btn variant-shortlisted" id="btn-remove-shortlist">
+            Remove from Shortlist
+          </button>
+
+          <!-- Rejected action: Remove from Rejected -->
+          <button class="remove-btn variant-rejected" id="btn-remove-rejected">
+            Remove from Rejected
+          </button>
+
+        </div>
+
+      </div><!-- /info-panel -->
+    </div><!-- /profile-card -->
+
+  </div><!-- /page-wrap -->
+
+</div>
+  <ProfileDropdown />
+</Layout>
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+img { display: block; }
+button { cursor: pointer; font-family: inherit; border: none; background: none; }
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  background: #fff;
+  font-family: 'Urbanist', 'Inter', sans-serif;
+}
+
+/* ── Variant visibility ── */
+.variant-under-review,
+.variant-shortlisted,
+.variant-rejected { display: none; }
+
+[data-variant="under-review"] .variant-under-review { display: flex; }
+[data-variant="shortlisted"]  .variant-shortlisted  { display: flex; }
+[data-variant="rejected"]     .variant-rejected     { display: flex; }
+
+/* special: applied-date spans are inline */
+.applied-date span { display: none; }
+[data-variant="under-review"] .applied-date .variant-under-review { display: inline; }
+[data-variant="shortlisted"]  .applied-date .variant-shortlisted  { display: inline; }
+[data-variant="rejected"]     .applied-date .variant-rejected     { display: inline; }
+
+/* ── Header ── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 40px;
+  border-bottom: 1px solid #E5E9EC;
+  background: #fff;
+  flex-shrink: 0;
+  box-shadow: 0 4px 20px -4px rgba(19,64,108,0.10);
+  z-index: 10;
+}
+.header-left  { display: flex; align-items: center; gap: 10px; }
+.header-right { display: flex; align-items: center; gap: 16px; }
+.wordmark     { height: 18px; }
+.hdr-notif    { width: 40px; height: 40px; }
+.user-avatar-wrap { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; }
+.user-avatar { width: 100%; height: 100%; object-fit: cover; }
+
+/* ── Page wrap ── */
+.page-wrap {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 40px 20px;
+  gap: 20px;
+}
+
+/* ── Title row ── */
+.page-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  flex-shrink: 0;
+}
+.back-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; border-radius: 8px;
+  text-decoration: none; margin-top: 2px;
+  transition: background .15s; flex-shrink: 0;
+}
+.back-btn:hover { background: #F3F5F7; }
+.title-text { display: flex; flex-direction: column; gap: 2px; }
+.page-heading    { font-size: 24px; font-weight: 700; color: #0F1729; }
+.page-subheading { font-size: 16px; color: #5D646D; font-weight: 400; }
+
+/* ── Profile card ── */
+.profile-card {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid #E5E9EC;
+  min-height: 0;
+}
+
+/* ── Photo panel ── */
+.photo-panel {
+  width: 380px;
+  flex-shrink: 0;
+  position: relative;
+  border-radius: 24px 0 0 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 30px;
+}
+.photo-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.photo-img {
+  width: 113%;
+  height: 100%;
+  object-fit: cover;
+  margin-left: -10.5%;
+}
+.photo-gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 18%),
+    linear-gradient(180deg, rgba(0,0,0,0) 42%, rgba(0,0,0,1) 74%);
+}
+.photo-info {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.photo-name-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.photo-name-age {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.photo-name {
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+}
+.photo-age {
+  font-size: 24px;
+  font-weight: 400;
+  color: #fff;
+}
+.photo-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-size: 14px;
+}
+.photo-tags {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.match-tag-photo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #FAF5FF;
+  color: #9333EA;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: 16px;
+  height: 24px;
+}
+.people-tag {
+  background: rgba(128,128,128,0.2);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: 12px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+}
+
+/* ── Status badges ── */
+.status-badge {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 11px;
+  border-radius: 11px;
+  white-space: nowrap;
+  align-items: center;
+}
+.badge-shortlisted {
+  background: #EFFDF9;
+  border: 1px solid #A9EAD7;
+  color: #01B188;
+}
+.badge-rejected {
+  background: #FFF2EE;
+  border: 1px solid #F1BEBC;
+  color: #BD2835;
+}
+
+/* ── Info panel ── */
+.info-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #F9FAFB;
+  border-radius: 0 24px 24px 0;
+}
+
+/* ── Scrollable content ── */
+.info-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 20px 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.info-scroll::-webkit-scrollbar { width: 4px; }
+.info-scroll::-webkit-scrollbar-track { background: transparent; }
+.info-scroll::-webkit-scrollbar-thumb { background: #CDD1D8; border-radius: 2px; }
+
+/* ── Profile header ── */
+.profile-hdr {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  gap: 16px;
+}
+.profile-hdr-left {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.profile-avatar {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.profile-hdr-names {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.profile-name-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.profile-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0F1729;
+}
+.profile-role {
+  font-size: 16px;
+  color: #5D646D;
+  font-weight: 400;
+}
+
+/* Chat button (shortlisted/rejected top-right) */
+.chat-btn {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  border: 3px solid #86C5FF;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: inset 0 4px 8px #053F5C;
+  transition: background .15s;
+  cursor: pointer;
+}
+.chat-btn:hover { background: #F3F5F7; }
+
+/* ── Contact & info ── */
+.contact-row {
+  display: flex;
+  gap: 16px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  color: #5D646D;
+  flex: 1;
+}
+.lang-exp-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+.lang-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  background: #D4E7F9;
+  border: 1px solid #BADBFB;
+  border-radius: 8px;
+  padding: 9px 13px;
+  font-size: 14px;
+  color: #053F5C;
+}
+.applied-date {
+  font-size: 12px;
+  color: #8C95A3;
+  margin-bottom: 4px;
+}
+
+/* ── Section divider ── */
+.section-divider {
+  height: 1px;
+  background: #DDE1E4;
+  margin: 12px 0;
+}
+.border-bottom {
+  border-bottom: 1px solid #DDE1E4;
+}
+.border-bottom-partial {
+  border-bottom: 1px solid #DDE1E4;
+}
+
+/* ── Insights ── */
+.insights-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 0;
+}
+.section-title-lg {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0F1729;
+  margin-bottom: 4px;
+}
+.section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0F1729;
+  margin-bottom: 8px;
+}
+.insight-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.insight-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #3A3E44;
+}
+.insight-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: #3A3E44;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.insight-value.green { color: #068C38; }
+
+/* ── Application link ── */
+.app-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #D4E7F9;
+  border: 1px solid #3785AC;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 12px 0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background .15s;
+}
+.app-link:hover { background: #c4daf5; }
+.app-link-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #0F1729;
+}
+
+/* ── Content sections ── */
+.content-section {
+  margin-bottom: 16px;
+}
+.summary-text {
+  font-size: 14px;
+  line-height: 20px;
+  color: #3A3E44;
+  text-align: justify;
+}
+.chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.skill-chip {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid;
+  white-space: nowrap;
+}
+.chip-blue   { background: #E6F1FD; border-color: #9DC7F3; color: #054B91; }
+.chip-green  { background: #E8FDE9; border-color: #A2D595; color: #068C38; }
+.chip-purple { background: #FAF5FF; border-color: #E4C7FF; color: #9333EA; }
+
+/* ── Work/Edu items ── */
+.exp-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+}
+.exp-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.exp-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.edu-icon {
+  width: 36px; height: 36px;
+  border-radius: 18px;
+  background: #D4E7F9;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.exp-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.exp-company { font-size: 14px; font-weight: 400; color: #000; line-height: 20px; }
+.exp-role    { font-size: 12px; color: #5F6F84; line-height: 16px; }
+.exp-period  { font-size: 12px; font-weight: 500; color: #000; white-space: nowrap; }
+
+/* ── Lists ── */
+.bullet-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bullet-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+  color: #3A3E44;
+  line-height: 20px;
+}
+.bullet-list li::before {
+  content: '';
+  display: block;
+  width: 4px; height: 4px;
+  border-radius: 2px;
+  background: #3A3E44;
+  flex-shrink: 0;
+  margin-top: 8px;
+}
+.project-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.project-list li {
+  display: flex;
+  gap: 8px;
+  font-size: 14px;
+  color: #3A3E44;
+}
+.project-list li::before {
+  content: '';
+  display: block;
+  width: 4px; height: 4px;
+  border-radius: 2px;
+  background: #3A3E44;
+  flex-shrink: 0;
+  margin-top: 8px;
+}
+.project-list strong { font-size: 14px; font-weight: 600; color: #3A3E44; }
+.project-list p { font-size: 12px; color: #3A3E44; margin-top: 4px; }
+
+/* ── Action bar ── */
+.action-bar {
+  flex-shrink: 0;
+  background: #F9FAFB;
+  border-top: 1px solid #E5E9EC;
+  border-radius: 0 0 24px 0;
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Under Review: 3 buttons */
+.actions-under-review {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 520px;
+}
+.actions-right-group {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.action-btn {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background .15s, transform .1s;
+}
+.action-btn:hover { transform: scale(1.05); }
+.action-reject {
+  border: 4px solid #053F5C;
+  background: #fff;
+  box-shadow: inset 0 4px 8px #053F5C;
+}
+.action-chat {
+  border: 3px solid #86C5FF;
+  background: #fff;
+  box-shadow: inset 0 4px 8px #053F5C;
+}
+.action-accept {
+  background: linear-gradient(137deg, #5299DC 17%, #065C87 53%, #053F5C 89%);
+  border: none;
+}
+
+/* Remove button */
+.remove-btn {
+  width: 100%;
+  height: 48px;
+  background: #BD2835;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 24px;
+  border: none;
+  cursor: pointer;
+  transition: background .15s;
+  align-items: center;
+  justify-content: center;
+  display: none;
+}
+.remove-btn:hover { background: #a02030; }
+
+[data-variant="shortlisted"] .remove-btn.variant-shortlisted { display: flex; }
+[data-variant="rejected"]    .remove-btn.variant-rejected    { display: flex; }
+</style>
+
+<script>
+// ── Read URL params ──
+const params   = new URLSearchParams(window.location.search);
+const tab      = params.get('tab') || 'under-review';   // under-review | shortlisted | rejected
+const name     = params.get('name') || 'Bella Black';
+const fromTab  = params.get('fromTab') || 'under-review'; // which tab to return to
+
+const page = document.getElementById('profile-page')!;
+page.setAttribute('data-variant', tab);
+
+// Set the displayed name
+document.querySelectorAll<HTMLElement>('#photo-name, #profile-name').forEach(el => {
+  el.textContent = decodeURIComponent(name);
+});
+
+// ── Back button: return to correct tab ──
+const backBtn = document.getElementById('back-btn') as HTMLAnchorElement;
+backBtn.href = `/applicants?tab=${tab}`;
+
+// ── Application link: pass tab + name ──
+const appLink = document.getElementById('app-link') as HTMLAnchorElement;
+if (appLink) appLink.href = `/application-detail?tab=${tab}&name=${encodeURIComponent(name)}`;
+
+// ── Remove from Shortlist ──
+document.getElementById('btn-remove-shortlist')?.addEventListener('click', () => {
+  const stored  = JSON.parse(localStorage.getItem('removedFromShortlisted') || '[]') as string[];
+  const decoded = decodeURIComponent(name);
+  if (!stored.includes(decoded)) stored.push(decoded);
+  localStorage.setItem('removedFromShortlisted', JSON.stringify(stored));
+  window.location.href = '/applicants?tab=under-review';
+});
+
+// ── Remove from Rejected ──
+document.getElementById('btn-remove-rejected')?.addEventListener('click', () => {
+  const stored  = JSON.parse(localStorage.getItem('removedFromRejected') || '[]') as string[];
+  const decoded = decodeURIComponent(name);
+  if (!stored.includes(decoded)) stored.push(decoded);
+  localStorage.setItem('removedFromRejected', JSON.stringify(stored));
+  window.location.href = '/applicants?tab=under-review';
+});
+</script>

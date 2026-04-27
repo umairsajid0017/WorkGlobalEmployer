@@ -1,0 +1,363 @@
+---
+// Profile dropdown — triggered by #profile-avatar-btn in the header.
+// Import and place <ProfileDropdown /> anywhere inside the page's root element.
+
+const eyeIcon          = 'https://www.figma.com/api/mcp/asset/af531ad2-077f-4a42-8d3a-0285d4afeb91';
+const personIcon       = 'https://www.figma.com/api/mcp/asset/45a6b11f-753b-44c0-b9a4-38c63fe0dc66';
+const chevronIcon      = 'https://www.figma.com/api/mcp/asset/7e00c1be-7547-495c-960f-659a950475f0';
+const gearIcon         = 'https://www.figma.com/api/mcp/asset/1a69adfd-e425-4c64-8a7d-b317140fbd23';
+const bellIcon         = 'https://www.figma.com/api/mcp/asset/390835dc-5787-4a8c-8e01-52d21f2daf7d';
+const shieldIcon       = 'https://www.figma.com/api/mcp/asset/8597ab8e-5b03-4796-bb25-d6aafac65f18';
+const helpIcon         = 'https://www.figma.com/api/mcp/asset/4c4e913d-f204-47ac-97f9-143eb7522dcb';
+const logoutIcon       = 'https://www.figma.com/api/mcp/asset/077cf0eb-2825-472f-9876-0a089e5dee66';
+---
+
+<!-- Dropdown panel -->
+<div id="profile-dropdown" class="pd-panel hidden" role="dialog" aria-label="Profile menu">
+
+  <!-- Profile Visibility row -->
+  <div class="pd-row pd-visibility-row">
+    <div class="pd-row-left">
+      <div class="pd-icon-wrap">
+        <img src={eyeIcon} alt="" width="18" height="16" />
+      </div>
+      <div class="pd-text">
+        <span class="pd-label">Profile Visibility</span>
+        <span class="pd-sub">Public profile</span>
+      </div>
+    </div>
+    <div class="pd-toggle-wrap">
+      <span class="pd-toggle-label" id="pd-toggle-label">On</span>
+      <button
+        class="pd-toggle on"
+        id="pd-toggle"
+        role="switch"
+        aria-checked="true"
+        aria-label="Toggle profile visibility"
+      >
+        <span class="pd-toggle-knob"></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="pd-divider"></div>
+
+  <!-- Settings & Preferences heading -->
+  <p class="pd-section-title">Settings &amp; Preferences</p>
+
+  <!-- Menu items -->
+  <div class="pd-menu">
+
+    <button class="pd-item">
+      <div class="pd-row-left">
+        <div class="pd-icon-wrap">
+          <img src={personIcon} alt="" width="18" height="18" />
+        </div>
+        <div class="pd-text">
+          <span class="pd-label">Profile Settings</span>
+          <span class="pd-sub">Edit Profile</span>
+        </div>
+      </div>
+      <img src={chevronIcon} alt="" class="pd-chevron" width="8" height="14" />
+    </button>
+
+    <button class="pd-item">
+      <div class="pd-row-left">
+        <div class="pd-icon-wrap">
+          <img src={gearIcon} alt="" width="18" height="18" />
+        </div>
+        <div class="pd-text">
+          <span class="pd-label">Account Settings</span>
+          <span class="pd-sub">Password &amp; security</span>
+        </div>
+      </div>
+      <img src={chevronIcon} alt="" class="pd-chevron" width="8" height="14" />
+    </button>
+
+    <button class="pd-item">
+      <div class="pd-row-left">
+        <div class="pd-icon-wrap">
+          <img src={bellIcon} alt="" width="16" height="18" />
+        </div>
+        <div class="pd-text">
+          <span class="pd-label">Notifications</span>
+          <span class="pd-sub">Manage alerts</span>
+        </div>
+      </div>
+      <img src={chevronIcon} alt="" class="pd-chevron" width="8" height="14" />
+    </button>
+
+    <button class="pd-item">
+      <div class="pd-row-left">
+        <div class="pd-icon-wrap">
+          <img src={shieldIcon} alt="" width="18" height="18" />
+        </div>
+        <div class="pd-text">
+          <span class="pd-label">Privacy Controls</span>
+          <span class="pd-sub">Data &amp; permissions</span>
+        </div>
+      </div>
+      <img src={chevronIcon} alt="" class="pd-chevron" width="8" height="14" />
+    </button>
+
+    <button class="pd-item">
+      <div class="pd-row-left">
+        <div class="pd-icon-wrap">
+          <img src={helpIcon} alt="" width="18" height="18" />
+        </div>
+        <div class="pd-text">
+          <span class="pd-label">Help &amp; Support</span>
+          <span class="pd-sub">FAQs &amp; contact</span>
+        </div>
+      </div>
+      <img src={chevronIcon} alt="" class="pd-chevron" width="8" height="14" />
+    </button>
+
+  </div>
+
+  <!-- Log Out -->
+  <button class="pd-logout" id="pd-logout">
+    <img src={logoutIcon} alt="" width="16" height="16" />
+    <span>Log Out</span>
+  </button>
+
+</div>
+
+<style>
+/* ── Panel ── */
+.pd-panel {
+  position: fixed;
+  top: 68px;        /* just below header */
+  right: 32px;
+  z-index: 999;
+  width: 296px;
+  background: #fff;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0px 4px 32px 0px rgba(0, 0, 0, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-family: 'Urbanist', sans-serif;
+  /* Animate in */
+  transform-origin: top right;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.pd-panel.hidden {
+  display: none !important;
+}
+.pd-panel.entering {
+  animation: pdSlideIn 0.18s ease forwards;
+}
+@keyframes pdSlideIn {
+  from { opacity: 0; transform: scale(0.94) translateY(-6px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0);    }
+}
+
+/* ── Visibility row ── */
+.pd-visibility-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pd-row-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pd-icon-wrap {
+  width: 40px; height: 40px;
+  background: #D4E7F9;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.pd-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.pd-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0F1729;
+  white-space: nowrap;
+}
+.pd-sub {
+  font-size: 12px;
+  font-weight: 400;
+  color: #5F6F84;
+  white-space: nowrap;
+}
+
+/* ── Toggle ── */
+.pd-toggle-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.pd-toggle-label {
+  font-size: 14px;
+  font-weight: 400;
+  color: #3A3E44;
+  min-width: 18px;
+  text-align: right;
+}
+.pd-toggle {
+  position: relative;
+  width: 40px;
+  height: 20px;
+  border-radius: 10px;
+  background: #CDD1D8;
+  border: none;
+  cursor: pointer;
+  transition: background 0.22s;
+  flex-shrink: 0;
+  padding: 0;
+}
+.pd-toggle.on {
+  background: #053F5C;
+}
+.pd-toggle-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  transition: transform 0.22s;
+}
+.pd-toggle.on .pd-toggle-knob {
+  transform: translateX(20px);
+}
+
+/* ── Divider ── */
+.pd-divider {
+  height: 1px;
+  background: #E5E9EC;
+  margin: 0 -4px;
+}
+
+/* ── Section title ── */
+.pd-section-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #0F1729;
+  line-height: 24px;
+}
+
+/* ── Menu ── */
+.pd-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pd-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 6px;
+  background: none;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: 'Urbanist', sans-serif;
+  text-align: left;
+  transition: background 0.15s;
+  gap: 8px;
+}
+.pd-item:hover {
+  background: #F3F5F7;
+}
+.pd-chevron {
+  flex-shrink: 0;
+  opacity: 0.6;
+}
+
+/* ── Log Out ── */
+.pd-logout {
+  width: 100%;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #FEF2F2;
+  border: 1px solid #FEE2E2;
+  border-radius: 24px;
+  cursor: pointer;
+  font-family: 'Urbanist', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #BD2835;
+  transition: background 0.15s;
+}
+.pd-logout:hover {
+  background: #fee2e2;
+}
+</style>
+
+<script>
+(function () {
+  const panel   = document.getElementById('profile-dropdown')!;
+  const trigger = document.getElementById('profile-avatar-btn');
+  const toggle  = document.getElementById('pd-toggle') as HTMLButtonElement;
+  const label   = document.getElementById('pd-toggle-label')!;
+  const logout  = document.getElementById('pd-logout')!;
+
+  if (!trigger || !panel) return;
+
+  function openPanel() {
+    panel.classList.remove('hidden');
+    panel.classList.add('entering');
+    panel.addEventListener('animationend', () => panel.classList.remove('entering'), { once: true });
+  }
+
+  function closePanel() {
+    panel.classList.add('hidden');
+  }
+
+  trigger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (panel.classList.contains('hidden')) openPanel();
+    else closePanel();
+  });
+
+  // Close on outside click
+  document.addEventListener('click', (e) => {
+    if (!panel.contains(e.target as Node)) closePanel();
+  });
+
+  // Close on Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closePanel();
+  });
+
+  // Toggle switch
+  if (toggle) {
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOn = toggle.getAttribute('aria-checked') === 'true';
+      toggle.setAttribute('aria-checked', isOn ? 'false' : 'true');
+      toggle.classList.toggle('on', !isOn);
+      label.textContent = isOn ? 'Off' : 'On';
+    });
+  }
+
+  // Log out
+  if (logout) {
+    logout.addEventListener('click', () => {
+      closePanel();
+      window.location.href = '/signin';
+    });
+  }
+})();
+</script>

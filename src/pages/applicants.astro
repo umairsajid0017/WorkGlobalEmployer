@@ -1,0 +1,834 @@
+---
+import Layout from '../layouts/Layout.astro';
+import MascotLogo from '../components/MascotLogo.astro';
+import ProfileDropdown from '../components/ProfileDropdown.astro';
+
+const wordmarkUrl   = '/assets/ui/wordmark.svg';
+const userAvatarUrl = '/assets/ui/user-avatar.png';
+
+/* ── Figma assets ── */
+const backArrow    = 'https://www.figma.com/api/mcp/asset/ba7a7946-ac16-4197-afb6-7fbf69d1038e';
+const filterIcon   = 'https://www.figma.com/api/mcp/asset/b1b6696e-b42e-424c-9295-3d00ba5ac0bb';
+const photoUrl     = 'https://www.figma.com/api/mcp/asset/42748691-fcab-4b5b-aae1-eaedd7ee4b31';
+const workIcon     = 'https://www.figma.com/api/mcp/asset/c11e5949-670a-48aa-ab91-3c824156f56b';
+const locationIcon = 'https://www.figma.com/api/mcp/asset/b0ebe058-47bc-4145-b8b4-48f307afbe0c';
+const langIcon     = 'https://www.figma.com/api/mcp/asset/ff73a3b9-05ce-408c-9f9f-ee3eb5cf0f30';
+const timeIcon     = 'https://www.figma.com/api/mcp/asset/efeb023d-ba02-48e0-b0c7-fc8e2d45c9c0';
+const highMatchIcon = 'https://www.figma.com/api/mcp/asset/555aef53-17cf-4bf7-97b7-258ee2668bd3';
+const goodFitIcon   = 'https://www.figma.com/api/mcp/asset/a072410e-c53a-4a5a-9783-0e5f08305659';
+const lowMatchIcon  = 'https://www.figma.com/api/mcp/asset/de7d1cda-6f1e-4243-afac-206f6c769ccb';
+
+type Applicant = {
+  name: string; role: string; match: 'high' | 'good' | 'low';
+  expNum: number; yrs: string;
+  location: string; lang: string;
+  time: string; timeNum: number;
+  dateLabel?: string;
+};
+
+const underReview: Applicant[] = [
+  { name:'Sara Chen',        role:'Senior Product Designer', match:'high', expNum:5,  yrs:'5 Yrs Exp',  location:'New York, US',  lang:'English',    time:'2 hours ago',  timeNum:1 },
+  { name:'James Miller',     role:'Senior Product Designer', match:'high', expNum:7,  yrs:'7 Yrs Exp',  location:'London, UK',    lang:'English',    time:'3 hours ago',  timeNum:2 },
+  { name:'Priya Sharma',     role:'Senior Product Designer', match:'good', expNum:4,  yrs:'4 Yrs Exp',  location:'Mumbai, IN',    lang:'Hindi',      time:'5 hours ago',  timeNum:3 },
+  { name:'Carlos Rivera',    role:'Senior Product Designer', match:'high', expNum:6,  yrs:'6 Yrs Exp',  location:'Madrid, ES',    lang:'Spanish',    time:'6 hours ago',  timeNum:4 },
+  { name:'Liu Wei',          role:'Senior Product Designer', match:'low',  expNum:2,  yrs:'2 Yrs Exp',  location:'Shanghai, CN',  lang:'Chinese',    time:'8 hours ago',  timeNum:5 },
+  { name:'Amira Hassan',     role:'Senior Product Designer', match:'high', expNum:8,  yrs:'8 Yrs Exp',  location:'Cairo, EG',     lang:'Arabic',     time:'1 day ago',    timeNum:6 },
+  { name:'Tom Erikson',      role:'Senior Product Designer', match:'good', expNum:3,  yrs:'3 Yrs Exp',  location:'Oslo, NO',      lang:'Norwegian',  time:'1 day ago',    timeNum:7 },
+  { name:'Fatima Al-Zahra',  role:'Senior Product Designer', match:'low',  expNum:2,  yrs:'2 Yrs Exp',  location:'Dubai, AE',     lang:'Arabic',     time:'2 days ago',   timeNum:8 },
+  { name:'Kenji Nakamura',   role:'Senior Product Designer', match:'low',  expNum:1,  yrs:'1 Yr Exp',   location:'Tokyo, JP',     lang:'Japanese',   time:'2 days ago',   timeNum:9 },
+  { name:'Elena Petrov',     role:'Senior Product Designer', match:'low',  expNum:2,  yrs:'2 Yrs Exp',  location:'Moscow, RU',    lang:'Russian',    time:'3 days ago',   timeNum:10 },
+];
+
+const aiShortlisted: Applicant[] = [
+  { name:'Sara Chen',        role:'Senior Product Designer', match:'high', expNum:5,  yrs:'5 Yrs Exp',  location:'New York, US',  lang:'English',    time:'2 hours ago',  timeNum:1 },
+  { name:'James Miller',     role:'Senior Product Designer', match:'high', expNum:7,  yrs:'7 Yrs Exp',  location:'London, UK',    lang:'English',    time:'3 hours ago',  timeNum:2 },
+  { name:'Priya Sharma',     role:'Senior Product Designer', match:'good', expNum:4,  yrs:'4 Yrs Exp',  location:'Mumbai, IN',    lang:'Hindi',      time:'5 hours ago',  timeNum:3 },
+  { name:'Carlos Rivera',    role:'Senior Product Designer', match:'high', expNum:6,  yrs:'6 Yrs Exp',  location:'Madrid, ES',    lang:'Spanish',    time:'6 hours ago',  timeNum:4 },
+  { name:'Liu Wei',          role:'Senior Product Designer', match:'low',  expNum:2,  yrs:'2 Yrs Exp',  location:'Shanghai, CN',  lang:'Chinese',    time:'8 hours ago',  timeNum:5 },
+  { name:'Amira Hassan',     role:'Senior Product Designer', match:'high', expNum:8,  yrs:'8 Yrs Exp',  location:'Cairo, EG',     lang:'Arabic',     time:'1 day ago',    timeNum:6 },
+  { name:'Tom Erikson',      role:'Senior Product Designer', match:'good', expNum:3,  yrs:'3 Yrs Exp',  location:'Oslo, NO',      lang:'Norwegian',  time:'1 day ago',    timeNum:7 },
+  { name:'Fatima Al-Zahra',  role:'Senior Product Designer', match:'low',  expNum:2,  yrs:'2 Yrs Exp',  location:'Dubai, AE',     lang:'Arabic',     time:'2 days ago',   timeNum:8 },
+];
+
+const shortlisted: Applicant[] = [
+  { name:'Sara Chen',        role:'Senior Product Designer', match:'high', expNum:10, yrs:'10 yrs', location:'San Francisco, USA', lang:'English, +2 more', time:'about 2 hrs ago', timeNum:1,  dateLabel:'Shortlisted on 09/12/2025' },
+  { name:'James Miller',     role:'Senior Product Designer', match:'high', expNum:10, yrs:'10 yrs', location:'San Francisco, USA', lang:'English, +2 more', time:'about 2 hrs ago', timeNum:2,  dateLabel:'Shortlisted on 09/12/2025' },
+  { name:'Priya Sharma',     role:'Senior Product Designer', match:'high', expNum:10, yrs:'10 yrs', location:'San Francisco, USA', lang:'English, +2 more', time:'about 2 hrs ago', timeNum:3,  dateLabel:'Shortlisted on 09/12/2025' },
+  { name:'Carlos Rivera',    role:'Senior Product Designer', match:'high', expNum:10, yrs:'10 yrs', location:'San Francisco, USA', lang:'English, +2 more', time:'about 2 hrs ago', timeNum:4,  dateLabel:'Shortlisted on 09/12/2025' },
+  { name:'Liu Wei',          role:'Senior Product Designer', match:'good', expNum:8,  yrs:'8 yrs',  location:'San Francisco, USA', lang:'English, +2 more', time:'about 2 hrs ago', timeNum:5,  dateLabel:'Shortlisted on 09/12/2025' },
+  { name:'Amira Hassan',     role:'Senior Product Designer', match:'good', expNum:8,  yrs:'8 yrs',  location:'San Francisco, USA', lang:'English, +2 more', time:'about 2 hrs ago', timeNum:6,  dateLabel:'Shortlisted on 09/12/2025' },
+  { name:'Tom Erikson',      role:'Senior Product Designer', match:'low',  expNum:3,  yrs:'3 yrs',  location:'San Francisco, USA', lang:'English, +2 more', time:'about 2 hrs ago', timeNum:7,  dateLabel:'Shortlisted on 09/12/2025' },
+  { name:'Fatima Al-Zahra',  role:'Senior Product Designer', match:'low',  expNum:2,  yrs:'2 yrs',  location:'San Francisco, USA', lang:'English, +2 more', time:'about 2 hrs ago', timeNum:8,  dateLabel:'Shortlisted on 09/12/2025' },
+  { name:'Kenji Nakamura',   role:'Senior Product Designer', match:'low',  expNum:1,  yrs:'1 yr',   location:'San Francisco, USA', lang:'English, +2 more', time:'about 2 hrs ago', timeNum:9,  dateLabel:'Shortlisted on 09/12/2025' },
+  { name:'Elena Petrov',     role:'Senior Product Designer', match:'low',  expNum:2,  yrs:'2 yrs',  location:'San Francisco, USA', lang:'English, +2 more', time:'about 2 hrs ago', timeNum:10, dateLabel:'Shortlisted on 09/12/2025' },
+];
+
+const rejected: Applicant[] = [
+  { name:'Sara Chen',        role:'Senior Product Designer', match:'high', expNum:10, yrs:'10 yrs', location:'San Francisco, USA', lang:'English, +2 more', time:'about 2 hrs ago', timeNum:1,  dateLabel:'Rejected on 09/12/2025' },
+  { name:'James Miller',     role:'Senior Product Designer', match:'high', expNum:10, yrs:'10 yrs', location:'San Francisco, USA', lang:'English, +2 more', time:'about 2 hrs ago', timeNum:2,  dateLabel:'Rejected on 09/12/2025' },
+  { name:'Priya Sharma',     role:'Senior Product Designer', match:'high', expNum:10, yrs:'10 yrs', location:'San Francisco, USA', lang:'English, +2 more', time:'about 2 hrs ago', timeNum:3,  dateLabel:'Rejected on 09/12/2025' },
+  { name:'Carlos Rivera',    role:'Senior Product Designer', match:'high', expNum:10, yrs:'10 yrs', location:'San Francisco, USA', lang:'English, +2 more', time:'about 2 hrs ago', timeNum:4,  dateLabel:'Rejected on 09/12/2025' },
+  { name:'Liu Wei',          role:'Senior Product Designer', match:'good', expNum:8,  yrs:'8 yrs',  location:'San Francisco, USA', lang:'English, +2 more', time:'about 2 hrs ago', timeNum:5,  dateLabel:'Rejected on 09/12/2025' },
+  { name:'Amira Hassan',     role:'Senior Product Designer', match:'good', expNum:8,  yrs:'8 yrs',  location:'San Francisco, USA', lang:'English, +2 more', time:'about 2 hrs ago', timeNum:6,  dateLabel:'Rejected on 09/12/2025' },
+  { name:'Tom Erikson',      role:'Senior Product Designer', match:'low',  expNum:3,  yrs:'3 yrs',  location:'San Francisco, USA', lang:'English, +2 more', time:'about 2 hrs ago', timeNum:7,  dateLabel:'Rejected on 09/12/2025' },
+  { name:'Fatima Al-Zahra',  role:'Senior Product Designer', match:'low',  expNum:2,  yrs:'2 yrs',  location:'San Francisco, USA', lang:'English, +2 more', time:'about 2 hrs ago', timeNum:8,  dateLabel:'Rejected on 09/12/2025' },
+  { name:'Kenji Nakamura',   role:'Senior Product Designer', match:'low',  expNum:1,  yrs:'1 yr',   location:'San Francisco, USA', lang:'English, +2 more', time:'about 2 hrs ago', timeNum:9,  dateLabel:'Rejected on 09/12/2025' },
+  { name:'Elena Petrov',     role:'Senior Product Designer', match:'low',  expNum:2,  yrs:'2 yrs',  location:'San Francisco, USA', lang:'English, +2 more', time:'about 2 hrs ago', timeNum:10, dateLabel:'Rejected on 09/12/2025' },
+];
+
+const tabs = [
+  { key: 'under-review',   label: 'Under Review',   data: underReview   },
+  { key: 'ai-shortlisted', label: 'AI Shortlisted', data: aiShortlisted },
+  { key: 'shortlisted',    label: 'Shortlisted',    data: shortlisted   },
+  { key: 'rejected',       label: 'Rejected',       data: rejected      },
+];
+---
+
+<Layout title="Applicants — WorkGlobal">
+<div class="app">
+
+  <!-- ═══ HEADER ═══ -->
+  <header class="header">
+    <div class="header-left">
+      <MascotLogo size="sm" />
+      <div style="padding-top:8px">
+        <img src={wordmarkUrl} alt="workglobal" class="wordmark" />
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="hdr-icon-btn" aria-label="Notifications">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+      </button>
+      <div class="user-avatar-wrap" id="profile-avatar-btn" style="cursor:pointer">
+        <img src={userAvatarUrl} alt="User" class="user-avatar" />
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══ PAGE ═══ -->
+  <div class="page-wrap">
+
+    <!-- Page Title + Tabs -->
+    <div class="page-title-section">
+      <div class="title-row">
+        <a href="/job-detail" class="back-btn" aria-label="Back">
+          <img src={backArrow} alt="back" width="20" height="20" />
+        </a>
+        <div class="title-text-wrap">
+          <h1 class="page-heading">Applicants</h1>
+          <p class="page-subheading">Senior Product Designer</p>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        {tabs.map((t, i) => (
+          <button
+            class={`tab${i === 0 ? ' active' : ''}`}
+            data-tab={t.key}
+            role="tab"
+            aria-selected={i === 0 ? 'true' : 'false'}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="content-row">
+
+      <!-- ── Filters Panel ── -->
+      <aside class="filters-panel">
+        <div class="filter-header">
+          <img src={filterIcon} alt="" width="18" height="18" />
+          <span class="filter-heading">Filters</span>
+        </div>
+
+        <!-- Sort by -->
+        <div class="filter-group">
+          <p class="filter-label">Sort by</p>
+          <!-- Row 1: recency (radio group) -->
+          <div class="chip-row" data-sort-group="recency">
+            <button class="chip" data-sort="recent">Most recent</button>
+            <button class="chip" data-sort="oldest">Most old</button>
+          </div>
+          <!-- Row 2: experience (radio group) -->
+          <div class="chip-row" data-sort-group="experience">
+            <button class="chip" data-sort="exp-high">Highest Experience</button>
+            <button class="chip" data-sort="exp-low">Lowest Experience</button>
+          </div>
+        </div>
+
+        <!-- Status filter -->
+        <div class="filter-group">
+          <p class="filter-label">Status</p>
+          <div class="chip-row chip-row--wrap">
+            <button class="chip chip--status" data-status="high">High Match</button>
+            <button class="chip chip--status" data-status="good">Good Fit</button>
+            <button class="chip chip--status" data-status="low">Low Match</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ── Tab Content Panels ── -->
+      <div class="panels-wrap">
+        {tabs.map((t, i) => (
+          <div
+            class={`tab-panel${i === 0 ? ' active' : ''}`}
+            data-panel={t.key}
+            role="tabpanel"
+          >
+            <div class="cards-list">
+              {t.data.map((a) => (
+                <a
+                  href={`/applicant-detail?tab=${t.key}&name=${encodeURIComponent(a.name)}`}
+                  class={`applicant-card match-${a.match}`}
+                  data-match={a.match}
+                  data-exp={a.expNum}
+                  data-time={a.timeNum}
+                  data-name={a.name}
+                >
+                  <img src={photoUrl} alt={a.name} class="applicant-photo" />
+                  <div class="applicant-info">
+                    <div class="applicant-top-row">
+                      <div class="applicant-name-row">
+                        <p class="applicant-name">{a.name}</p>
+                        {t.key === 'shortlisted' && (
+                          <span class="card-status-badge badge-shortlisted">Shortlisted</span>
+                        )}
+                        {t.key === 'rejected' && (
+                          <span class="card-status-badge badge-rejected">Rejected</span>
+                        )}
+                        <p class="applicant-role">{a.role}</p>
+                      </div>
+                      <div class={`match-tag tag-${a.match}`}>
+                        {a.match === 'high' && <img src={highMatchIcon} alt="" width="10" height="10" />}
+                        {a.match === 'good' && <img src={goodFitIcon}   alt="" width="10" height="10" />}
+                        {a.match === 'low'  && <img src={lowMatchIcon}  alt="" width="10" height="10" />}
+                        <span>
+                          {a.match === 'high' ? 'High Match' : a.match === 'good' ? 'Good Fit' : 'Low Match'}
+                        </span>
+                      </div>
+                    </div>
+                    <div class="applicant-meta">
+                      <span class="meta-item">
+                        <img src={workIcon}     alt="" width="14" height="14" />
+                        {a.yrs}
+                      </span>
+                      <span class="meta-item">
+                        <img src={locationIcon} alt="" width="14" height="14" />
+                        {a.location}
+                      </span>
+                      <span class="meta-item">
+                        <img src={langIcon}     alt="" width="14" height="14" />
+                        {a.lang}
+                      </span>
+                      <span class="meta-item">
+                        <img src={timeIcon}     alt="" width="14" height="14" />
+                        {a.time}
+                      </span>
+                      {a.dateLabel && (
+                        <span class="meta-date">{a.dateLabel}</span>
+                      )}
+                    </div>
+                  </div>
+                </a>
+              ))}
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination-row">
+              <div class="pag-left">
+                <span class="pag-label">Rows per page:</span>
+                <div class="pag-select">
+                  <span class="pag-count">10</span>
+                  <svg width="10" height="6" viewBox="0 0 10 6" fill="none">
+                    <path d="M1 1L5 5L9 1" stroke="#053F5C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <span class="pag-info">1 - 10 of 30 rows</span>
+              </div>
+              <div class="pag-right">
+                <span class="pag-label">Page:</span>
+                <div class="pag-pages">
+                  <button class="pag-nav prev" aria-label="Previous page">
+                    <svg width="7" height="12" viewBox="0 0 7 12" fill="none">
+                      <path d="M6 1L1 6L6 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                  <button class="pag-page active">1</button>
+                  <button class="pag-page">2</button>
+                  <button class="pag-page">3</button>
+                  <span class="pag-ellipsis">...</span>
+                  <button class="pag-page">10</button>
+                  <button class="pag-nav next" aria-label="Next page">
+                    <svg width="7" height="12" viewBox="0 0 7 12" fill="none">
+                      <path d="M1 1L6 6L1 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </div>
+
+</div>
+  <ProfileDropdown />
+</Layout>
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+img { display: block; }
+button { cursor: pointer; font-family: inherit; border: none; background: none; }
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  background: #fff;
+  font-family: 'Urbanist', 'Inter', sans-serif;
+}
+
+/* ── Header ── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 40px;
+  border-bottom: 1px solid #E5E9EC;
+  background: #fff;
+  flex-shrink: 0;
+  box-shadow: 0 4px 20px -4px rgba(19,64,108,0.10);
+  z-index: 10;
+}
+.header-left  { display: flex; align-items: center; gap: 10px; }
+.header-right { display: flex; align-items: center; gap: 16px; }
+.wordmark     { height: 18px; }
+.hdr-icon-btn {
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; color: #5D646D;
+  transition: background .15s;
+}
+.hdr-icon-btn:hover { background: #F3F5F7; }
+.user-avatar-wrap { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; }
+.user-avatar { width: 100%; height: 100%; object-fit: cover; }
+
+/* ── Page wrap ── */
+.page-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ── Title section ── */
+.page-title-section {
+  padding: 20px 40px 0;
+  flex-shrink: 0;
+}
+.title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.back-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px; height: 30px;
+  border-radius: 8px;
+  text-decoration: none;
+  margin-top: 2px;
+  transition: background .15s;
+  flex-shrink: 0;
+}
+.back-btn:hover { background: #F3F5F7; }
+.title-text-wrap { display: flex; flex-direction: column; gap: 2px; }
+.page-heading    { font-size: 24px; font-weight: 700; color: #0F1729; line-height: 1.2; }
+.page-subheading { font-size: 16px; color: #5D646D; font-weight: 400; }
+
+/* ── Tabs ── */
+.tabs {
+  display: flex;
+  gap: 64px;
+  border-bottom: 1px solid #E5E9EC;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+.tab {
+  padding: 8px 0 10px;
+  font-size: 16px;
+  font-weight: 400;
+  color: #8C95A3;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color .15s, border-color .15s;
+  white-space: nowrap;
+}
+.tab:hover { color: #053F5C; }
+.tab.active {
+  color: #053F5C;
+  border-bottom-color: #053F5C;
+  font-weight: 600;
+}
+
+/* ── Content row ── */
+.content-row {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+/* ── Filters panel ── */
+.filters-panel {
+  width: 300px;
+  flex-shrink: 0;
+  background: #F3F5F7;
+  padding: 24px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-radius: 0 0 0 24px;
+}
+.filter-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.filter-heading {
+  font-size: 20px;
+  font-weight: 700;
+  color: #053F5C;
+}
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 0;
+  border-bottom: 1px solid #E5E9EC;
+}
+.filter-group:last-child { border-bottom: none; }
+.filter-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: #131414;
+}
+.chip-row {
+  display: flex;
+  gap: 8px;
+}
+.chip-row--wrap { flex-wrap: wrap; }
+.chip {
+  padding: 6px 16px;
+  border-radius: 18px;
+  font-size: 14px;
+  font-weight: 400;
+  color: #0F1729;
+  border: 1px solid #CDD1D8;
+  background: #fff;
+  transition: background .15s, border-color .15s, color .15s;
+  white-space: nowrap;
+}
+.chip:hover { border-color: #053F5C; color: #053F5C; }
+.chip.active {
+  background: #D4E7F9;
+  border-color: #053F5C;
+  color: #053F5C;
+  font-weight: 500;
+}
+
+/* ── Panels wrap ── */
+.panels-wrap {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Tab panel ── */
+.tab-panel {
+  display: none;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+  padding: 24px 32px 16px;
+  gap: 16px;
+}
+.tab-panel.active {
+  display: flex;
+}
+
+/* ── Cards list ── */
+.cards-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: 6px;
+}
+.cards-list::-webkit-scrollbar { width: 4px; }
+.cards-list::-webkit-scrollbar-track { background: transparent; }
+.cards-list::-webkit-scrollbar-thumb { background: #CDD1D8; border-radius: 2px; }
+
+/* ── Applicant card ── */
+.applicant-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: rgba(255,255,255,0.6);
+  border-radius: 24px;
+  border: 1px solid #CDD1D8;
+  box-shadow: inset 4px 4px 8px rgba(0,110,164,0.16);
+  transition: box-shadow .2s, transform .15s;
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+}
+.applicant-card:hover {
+  box-shadow: inset 4px 4px 8px rgba(0,110,164,0.16), 0 4px 16px rgba(0,0,0,0.08);
+  transform: translateY(-1px);
+}
+.applicant-card.hidden { display: none; }
+
+.applicant-photo {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 1.33px 2.67px rgba(0,0,0,0.05);
+}
+.applicant-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.applicant-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.applicant-name-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.applicant-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #0F1729;
+}
+.card-status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  width: fit-content;
+}
+.badge-shortlisted {
+  background: #EFFDF9;
+  border: 1px solid #A9EAD7;
+  color: #01B188;
+}
+.badge-rejected {
+  background: #FFF2EE;
+  border: 1px solid #F1BEBC;
+  color: #BD2835;
+}
+.applicant-role {
+  font-size: 14px;
+  color: #0F1729;
+  font-weight: 400;
+}
+.match-tag {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  height: 24px;
+}
+.tag-high { background: #E8FDE9; color: #068C38; }
+.tag-good { background: #FAF5FF; color: #9333EA; }
+.tag-low  { background: #FFF8E7; color: #E8A700; border: 1px solid #FFEAB3; }
+
+/* ── Meta row ── */
+.applicant-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+}
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #5F6F84;
+  white-space: nowrap;
+}
+.meta-date {
+  font-size: 12px;
+  color: #8C95A3;
+  white-space: nowrap;
+  font-weight: 400;
+}
+
+/* ── Pagination ── */
+.pagination-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  padding-top: 4px;
+}
+.pag-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.pag-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.pag-label {
+  font-size: 16px;
+  font-weight: 500;
+  color: #3A3E44;
+}
+.pag-right .pag-label { color: #0F1729; }
+.pag-select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid #053F5C;
+  border-radius: 4px;
+  padding: 5px 8px;
+  height: 32px;
+  width: 60px;
+  cursor: pointer;
+}
+.pag-count {
+  font-size: 16px;
+  font-weight: 500;
+  color: #053F5C;
+}
+.pag-info {
+  font-size: 14px;
+  color: #5F6F84;
+}
+.pag-pages {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pag-page {
+  width: 34px; height: 32px;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #053F5C;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid #CDD1D8;
+  background: #fff;
+  transition: background .15s, color .15s;
+}
+.pag-page:hover { background: #F3F5F7; }
+.pag-page.active {
+  background: #D4E7F9;
+  border-color: #053F5C;
+}
+.pag-ellipsis {
+  width: 34px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: #053F5C;
+  border: 1px solid #CDD1D8;
+  border-radius: 4px;
+  background: #fff;
+}
+.pag-nav {
+  width: 34px; height: 32px;
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  color: #5D646D;
+  border: 1px solid #CDD1D8;
+  background: #fff;
+  transition: background .15s, color .15s;
+}
+.pag-nav:hover { background: #F3F5F7; }
+.pag-nav.next {
+  background: #053F5C;
+  border-color: #053F5C;
+  color: #fff;
+}
+.pag-nav.next:hover { background: #042e44; }
+</style>
+
+<script>
+// ── Tab switching ──
+const tabBtns   = document.querySelectorAll<HTMLButtonElement>('.tab');
+const tabPanels = document.querySelectorAll<HTMLElement>('.tab-panel');
+
+function activateTab(key: string) {
+  tabBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+  const targetBtn = document.querySelector<HTMLButtonElement>(`[data-tab="${key}"]`);
+  if (targetBtn) { targetBtn.classList.add('active'); targetBtn.setAttribute('aria-selected', 'true'); }
+  tabPanels.forEach(p => p.classList.remove('active'));
+  const panel = document.querySelector<HTMLElement>(`[data-panel="${key}"]`);
+  if (panel) panel.classList.add('active');
+}
+
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    activateTab(btn.dataset.tab!);
+    applyFilters();
+  });
+});
+
+// ── On load: activate tab from URL param ──
+const urlParams = new URLSearchParams(window.location.search);
+const tabParam  = urlParams.get('tab');
+if (tabParam) activateTab(tabParam);
+
+// ── On load: hide cards removed via "Remove from Shortlist/Rejected" ──
+const removedFromShortlisted = JSON.parse(localStorage.getItem('removedFromShortlisted') || '[]') as string[];
+const removedFromRejected    = JSON.parse(localStorage.getItem('removedFromRejected')    || '[]') as string[];
+
+removedFromShortlisted.forEach(name => {
+  document.querySelectorAll<HTMLElement>('[data-panel="shortlisted"] .applicant-card').forEach(card => {
+    if (card.dataset.name === name) card.classList.add('hidden');
+  });
+});
+removedFromRejected.forEach(name => {
+  document.querySelectorAll<HTMLElement>('[data-panel="rejected"] .applicant-card').forEach(card => {
+    if (card.dataset.name === name) card.classList.add('hidden');
+  });
+});
+
+// ── Filter state ──
+let activeSortRecency   = '';   // 'recent' | 'oldest' | ''
+let activeSortExp       = '';   // 'exp-high' | 'exp-low' | ''
+const activeStatuses    = new Set<string>(); // 'high' | 'good' | 'low'
+
+// Sort: radio within each group
+document.querySelectorAll<HTMLButtonElement>('[data-sort]').forEach(chip => {
+  chip.addEventListener('click', () => {
+    const sort  = chip.dataset.sort!;
+    const group = chip.closest<HTMLElement>('[data-sort-group]')!.dataset.sortGroup!;
+
+    if (group === 'recency') {
+      if (activeSortRecency === sort) {
+        activeSortRecency = '';
+        chip.classList.remove('active');
+      } else {
+        activeSortRecency = sort;
+        chip.closest('[data-sort-group]')!
+          .querySelectorAll('.chip')
+          .forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+      }
+    } else {
+      if (activeSortExp === sort) {
+        activeSortExp = '';
+        chip.classList.remove('active');
+      } else {
+        activeSortExp = sort;
+        chip.closest('[data-sort-group]')!
+          .querySelectorAll('.chip')
+          .forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+      }
+    }
+
+    applyFilters();
+  });
+});
+
+// Status: multi-select toggle
+document.querySelectorAll<HTMLButtonElement>('[data-status]').forEach(chip => {
+  chip.addEventListener('click', () => {
+    const status = chip.dataset.status!;
+    if (activeStatuses.has(status)) {
+      activeStatuses.delete(status);
+      chip.classList.remove('active');
+    } else {
+      activeStatuses.add(status);
+      chip.classList.add('active');
+    }
+    applyFilters();
+  });
+});
+
+function applyFilters() {
+  const activePanel = document.querySelector<HTMLElement>('.tab-panel.active');
+  if (!activePanel) return;
+
+  const cards = Array.from(activePanel.querySelectorAll<HTMLElement>('.applicant-card'));
+
+  // 1. Status filter
+  cards.forEach(card => {
+    const match = card.dataset.match!;
+    if (activeStatuses.size === 0 || activeStatuses.has(match)) {
+      card.classList.remove('hidden');
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+
+  // 2. Sort
+  const visible = cards.filter(c => !c.classList.contains('hidden'));
+  const list    = activePanel.querySelector<HTMLElement>('.cards-list')!;
+
+  // Determine sort key (experience takes precedence over recency if both set)
+  if (activeSortExp === 'exp-high') {
+    visible.sort((a, b) => Number(b.dataset.exp) - Number(a.dataset.exp));
+  } else if (activeSortExp === 'exp-low') {
+    visible.sort((a, b) => Number(a.dataset.exp) - Number(b.dataset.exp));
+  } else if (activeSortRecency === 'recent') {
+    visible.sort((a, b) => Number(a.dataset.time) - Number(b.dataset.time));
+  } else if (activeSortRecency === 'oldest') {
+    visible.sort((a, b) => Number(b.dataset.time) - Number(a.dataset.time));
+  }
+
+  // Re-append in sorted order (hidden cards go to end)
+  const hidden = cards.filter(c => c.classList.contains('hidden'));
+  [...visible, ...hidden].forEach(c => list.appendChild(c));
+}
+
+// Pagination page button interaction (visual only — no real data paging)
+document.querySelectorAll('.pag-page').forEach(btn => {
+  btn.addEventListener('click', () => {
+    btn.closest('.pag-pages')!
+       .querySelectorAll('.pag-page')
+       .forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+</script>

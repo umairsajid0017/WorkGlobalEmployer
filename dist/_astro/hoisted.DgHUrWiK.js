@@ -1,0 +1,1 @@
+import"./hoisted.DbnZMH26.js";const e=document.getElementById("heart-btn"),t=document.querySelector(".act-accept");function n(){e&&(e.classList.add("liked","pop"),e.addEventListener("animationend",()=>{e.classList.remove("pop"),window.location.href="/liked"},{once:!0}))}e?.addEventListener("click",()=>{window.location.href="/liked"});t?.addEventListener("click",()=>{n()});

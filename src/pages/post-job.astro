@@ -1,0 +1,1195 @@
+---
+import Layout from '../layouts/Layout.astro';
+import MascotLogo from '../components/MascotLogo.astro';
+import ProfileDropdown from '../components/ProfileDropdown.astro';
+
+const wordmarkUrl = '/assets/ui/wordmark.svg';
+
+/* ── Figma assets ── */
+const notifFrame  = 'https://www.figma.com/api/mcp/asset/49a8c9b3-da59-4cfc-bff7-2c6b5b1c037f';
+const userAvatar2 = 'https://www.figma.com/api/mcp/asset/86588f44-ce6e-48ab-80d5-2ca90d5ed411';
+const cancelIcon  = 'https://www.figma.com/api/mcp/asset/9fda6f3e-9042-419b-a892-5c7418325001';
+const addIconBlue = 'https://www.figma.com/api/mcp/asset/6b93183d-bad8-4951-8dd2-9b18c6e6bc6d';
+const iconWork         = 'https://www.figma.com/api/mcp/asset/dbb0e9e6-1eda-495b-ba9d-a29f51c28d90';
+const iconPerson       = 'https://www.figma.com/api/mcp/asset/4705f0cf-a40a-41dd-928f-5a6c43843c31';
+const iconWrench       = 'https://www.figma.com/api/mcp/asset/7c689bdc-9c36-48ee-950c-04e8385d2986';
+const iconAvailability = 'https://www.figma.com/api/mcp/asset/2a3fde85-48c7-4359-a031-09a24db6539a';
+const iconMoney        = 'https://www.figma.com/api/mcp/asset/69dd76dc-5ed1-40ae-ad33-c666ac20e7dd';
+const iconMotivation   = 'https://www.figma.com/api/mcp/asset/b0137cf7-bb17-4f74-bcc8-2a724524e3b7';
+const iconBehavioral   = 'https://www.figma.com/api/mcp/asset/36923911-651e-48d2-a1ad-159c0a6b1770';
+const iconPortfolio    = 'https://www.figma.com/api/mcp/asset/b1bd73c4-8843-4ae8-9f15-5488ef6e6b96';
+const iconEducation    = 'https://www.figma.com/api/mcp/asset/02ffce39-5dfa-4ca0-8909-794a726b22a6';
+const iconScreening    = 'https://www.figma.com/api/mcp/asset/2cd2fbfe-9561-42cb-9a97-23bde4083574';
+const iconSoftSkills   = 'https://www.figma.com/api/mcp/asset/e5f827b3-16d6-4446-8941-d4bad9cf23c9';
+const iconCulture      = 'https://www.figma.com/api/mcp/asset/f77cc44f-e814-46ba-abf9-77dbdf1c6cbc';
+
+type Category = { id: string; label: string; icon: string; questions: string[] };
+const categories: Category[] = [
+  { id:'work-auth',    label:'Work Authorization',       icon:iconWork,         questions:['Are you legally authorized to work in this country?','Will you require visa sponsorship now or in the future?','Are you willing to relocate?','Are you open to remote work?'] },
+  { id:'exp-bg',       label:'Experience & Background',  icon:iconPerson,       questions:['How many years of relevant experience do you have?','Do you have experience in a similar role?','Have you managed teams before?'] },
+  { id:'skills',       label:'Skills & Competence',      icon:iconWrench,       questions:['Which of these skills do you currently have?','Rate your proficiency in the required tools.'] },
+  { id:'availability', label:'Availability & Logistics', icon:iconAvailability, questions:['When can you start?','Are you willing to travel for this role?','Are you able to work flexible hours?'] },
+  { id:'salary',       label:'Salary & Compensation',    icon:iconMoney,        questions:['What is your current/expected annual salary?','Are you open to negotiation?'] },
+  { id:'motivation',   label:'Motivation & Intent',      icon:iconMotivation,   questions:['Why are you applying for this role?','Where do you see yourself in 5 years?','What attracted you to our company?'] },
+  { id:'behavioral',   label:'Behavioral & Situational', icon:iconBehavioral,   questions:['Describe a challenging situation you handled well.','How do you prioritize competing deadlines?'] },
+  { id:'portfolio',    label:'Portfolio & Work Samples',  icon:iconPortfolio,   questions:['Please share a link to your portfolio.','Can you provide examples of relevant past work?'] },
+  { id:'education',    label:'Education',                icon:iconEducation,    questions:['What is your highest level of education completed?','What was your field of study?'] },
+  { id:'screening',    label:'Screening Questions',      icon:iconScreening,    questions:['Are you comfortable with all the role requirements?','Do you have any questions for us?'] },
+  { id:'soft-skills',  label:'Soft Skills',              icon:iconSoftSkills,   questions:['How do you handle working under pressure?','Describe your communication style.'] },
+  { id:'culture',      label:'Culture Fit',              icon:iconCulture,      questions:['What type of work environment do you prefer?','How do you approach collaboration?'] },
+];
+---
+
+<Layout title="Post a Job — WorkGlobal">
+<div class="app">
+
+  <!-- ═══ HEADER ═══ -->
+  <header class="header">
+    <div class="header-left">
+      <MascotLogo size="sm" />
+      <div style="padding-top:8px">
+        <img src={wordmarkUrl} alt="workglobal" class="wordmark" />
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="hdr-notif"><img src={notifFrame} alt="" width="40" height="40" /></div>
+      <div class="user-avatar-wrap" id="profile-avatar-btn" style="cursor:pointer"><img src={userAvatar2} alt="User" class="user-avatar" /></div>
+    </div>
+  </header>
+
+  <!-- ═══ MAIN ═══ -->
+  <main class="main">
+    <div class="form-card">
+
+      <!-- ── Gradient header band ── -->
+      <div class="form-header">
+        <span class="form-title">Create Job</span>
+        <span class="step-indicator">Step <strong id="step-num">1</strong> of 3</span>
+      </div>
+
+      <!-- ════ STEP 1 ════ -->
+      <div class="step-panel active" id="step-1">
+        <p class="step-subtitle">Lets create your job!</p>
+
+        <div class="form-fields">
+          <!-- Job Title -->
+          <div class="field-wrap">
+            <input type="text" class="form-input" placeholder="Job Title" id="job-title" />
+          </div>
+
+          <!-- Salary Range -->
+          <div class="field-wrap range-field">
+            <div class="range-label-row">
+              <span class="range-label-title">Salary <span class="range-label-sub">(yearly)</span></span>
+            </div>
+            <div class="dual-range-wrap" id="salary-wrap">
+              <div class="range-track">
+                <div class="range-fill" id="salary-fill"></div>
+              </div>
+              <input type="range" class="range-thumb" id="salary-min" min="0" max="300" value="25" step="5" />
+              <input type="range" class="range-thumb" id="salary-max" min="0" max="300" value="80" step="5" />
+              <div class="range-values">
+                <span id="salary-min-val">$25K</span>
+                <span id="salary-max-val">$80K</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Country -->
+          <div class="field-wrap">
+            <div class="form-select-wrap">
+              <select class="form-select" id="country">
+                <option value="" disabled selected>Country</option>
+                <option>United States</option><option>United Kingdom</option>
+                <option>Canada</option><option>Germany</option><option>Australia</option>
+              </select>
+              <svg class="select-chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 7.5L10 12.5L15 7.5" stroke="#5F6F84" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+
+          <!-- City -->
+          <div class="field-wrap">
+            <div class="form-select-wrap">
+              <select class="form-select" id="city">
+                <option value="" disabled selected>City</option>
+                <option>New York</option><option>London</option>
+                <option>Toronto</option><option>Berlin</option><option>Sydney</option>
+              </select>
+              <svg class="select-chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 7.5L10 12.5L15 7.5" stroke="#5F6F84" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+
+          <!-- Job Type -->
+          <div class="field-wrap">
+            <div class="form-select-wrap">
+              <select class="form-select" id="job-type">
+                <option value="" disabled selected>Job Type</option>
+                <option>Full-time</option><option>Part-time</option>
+                <option>Contract</option><option>Internship</option><option>Freelance</option>
+              </select>
+              <svg class="select-chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 7.5L10 12.5L15 7.5" stroke="#5F6F84" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+
+          <!-- Job Mode -->
+          <div class="field-wrap">
+            <div class="form-select-wrap">
+              <select class="form-select" id="job-mode">
+                <option value="" disabled selected>Job Mode</option>
+                <option>On-site</option><option>Remote</option><option>Hybrid</option>
+              </select>
+              <svg class="select-chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 7.5L10 12.5L15 7.5" stroke="#5F6F84" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+
+          <!-- Language -->
+          <div class="field-wrap">
+            <div class="form-select-wrap">
+              <select class="form-select" id="language">
+                <option value="" disabled selected>Language</option>
+                <option>English</option><option>Spanish</option>
+                <option>French</option><option>German</option><option>Arabic</option>
+              </select>
+              <svg class="select-chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 7.5L10 12.5L15 7.5" stroke="#5F6F84" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+
+          <!-- Experience Range -->
+          <div class="field-wrap range-field">
+            <div class="range-label-row">
+              <span class="range-label-title">Experience <span class="range-label-sub">(in years)</span></span>
+            </div>
+            <div class="dual-range-wrap" id="exp-wrap">
+              <div class="range-track">
+                <div class="range-fill" id="exp-fill"></div>
+              </div>
+              <input type="range" class="range-thumb" id="exp-min" min="0" max="20" value="0" step="1" />
+              <input type="range" class="range-thumb" id="exp-max" min="0" max="20" value="10" step="1" />
+              <div class="range-values">
+                <span id="exp-min-val">0</span>
+                <span id="exp-max-val">10</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 1 buttons -->
+        <div class="btn-row">
+          <button class="btn-outline" id="s1-back">Back</button>
+          <button class="btn-solid" id="s1-next">Next</button>
+        </div>
+      </div><!-- /step-1 -->
+
+      <!-- ════ STEP 2 ════ -->
+      <div class="step-panel" id="step-2">
+        <p class="step-subtitle">Almost done! Add details.</p>
+
+        <div class="form-fields">
+          <!-- Job description textarea -->
+          <div class="field-wrap textarea-field">
+            <div class="textarea-body">
+              <textarea class="job-textarea" id="job-desc" placeholder="Job description" rows="6" maxlength="3000"></textarea>
+            </div>
+            <div class="textarea-toolbar">
+              <div class="toolbar-icons">
+                <!-- Bold -->
+                <button class="toolbar-btn" title="Bold"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F6F84" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h8a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/><path d="M6 12h9a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/></svg></button>
+                <!-- Italic -->
+                <button class="toolbar-btn" title="Italic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F6F84" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="4" x2="10" y2="4"/><line x1="14" y1="20" x2="5" y2="20"/><line x1="15" y1="4" x2="9" y2="20"/></svg></button>
+                <!-- Bullet list -->
+                <button class="toolbar-btn" title="Bullet list"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F6F84" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4" cy="6" r="1.5" fill="#5F6F84" stroke="none"/><circle cx="4" cy="12" r="1.5" fill="#5F6F84" stroke="none"/><circle cx="4" cy="18" r="1.5" fill="#5F6F84" stroke="none"/></svg></button>
+                <!-- Link -->
+                <button class="toolbar-btn" title="Link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F6F84" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+              </div>
+              <span class="word-count" id="word-count">0 / 500 words</span>
+            </div>
+          </div>
+
+          <!-- Interview Requirement -->
+          <p class="section-label">Interview Requirement</p>
+          <div class="toggle-row">
+            <span class="toggle-label">Is interview required?</span>
+            <div class="no-yes-toggle" data-active="no" id="toggle-interview">
+              <button class="toggle-opt active" data-val="no">No</button>
+              <button class="toggle-opt" data-val="yes">Yes</button>
+            </div>
+          </div>
+
+          <!-- Benefits -->
+          <p class="section-label">Benefits</p>
+          <div class="toggle-row">
+            <span class="toggle-label">Relocation</span>
+            <div class="no-yes-toggle" data-active="no" id="toggle-relocation">
+              <button class="toggle-opt active" data-val="no">No</button>
+              <button class="toggle-opt" data-val="yes">Yes</button>
+            </div>
+          </div>
+          <div class="toggle-row">
+            <span class="toggle-label">Visa Sponsorship</span>
+            <div class="no-yes-toggle" data-active="yes" id="toggle-visa">
+              <button class="toggle-opt" data-val="no">No</button>
+              <button class="toggle-opt active" data-val="yes">Yes</button>
+            </div>
+          </div>
+          <div class="toggle-row">
+            <span class="toggle-label">Healthcare Insurance</span>
+            <div class="no-yes-toggle" data-active="yes" id="toggle-health">
+              <button class="toggle-opt" data-val="no">No</button>
+              <button class="toggle-opt active" data-val="yes">Yes</button>
+            </div>
+          </div>
+          <div class="toggle-row">
+            <span class="toggle-label">Learning Budget</span>
+            <div class="no-yes-toggle" data-active="yes" id="toggle-learning">
+              <button class="toggle-opt" data-val="no">No</button>
+              <button class="toggle-opt active" data-val="yes">Yes</button>
+            </div>
+          </div>
+          <div class="toggle-row">
+            <span class="toggle-label">Stock Options</span>
+            <div class="no-yes-toggle" data-active="yes" id="toggle-stock">
+              <button class="toggle-opt" data-val="no">No</button>
+              <button class="toggle-opt active" data-val="yes">Yes</button>
+            </div>
+          </div>
+
+          <!-- Screening Questions -->
+          <div class="sq-header-row">
+            <p class="section-label" style="margin:0">Screening Questions</p>
+            <button class="sq-add-btn" id="btn-add-screening">
+              <img src={addIconBlue} alt="" width="16" height="16" />
+              <span>Add</span>
+            </button>
+          </div>
+          <!-- Added questions appear here -->
+          <div class="added-questions" id="added-questions"></div>
+        </div>
+
+        <!-- Step 2 buttons -->
+        <div class="btn-row">
+          <button class="btn-outline" id="s2-back">Back</button>
+          <button class="btn-solid" id="s2-next">Next</button>
+        </div>
+      </div><!-- /step-2 -->
+
+      <!-- ════ STEP 3 ════ -->
+      <div class="step-panel" id="step-3">
+        <p class="step-subtitle">Please confirm your identity!</p>
+
+        <div class="form-fields">
+          <!-- Email -->
+          <div class="field-wrap labeled-field">
+            <label class="field-label">Email Address</label>
+            <div class="field-with-action">
+              <input type="email" class="form-input" placeholder="123@abc.com" id="confirm-email" />
+              <button class="field-action-btn" id="btn-confirm-email">Confirm</button>
+            </div>
+          </div>
+
+          <!-- OTP -->
+          <div class="field-wrap labeled-field">
+            <label class="field-label">OTP</label>
+            <div class="field-with-action">
+              <input type="text" class="form-input otp-input" placeholder="000000" maxlength="6" id="otp-input" style="letter-spacing:4px" />
+              <button class="field-action-btn" id="btn-verify-otp">Verify</button>
+            </div>
+            <p class="otp-hint">Didn't get OTP? <span class="otp-timer" id="otp-timer">30s</span></p>
+          </div>
+        </div>
+
+        <!-- Step 3 buttons -->
+        <div class="btn-row">
+          <button class="btn-outline" id="s3-back">Back</button>
+          <button class="btn-solid" id="s3-next">Post Job</button>
+        </div>
+      </div><!-- /step-3 -->
+
+    </div><!-- /form-card -->
+  </main>
+
+  <!-- ════ SCREENING QUESTIONS MODAL ════ -->
+  <div class="modal-overlay hidden" id="screening-modal" role="dialog" aria-modal="true" aria-label="Add Screening Question">
+    <div class="modal-card sq-modal">
+      <!-- Modal top -->
+      <div class="modal-header">
+        <div class="modal-header-left">
+          <span class="modal-title">Add Screening Question</span>
+          <span class="sq-count-badge" id="sq-count-badge">0</span>
+        </div>
+        <button class="modal-close" id="btn-close-screening" aria-label="Close">
+          <img src={cancelIcon} alt="close" width="24" height="24" />
+        </button>
+      </div>
+
+      <!-- Category list + scrollbar -->
+      <div class="sq-body">
+        <div class="sq-categories" id="sq-categories">
+          {categories.map(cat => (
+            <div class="sq-category" data-cat-id={cat.id}>
+              <!-- Category row -->
+              <button class="sq-cat-row" data-toggle-cat={cat.id} aria-expanded="false">
+                <div class="sq-cat-left">
+                  <img src={cat.icon} alt="" width="18" height="18" />
+                  <span>{cat.label}</span>
+                </div>
+                <svg class="cat-chevron" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9 18L15 12L9 6" stroke="#5F6F84" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <!-- Questions (hidden by default) -->
+              <div class="sq-questions hidden" data-questions={cat.id}>
+                {cat.questions.map((q, qi) => (
+                  <div class={`sq-question-item${qi === 0 ? ' q-selected' : ''}`} data-question={q} data-cat={cat.id}>
+                    <span class="sq-question-text">{q}</span>
+                    <button class="sq-q-add" aria-label="Add question" data-q={q}>
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/><line x1="12" y1="8" x2="12" y2="16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="8" y1="12" x2="16" y2="12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+
+          <!-- Add New Question -->
+          <div class="sq-add-new">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><line x1="12" y1="5" x2="12" y2="19" stroke="#053F5C" stroke-width="2" stroke-linecap="round"/><line x1="5" y1="12" x2="19" y2="12" stroke="#053F5C" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>Add New Question</span>
+          </div>
+        </div>
+        <!-- Scrollbar track (decorative) -->
+        <div class="sq-scroll-track">
+          <div class="sq-scroll-thumb"></div>
+        </div>
+      </div>
+
+      <!-- Modal footer -->
+      <div class="modal-footer">
+        <button class="modal-add-btn disabled" id="btn-sq-add">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ SUCCESS MODAL ════ -->
+  <div class="modal-overlay hidden" id="success-modal" role="dialog" aria-modal="true">
+    <div class="modal-card success-modal">
+      <div class="success-icon">
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+          <circle cx="28" cy="28" r="28" fill="#E8FDE9"/>
+          <path d="M16 28.5L23.5 36L40 20" stroke="#068C38" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h2 class="success-title">Job Successfully Posted</h2>
+      <p class="success-desc">Your job has been successfully published and is now visible to candidates.</p>
+      <div class="success-btns">
+        <a href="/jobs" class="success-btn success-btn-outline">Back to Jobs</a>
+        <a href="/job-detail" class="success-btn success-btn-solid">View Job</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+  <ProfileDropdown />
+</Layout>
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+img { display: block; }
+button { cursor: pointer; font-family: inherit; border: none; background: none; }
+input, select, textarea { font-family: 'Urbanist', 'Inter', sans-serif; }
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #fff;
+  font-family: 'Urbanist', 'Inter', sans-serif;
+}
+
+/* ── Header ── */
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 40px; border-bottom: 1px solid #E5E9EC;
+  background: #fff; flex-shrink: 0;
+  box-shadow: 0 4px 20px -4px rgba(19,64,108,0.10); z-index: 10;
+  position: sticky; top: 0;
+}
+.header-left  { display: flex; align-items: center; gap: 10px; }
+.header-right { display: flex; align-items: center; gap: 16px; }
+.wordmark     { height: 18px; }
+.hdr-notif    { width: 40px; height: 40px; flex-shrink: 0; }
+.user-avatar-wrap { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; }
+.user-avatar  { width: 100%; height: 100%; object-fit: cover; }
+
+/* ── Main ── */
+.main {
+  flex: 1;
+  padding: 24px 150px 48px;
+  overflow-y: auto;
+}
+
+/* ── Form card ── */
+.form-card {
+  width: 100%;
+  background: #fff;
+  border: 1px solid #E5E9EC;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+/* ── Gradient header ── */
+.form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px;
+  background: linear-gradient(90deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.2) 100%),
+              linear-gradient(163deg, #053F5C 3.5%, #2D96CB 123.5%);
+  box-shadow: 0 4px 14px rgba(5,63,92,0.45);
+}
+.form-title {
+  font-size: 28px;
+  font-weight: 600;
+  color: #fff;
+  line-height: 40px;
+}
+.step-indicator {
+  font-size: 16px;
+  font-weight: 400;
+  color: #fff;
+  line-height: 22px;
+}
+.step-indicator strong { font-weight: 800; }
+
+/* ── Step panels ── */
+.step-panel {
+  display: none;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+}
+.step-panel.active { display: flex; }
+
+.step-subtitle {
+  font-size: 24px;
+  font-weight: 600;
+  color: #0F1729;
+  text-align: center;
+}
+
+/* ── Form fields ── */
+.form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.field-wrap { position: relative; }
+
+/* Text input */
+.form-input {
+  width: 100%;
+  height: 60px;
+  background: #F3F5F7;
+  border: none;
+  border-radius: 16px;
+  padding: 18px 24px;
+  font-size: 16px;
+  font-weight: 400;
+  color: #0F1729;
+  outline: none;
+  transition: background .15s;
+}
+.form-input::placeholder { color: #5F6F84; }
+.form-input:focus { background: #EFF6FD; }
+
+/* Select dropdown */
+.form-select-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.form-select {
+  width: 100%;
+  height: 60px;
+  background: #F3F5F7;
+  border: none;
+  border-radius: 16px;
+  padding: 18px 48px 18px 24px;
+  font-size: 16px;
+  font-weight: 400;
+  color: #5F6F84;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: background .15s;
+}
+.form-select:focus { background: #EFF6FD; }
+.form-select.has-value { color: #0F1729; }
+.select-chevron {
+  position: absolute;
+  right: 16px;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+/* ── Range sliders ── */
+.range-field { padding: 18px 24px; background: #F3F5F7; border-radius: 16px; }
+.range-label-row { margin-bottom: 16px; }
+.range-label-title { font-size: 16px; font-weight: 500; color: #0F1729; }
+.range-label-sub   { font-size: 12px; font-weight: 400; color: #5F6F84; }
+
+.dual-range-wrap {
+  position: relative;
+  height: 36px;
+  width: 100%;
+}
+.range-track {
+  position: absolute;
+  top: 6px;
+  left: 0; right: 0;
+  height: 4px;
+  background: #CDD1D8;
+  border-radius: 2px;
+}
+.range-fill {
+  position: absolute;
+  top: 0; height: 100%;
+  background: #053F5C;
+  border-radius: 2px;
+}
+.range-thumb {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 16px;
+  margin: 0; padding: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  pointer-events: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.range-thumb::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: #053F5C;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  pointer-events: all;
+  cursor: pointer;
+}
+.range-thumb::-moz-range-thumb {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: #053F5C;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  pointer-events: all;
+  cursor: pointer;
+}
+.range-values {
+  position: absolute;
+  top: 28px;
+  left: 0; right: 0;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 500;
+  color: #0F1729;
+  pointer-events: none;
+}
+
+/* ── Textarea field ── */
+.textarea-field {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #F3F5F7;
+}
+.textarea-body { padding: 0; }
+.job-textarea {
+  width: 100%;
+  min-height: 150px;
+  background: #F3F5F7;
+  border: none;
+  border-radius: 0;
+  padding: 18px 24px;
+  font-size: 16px;
+  color: #0F1729;
+  resize: vertical;
+  outline: none;
+  line-height: 24px;
+}
+.job-textarea::placeholder { color: #5F6F84; }
+.textarea-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  border-top: 1px solid #E5E9EC;
+  background: #F3F5F7;
+}
+.toolbar-icons { display: flex; gap: 20px; align-items: center; }
+.toolbar-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px;
+  border-radius: 4px; background: none; border: none;
+  cursor: pointer; padding: 0;
+  transition: background .15s;
+}
+.toolbar-btn:hover { background: #E5E9EC; }
+.word-count { font-size: 14px; color: #5F6F84; white-space: nowrap; }
+
+/* ── Section labels ── */
+.section-label {
+  font-size: 20px;
+  font-weight: 600;
+  color: #0F1729;
+}
+
+/* ── No / Yes toggle ── */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.toggle-label {
+  font-size: 16px;
+  font-weight: 500;
+  color: #0F1729;
+}
+.no-yes-toggle {
+  display: flex;
+  align-items: center;
+  background: #E8ECEF;
+  border-radius: 14px;
+  padding: 0;
+  overflow: hidden;
+}
+.toggle-opt {
+  width: 50px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 400; color: #8C95A3;
+  border-radius: 14px; border: none; background: none;
+  cursor: pointer; transition: background .15s, color .15s;
+}
+.toggle-opt.active[data-val="no"]  { background: #B9C0CE; color: #fff; }
+.toggle-opt.active[data-val="yes"] { background: #053F5C; color: #fff; }
+
+/* ── Screening questions header row ── */
+.sq-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sq-add-btn {
+  display: flex; align-items: center; gap: 4px;
+  font-size: 16px; font-weight: 600; color: #053F5C;
+  letter-spacing: 0.32px; text-transform: capitalize;
+  border-radius: 12px; padding: 4px 8px;
+  transition: background .15s; cursor: pointer;
+}
+.sq-add-btn:hover { background: #D4E7F9; }
+
+/* Added questions list */
+.added-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.added-q-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #D4E7F9;
+  border: 1px solid #053F5C;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: #053F5C;
+  font-weight: 500;
+  gap: 8px;
+}
+.added-q-remove {
+  display: flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: rgba(5,63,92,0.1);
+  flex-shrink: 0; cursor: pointer; color: #053F5C;
+  font-size: 14px; font-weight: 600;
+  transition: background .15s;
+}
+.added-q-remove:hover { background: rgba(5,63,92,0.25); }
+
+/* ── Labeled field (Step 3) ── */
+.labeled-field { display: flex; flex-direction: column; gap: 8px; }
+.field-label { font-size: 14px; font-weight: 500; color: #1D2530; }
+.field-with-action {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.field-with-action .form-input { padding-right: 80px; }
+.field-action-btn {
+  position: absolute; right: 16px;
+  font-size: 12px; font-weight: 500; color: #8C95A3;
+  line-height: 22px; cursor: pointer;
+  transition: color .15s;
+}
+.field-action-btn:hover { color: #053F5C; }
+.otp-input { letter-spacing: 4px; }
+.otp-hint { font-size: 10px; color: #424343; margin-top: 4px; }
+.otp-timer { color: #8C95A3; }
+
+/* ── Nav buttons ── */
+.btn-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.btn-outline {
+  width: 155.5px; height: 48px;
+  border: 2px solid #053F5C;
+  border-radius: 24px;
+  font-size: 16px; font-weight: 600;
+  color: #053F5C;
+  background: #fff;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background .15s;
+}
+.btn-outline:hover { background: #EFF6FD; }
+.btn-solid {
+  width: 155.5px; height: 48px;
+  background: #053F5C;
+  border-radius: 24px;
+  font-size: 16px; font-weight: 600;
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background .15s;
+}
+.btn-solid:hover { background: #042e44; }
+
+/* ════ MODAL OVERLAY ════ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal-overlay.hidden { display: none; }
+
+/* ── Screening questions modal ── */
+.sq-modal {
+  width: 800px;
+  max-height: 90vh;
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 0 20px 10px rgba(0,0,0,0.12);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 24px 16px;
+  flex-shrink: 0;
+}
+.modal-header-left { display: flex; align-items: center; gap: 12px; }
+.modal-title { font-size: 20px; font-weight: 600; color: #131414; }
+.sq-count-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px;
+  background: #CDD1D8; border-radius: 12px;
+  font-size: 12px; font-weight: 600; color: #fff;
+  transition: background .15s;
+}
+.sq-count-badge.has-items { background: #053F5C; }
+.modal-close {
+  width: 24px; height: 24px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; cursor: pointer; opacity: 0.7;
+  transition: opacity .15s;
+}
+.modal-close:hover { opacity: 1; }
+
+/* Body: categories + scrollbar */
+.sq-body {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+  overflow: hidden;
+  padding: 0 16px 0 24px;
+}
+.sq-categories {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-right: 8px;
+  scrollbar-width: none;
+}
+.sq-categories::-webkit-scrollbar { display: none; }
+.sq-scroll-track {
+  width: 4px;
+  background: #CDD1D8;
+  border-radius: 2px;
+  flex-shrink: 0;
+  margin: 4px 0;
+  position: relative;
+}
+.sq-scroll-thumb {
+  width: 4px;
+  height: 40%;
+  background: #053F5C;
+  border-radius: 2px;
+  position: absolute;
+  top: 0;
+}
+
+/* Category row */
+.sq-category { display: flex; flex-direction: column; }
+.sq-cat-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid #E5E9EC;
+  border-radius: 16px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: background .15s;
+  text-align: left;
+}
+.sq-cat-row:hover { background: #F9FAFB; }
+.sq-cat-left {
+  display: flex; align-items: center; gap: 4px;
+  font-size: 16px; font-weight: 400; color: #0F1729;
+}
+.sq-cat-left img { flex-shrink: 0; }
+.cat-chevron { flex-shrink: 0; transition: transform .2s; }
+.sq-cat-row[aria-expanded="true"] .cat-chevron { transform: rotate(90deg); }
+
+/* Questions sub-list */
+.sq-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 8px 12px;
+}
+.sq-questions.hidden { display: none; }
+.sq-question-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #F9FAFB;
+  cursor: pointer;
+  transition: background .15s;
+}
+.sq-question-item.q-selected { background: #D4E7F9; }
+.sq-question-text { flex: 1; font-size: 14px; color: #0F1729; font-weight: 400; line-height: 1.4; }
+.sq-q-add {
+  width: 24px; height: 24px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; border-radius: 50%;
+  color: #CDD1D8;
+  transition: color .15s;
+}
+.sq-question-item.q-selected .sq-q-add { color: #053F5C; }
+.sq-question-item:hover .sq-q-add { color: #053F5C; }
+
+/* Add New Question row */
+.sq-add-new {
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid #E5E9EC;
+  border-radius: 16px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  font-size: 16px; color: #053F5C; font-weight: 400;
+  transition: background .15s;
+}
+.sq-add-new:hover { background: #EFF6FD; }
+
+/* Modal footer */
+.modal-footer {
+  padding: 16px 24px;
+  flex-shrink: 0;
+  display: flex;
+}
+.modal-add-btn {
+  width: 100%; height: 48px;
+  border-radius: 24px;
+  font-size: 16px; font-weight: 600; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  background: #053F5C;
+  transition: background .15s;
+}
+.modal-add-btn.disabled {
+  background: #8C95A3;
+  cursor: not-allowed;
+}
+.modal-add-btn:not(.disabled):hover { background: #042e44; }
+
+/* ── Success modal ── */
+.success-modal {
+  width: 480px;
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 0 40px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 40px 32px;
+  text-align: center;
+}
+.success-icon { flex-shrink: 0; }
+.success-title {
+  font-size: 24px; font-weight: 700; color: #0F1729;
+}
+.success-desc {
+  font-size: 16px; font-weight: 400; color: #5D646D;
+  line-height: 24px;
+}
+.success-btns {
+  display: flex; gap: 16px; width: 100%; margin-top: 8px;
+}
+.success-btn {
+  flex: 1; height: 48px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 24px;
+  font-size: 16px; font-weight: 600;
+  text-decoration: none;
+  transition: background .15s, color .15s;
+}
+.success-btn-outline {
+  border: 2px solid #053F5C;
+  color: #053F5C;
+  background: #fff;
+}
+.success-btn-outline:hover { background: #EFF6FD; }
+.success-btn-solid {
+  background: #053F5C;
+  color: #fff;
+  border: none;
+}
+.success-btn-solid:hover { background: #042e44; }
+</style>
+
+<script>
+// ══ Step navigation ══════════════════════════════════════════
+let currentStep = 1;
+
+function goToStep(n: number) {
+  document.getElementById(`step-${currentStep}`)?.classList.remove('active');
+  currentStep = Math.max(1, Math.min(3, n));
+  document.getElementById(`step-${currentStep}`)?.classList.add('active');
+  (document.getElementById('step-num') as HTMLElement).textContent = String(currentStep);
+  // Scroll form to top
+  document.querySelector('.main')?.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.getElementById('s1-back')?.addEventListener('click', () => window.location.href = '/jobs');
+document.getElementById('s1-next')?.addEventListener('click', () => goToStep(2));
+document.getElementById('s2-back')?.addEventListener('click', () => goToStep(1));
+document.getElementById('s2-next')?.addEventListener('click', () => goToStep(3));
+document.getElementById('s3-back')?.addEventListener('click', () => goToStep(2));
+document.getElementById('s3-next')?.addEventListener('click', () => {
+  document.getElementById('success-modal')?.classList.remove('hidden');
+});
+
+// ══ Dual-range sliders ═══════════════════════════════════════
+function setupDualRange(
+  minId: string, maxId: string,
+  fillId: string,
+  minLabelId: string, maxLabelId: string,
+  format: (v: number) => string
+) {
+  const minEl   = document.getElementById(minId)   as HTMLInputElement;
+  const maxEl   = document.getElementById(maxId)   as HTMLInputElement;
+  const fillEl  = document.getElementById(fillId)  as HTMLElement;
+  const minLbl  = document.getElementById(minLabelId) as HTMLElement;
+  const maxLbl  = document.getElementById(maxLabelId) as HTMLElement;
+
+  function update() {
+    const min = Number(minEl.value);
+    const max = Number(maxEl.value);
+    const rangeMin = Number(minEl.min);
+    const rangeMax = Number(minEl.max);
+    const total = rangeMax - rangeMin;
+
+    // Prevent crossing
+    if (min >= max) {
+      if (document.activeElement === minEl) minEl.value = String(max - 1);
+      else maxEl.value = String(min + 1);
+    }
+
+    const left  = ((Number(minEl.value) - rangeMin) / total) * 100;
+    const right = ((Number(maxEl.value) - rangeMin) / total) * 100;
+    fillEl.style.left  = left  + '%';
+    fillEl.style.width = (right - left) + '%';
+
+    minLbl.textContent = format(Number(minEl.value));
+    maxLbl.textContent = format(Number(maxEl.value));
+
+    // Align label positions
+    minLbl.style.left = left + '%';
+    maxLbl.style.left = right + '%';
+  }
+
+  minEl.addEventListener('input', update);
+  maxEl.addEventListener('input', update);
+  update();
+}
+
+setupDualRange(
+  'salary-min', 'salary-max', 'salary-fill',
+  'salary-min-val', 'salary-max-val',
+  v => `$${v}K`
+);
+setupDualRange(
+  'exp-min', 'exp-max', 'exp-fill',
+  'exp-min-val', 'exp-max-val',
+  v => String(v)
+);
+
+// ══ Select: color placeholder grey until value chosen ════════
+document.querySelectorAll<HTMLSelectElement>('.form-select').forEach(sel => {
+  sel.addEventListener('change', () => {
+    sel.classList.toggle('has-value', sel.value !== '');
+  });
+});
+
+// ══ No/Yes toggles ═══════════════════════════════════════════
+document.querySelectorAll('.no-yes-toggle').forEach(toggle => {
+  toggle.querySelectorAll<HTMLButtonElement>('.toggle-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      toggle.querySelectorAll('.toggle-opt').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+});
+
+// ══ Word count ══════════════════════════════════════════════
+const jobDesc  = document.getElementById('job-desc') as HTMLTextAreaElement;
+const wordCountEl = document.getElementById('word-count') as HTMLElement;
+jobDesc?.addEventListener('input', () => {
+  const words = jobDesc.value.trim() === '' ? 0 : jobDesc.value.trim().split(/\s+/).length;
+  wordCountEl.textContent = `${words} / 500 words`;
+});
+
+// ══ Screening Questions Modal ════════════════════════════════
+const screeningModal = document.getElementById('screening-modal')!;
+const sqCountBadge   = document.getElementById('sq-count-badge')!;
+const modalAddBtn    = document.getElementById('btn-sq-add')!;
+const addedQsContainer = document.getElementById('added-questions')!;
+const selectedQuestions = new Set<string>();
+
+// Open modal
+document.getElementById('btn-add-screening')?.addEventListener('click', () => {
+  screeningModal.classList.remove('hidden');
+});
+// Close modal
+document.getElementById('btn-close-screening')?.addEventListener('click', () => {
+  screeningModal.classList.add('hidden');
+});
+screeningModal.addEventListener('click', (e) => {
+  if (e.target === screeningModal) screeningModal.classList.add('hidden');
+});
+
+// Expand/collapse categories
+document.querySelectorAll<HTMLButtonElement>('[data-toggle-cat]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const catId = btn.dataset.toggleCat!;
+    const qList = document.querySelector<HTMLElement>(`[data-questions="${catId}"]`);
+    const isOpen = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+    qList?.classList.toggle('hidden', isOpen);
+  });
+});
+
+// Select/deselect questions
+document.querySelectorAll<HTMLElement>('.sq-question-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const q = item.dataset.question!;
+    if (selectedQuestions.has(q)) {
+      selectedQuestions.delete(q);
+      item.classList.remove('q-selected');
+    } else {
+      selectedQuestions.add(q);
+      item.classList.add('q-selected');
+    }
+    updateSQCount();
+  });
+  // Stop propagation from the + button so it doesn't double-fire
+  item.querySelector('.sq-q-add')?.addEventListener('click', (e) => e.stopPropagation());
+});
+
+function updateSQCount() {
+  const count = selectedQuestions.size;
+  sqCountBadge.textContent = String(count);
+  sqCountBadge.classList.toggle('has-items', count > 0);
+  modalAddBtn.classList.toggle('disabled', count === 0);
+}
+
+// "Add" in modal — adds selected questions to step 2
+modalAddBtn.addEventListener('click', () => {
+  if (selectedQuestions.size === 0) return;
+  selectedQuestions.forEach(q => {
+    if (!document.querySelector(`[data-added-q="${CSS.escape(q)}"]`)) {
+      const div = document.createElement('div');
+      div.className = 'added-q-item';
+      div.setAttribute('data-added-q', q);
+      div.innerHTML = `<span>${q}</span><button class="added-q-remove" aria-label="Remove" title="Remove">×</button>`;
+      div.querySelector('.added-q-remove')?.addEventListener('click', () => div.remove());
+      addedQsContainer.appendChild(div);
+    }
+  });
+  screeningModal.classList.add('hidden');
+});
+
+// ══ Email confirm / OTP verify (visual only) ═════════════════
+document.getElementById('btn-confirm-email')?.addEventListener('click', () => {
+  const btn = document.getElementById('btn-confirm-email')!;
+  btn.textContent = '✓ Sent';
+  btn.style.color = '#068C38';
+});
+
+let otpTimer = 30;
+let timerInterval: ReturnType<typeof setInterval> | null = null;
+
+document.getElementById('btn-verify-otp')?.addEventListener('click', () => {
+  const otp = (document.getElementById('otp-input') as HTMLInputElement).value;
+  const btn = document.getElementById('btn-verify-otp')!;
+  if (otp.length >= 4) {
+    btn.textContent = '✓ Verified';
+    btn.style.color = '#068C38';
+  }
+});
+
+// OTP resend timer
+function startOtpTimer() {
+  otpTimer = 30;
+  const timerEl = document.getElementById('otp-timer')!;
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    otpTimer--;
+    timerEl.textContent = otpTimer > 0 ? `${otpTimer}s` : 'Resend';
+    if (otpTimer <= 0) {
+      clearInterval(timerInterval!);
+      timerEl.style.cursor = 'pointer';
+      timerEl.style.color = '#053F5C';
+      timerEl.addEventListener('click', startOtpTimer, { once: true });
+    }
+  }, 1000);
+}
+
+// Start timer when step 3 becomes visible
+document.getElementById('s2-next')?.addEventListener('click', startOtpTimer);
+</script>

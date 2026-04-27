@@ -1,0 +1,40 @@
+---
+import MascotLogo from './MascotLogo.astro';
+
+interface Props {
+  variant?: 'auth' | 'welcome';
+}
+
+const { variant = 'auth' } = Astro.props;
+const wordmarkLogoSrc = '/assets/ui/wordmark.svg';
+---
+
+<header class="w-full bg-white border-b border-[#E5E9EC] shadow-[0px_4px_20px_-4px_rgba(19,64,108,0.1)] sticky top-0 z-50">
+  <div class="max-w-[1440px] mx-auto px-[80px] py-3 flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="/" class="flex items-center gap-2 no-underline">
+      <MascotLogo size="sm" />
+      <div class="flex flex-col items-start pt-2" style="width:112.5px;">
+        <img alt="WorkGlobal" src={wordmarkLogoSrc} style="width:112.5px;height:24px;display:block;" />
+      </div>
+    </a>
+
+    <!-- Right side -->
+    {variant === 'auth' ? (
+      <div class="flex items-center gap-3">
+        <a href="/?form=1"
+           class="flex items-center justify-center border border-primary text-primary font-urbanist font-semibold text-sm rounded-3xl px-6 h-9 transition-colors hover:bg-primary hover:text-white">
+          Sign up
+        </a>
+        <a href="/signin"
+           class="flex items-center justify-center bg-primary text-white font-urbanist font-semibold text-sm rounded-3xl px-6 h-9 transition-colors hover:bg-[#042e44]">
+          Sign in
+        </a>
+      </div>
+    ) : (
+      <p class="font-urbanist font-medium text-[20px] text-[#0F1729]">Welcome Work Global!</p>
+    )}
+
+  </div>
+</header>

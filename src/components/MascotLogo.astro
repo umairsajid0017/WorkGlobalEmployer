@@ -1,0 +1,31 @@
+---
+interface Props {
+  size?: 'sm' | 'lg';
+}
+const { size = 'sm' } = Astro.props;
+
+const vectors = [
+  { inset: '23.84% 0 0 0' },
+  { inset: '38.34% 10.92% 14.97% 11.09%' },
+  { inset: '55.15% 22.4% 31.14% 61.58%' },
+  { inset: '56.8% 30.82% 40.27% 65.63%' },
+  { inset: '55.15% 61.47% 31.15% 22.51%' },
+  { inset: '56.93% 65.64% 40.3% 30.79%' },
+  { inset: '68.82% 43.7% 25.7% 43.73%' },
+  { inset: '0 72.18% 72.59% 16.45%' },
+  { inset: '1.67% 77.31% 96.56% 20.17%' },
+  { inset: '25.98% 74.45% 68.39% 16.98%' },
+];
+
+const wrapperStyle = size === 'lg'
+  ? 'width: 120px; height: 140.248px;'
+  : 'width: 34.225px; height: 40px;';
+---
+
+<div class="relative shrink-0" style={wrapperStyle}>
+  {vectors.map((v, i) => (
+    <div class="absolute" style={`inset: ${v.inset}`}>
+      <img alt="" class="absolute block max-w-none w-full h-full" src={`/assets/mascot-sm/v${i}.svg`} />
+    </div>
+  ))}
+</div>

@@ -1,0 +1,390 @@
+---
+import Layout from '../layouts/Layout.astro';
+import MascotLogo from '../components/MascotLogo.astro';
+import ProfileDropdown from '../components/ProfileDropdown.astro';
+
+const wordmarkUrl   = '/assets/ui/wordmark.svg';
+const userAvatarUrl = '/assets/ui/user-avatar.png';
+const companyLogo   = 'https://www.figma.com/api/mcp/asset/85928f3a-068d-479c-bbbb-1a33cad8499b';
+const menuDotsIcon  = 'https://www.figma.com/api/mcp/asset/34ddfefc-74b2-4fbb-9ab0-79d70ba794c4';
+
+const jobs = [
+  { title: 'Senior Product Designer', salary: '$85,000 – $120,000', status: 'active',   date: '19/03/2026', applicants: 215 },
+  { title: 'Senior Product Designer', salary: '$85,000 – $120,000', status: 'active',   date: '19/03/2026', applicants: 215 },
+  { title: 'Senior Product Designer', salary: '$85,000 – $120,000', status: 'active',   date: '19/03/2026', applicants: 215 },
+  { title: 'Senior Product Designer', salary: '$85,000 – $120,000', status: 'active',   date: '19/03/2026', applicants: 215 },
+  { title: 'Senior Product Designer', salary: '$85,000 – $120,000', status: 'active',   date: '19/03/2026', applicants: 215 },
+  { title: 'Senior Product Designer', salary: '$85,000 – $120,000', status: 'inactive', date: '19/03/2026', applicants: 215 },
+  { title: 'Senior Product Designer', salary: '$85,000 – $120,000', status: 'inactive', date: '19/03/2026', applicants: 215 },
+];
+---
+
+<Layout title="My Jobs — WorkGlobal">
+<div class="app">
+
+  <!-- ═══ HEADER ═══ -->
+  <header class="header">
+    <div class="header-left">
+      <MascotLogo size="sm" />
+      <div style="padding-top:8px">
+        <img src={wordmarkUrl} alt="workglobal" class="wordmark" />
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="hdr-icon-btn" aria-label="Notifications">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+      </button>
+      <div class="user-avatar-wrap" id="profile-avatar-btn" style="cursor:pointer">
+        <img src={userAvatarUrl} alt="User" class="user-avatar" />
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══ BODY ═══ -->
+  <div class="body">
+
+    <!-- ── Sidebar ── -->
+    <aside class="sidebar">
+      <nav class="nav-list">
+        <a href="/dashboard" class="nav-item">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+          <span class="nav-label">Home</span>
+        </a>
+        <a href="#" class="nav-item">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          <span class="nav-label">Explore</span>
+        </a>
+        <a href="/jobs" class="nav-item active">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          <span class="nav-label">Jobs</span>
+        </a>
+        <a href="/chats" class="nav-item">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span class="nav-label">Chats</span>
+        </a>
+        <a href="#" class="nav-item">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span class="nav-label">Profile</span>
+        </a>
+      </nav>
+      <div class="promo-block">
+        <div class="promo-texts">
+          <p class="promo-eyebrow">HIRING FASTER</p>
+          <p class="promo-headline">Find Your Best Match Today</p>
+          <p class="promo-body">Post a job and let the right candidates come to you.</p>
+        </div>
+        <a href="/post-job" class="post-job-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          Post a Job
+        </a>
+      </div>
+      <button class="collapse-btn" aria-label="Collapse sidebar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+    </aside>
+
+    <!-- ── Main ── -->
+    <main class="main">
+
+      <!-- Title row -->
+      <div class="title-row">
+        <h1 class="page-title">My Jobs</h1>
+        <a href="/post-job" class="post-job-cta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Post a Job
+        </a>
+      </div>
+
+      <!-- Jobs list -->
+      <div class="jobs-list">
+        {jobs.map((job) => (
+          <a href="/job-detail" class="job-card">
+            <div class="job-card-overlay"></div>
+            <!-- Company logo -->
+            <div class="job-logo-wrap">
+              <img src={companyLogo} alt="Company" class="job-logo" />
+            </div>
+            <!-- Info -->
+            <div class="job-info">
+              <div class="job-top-row">
+                <div class="job-title-block">
+                  <div class="job-title-line">
+                    <span class="job-title">{job.title}</span>
+                    <span class={`job-status ${job.status}`}>
+                      {job.status === 'active' ? 'Active' : 'Inactive'}
+                    </span>
+                  </div>
+                  <span class="job-salary">{job.salary}</span>
+                </div>
+                <button class="job-menu-btn" aria-label="More options">
+                  <img src={menuDotsIcon} alt="" width="16" height="16" style="transform:rotate(90deg)" />
+                </button>
+              </div>
+              <div class="job-bottom-row">
+                <div class="job-tags">
+                  <span class="job-tag remote">Remote</span>
+                  <span class="job-tag fulltime">Full-Time</span>
+                </div>
+                <div class="job-meta">
+                  <span class="job-date">Date Posted: {job.date}</span>
+                  <span class="job-applicants">{job.applicants} applicants</span>
+                </div>
+              </div>
+            </div>
+            <div class="job-inset-shadow"></div>
+          </a>
+        ))}
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination-row">
+        <div class="pag-left">
+          <span class="pag-label">Rows per page:</span>
+          <div class="pag-select">
+            <span>7</span>
+            <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="#053F5C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <span class="pag-info">1 – 7 of 30 rows</span>
+        </div>
+        <div class="pag-right">
+          <span class="pag-label" style="color:#0F1729">Page:</span>
+          <div class="pag-pages">
+            <button class="pag-nav" aria-label="Previous page">
+              <svg width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="#053F5C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 1 2 6.5 7 12"/></svg>
+            </button>
+            <button class="pag-page active">1</button>
+            <button class="pag-page">2</button>
+            <button class="pag-page">3</button>
+            <button class="pag-page">...</button>
+            <button class="pag-page">10</button>
+            <button class="pag-nav next" aria-label="Next page">
+              <svg width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 1 6 6.5 1 12"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div><!-- /body -->
+  <ProfileDropdown />
+</div><!-- /app -->
+</Layout>
+
+<style>
+* { box-sizing: border-box; }
+
+.app {
+  height: 100vh; min-width: 1200px;
+  display: flex; flex-direction: column; overflow: hidden;
+  background: #fff; font-family: 'Urbanist', sans-serif;
+}
+
+/* HEADER */
+.header {
+  flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 40px; background: #fff;
+  border-bottom: 1px solid #E5E9EC;
+  box-shadow: 0px 4px 20px -4px rgba(19,64,108,0.1); z-index: 10;
+}
+.header-left  { display: flex; align-items: center; gap: 8px; }
+.wordmark     { height: 24px; width: 112.5px; object-fit: contain; display: block; }
+.header-right { display: flex; align-items: center; gap: 16px; }
+.hdr-icon-btn {
+  width: 40px; height: 40px; border: 1px solid #E5E9EC; border-radius: 50%;
+  background: #fff; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: #3A3E44; transition: background 0.15s;
+}
+.hdr-icon-btn:hover { background: #EFF6FD; }
+.user-avatar-wrap { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; }
+.user-avatar { width: 40px; height: 40px; object-fit: cover; }
+
+/* BODY */
+.body {
+  flex: 1; display: flex; overflow: hidden;
+  padding: 24px 30px 24px 28px; gap: 20px;
+}
+
+/* SIDEBAR */
+.sidebar {
+  flex: 0 0 195px; background: #053F5C; border-radius: 24px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 16px; position: relative; overflow: visible;
+}
+.nav-list { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.nav-item {
+  display: flex; align-items: center; gap: 12px; padding: 10px 16px;
+  border-radius: 24px; color: #8FA8BC; text-decoration: none;
+  font-size: 15px; font-weight: 400; width: 100%;
+  transition: color 0.15s, background 0.15s;
+}
+.nav-item:hover:not(.active) { color: rgba(255,255,255,0.8); }
+.nav-item.active {
+  background: rgba(255,255,255,0.12); backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.18); color: #fff; font-weight: 600;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+}
+.nav-icon { width: 20px; height: 20px; flex-shrink: 0; }
+.nav-label { white-space: nowrap; }
+.promo-block {
+  width: 100%; padding: 16px; border-radius: 20px;
+  display: flex; flex-direction: column; gap: 16px;
+  background: rgba(255,255,255,0.08); backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.14);
+}
+.promo-texts { display: flex; flex-direction: column; gap: 4px; width: 133px; }
+.promo-eyebrow  { margin:0; font-size:10px; color:#CDD1D8; }
+.promo-headline { margin:0; font-size:20px; font-weight:600; color:#fff; line-height:1.56; }
+.promo-body     { margin:0; font-size:14px; color:#CDD1D8; line-height:1.6; }
+.post-job-btn {
+  width:131px; height:36px; padding:0 12px; background:#FFA62B;
+  border:none; border-radius:18px; font-family:'Urbanist',sans-serif;
+  font-size:14px; font-weight:500; color:#fff; cursor:pointer;
+  display:flex; align-items:center; gap:8px; transition:background 0.15s;
+  text-decoration:none;
+}
+.post-job-btn:hover { background:#f09520; }
+.collapse-btn {
+  position:absolute; top:52px; right:-14px; width:28px; height:28px;
+  background:#fff; border:1.5px solid #E0E6EC; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; color:#053F5C; box-shadow:0 2px 8px rgba(0,0,0,0.12); z-index:20;
+}
+
+/* MAIN */
+.main {
+  flex: 1; display: flex; flex-direction: column; gap: 24px;
+  min-width: 0; overflow-y: auto; overflow-x: hidden;
+  scrollbar-width: thin; scrollbar-color: #CDD1D8 transparent;
+}
+.main::-webkit-scrollbar { width: 4px; }
+.main::-webkit-scrollbar-thumb { background: #CDD1D8; border-radius: 2px; }
+
+/* TITLE ROW */
+.title-row {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-shrink: 0;
+}
+.page-title { margin: 0; font-size: 32px; font-weight: 600; color: #0F1729; }
+.post-job-cta {
+  display: flex; align-items: center; gap: 8px;
+  height: 36px; padding: 0 16px;
+  background: #FFA62B; border: none; border-radius: 18px;
+  font-family: 'Urbanist', sans-serif; font-size: 14px; font-weight: 500; color: #fff;
+  cursor: pointer; transition: background 0.15s;
+  text-decoration: none;
+}
+.post-job-cta:hover { background: #f09520; }
+
+/* JOBS LIST */
+.jobs-list {
+  display: flex; flex-direction: column; gap: 16px; flex-shrink: 0;
+}
+
+.job-card {
+  position: relative; display: flex; align-items: center; gap: 20px;
+  padding: 16px; border: 1px solid #CDD1D8; border-radius: 24px;
+  overflow: hidden; background: #fff; text-decoration: none; color: inherit;
+  box-shadow: inset 4px 4px 8px rgba(0,110,164,0.16);
+  transition: box-shadow 0.15s;
+}
+.job-card:hover { box-shadow: inset 4px 4px 8px rgba(0,110,164,0.16), 0 2px 12px rgba(5,63,92,0.12); }
+.job-card-overlay {
+  position: absolute; inset: 0;
+  background: rgba(255,255,255,0.6); border-radius: 24px; pointer-events: none;
+}
+.job-inset-shadow {
+  position: absolute; inset: 0; pointer-events: none;
+  border-radius: inherit; box-shadow: inset 4px 4px 8px rgba(0,110,164,0.16);
+}
+
+/* Company logo */
+.job-logo-wrap {
+  position: relative; width: 64px; height: 64px; border-radius: 32px;
+  overflow: hidden; flex-shrink: 0; z-index: 1;
+}
+.job-logo { width: 100%; height: 100%; object-fit: cover; }
+
+/* Job info */
+.job-info {
+  flex: 1; display: flex; flex-direction: column; gap: 8px;
+  min-width: 0; z-index: 1;
+}
+.job-top-row {
+  display: flex; align-items: flex-start; justify-content: space-between;
+}
+.job-title-block { display: flex; flex-direction: column; gap: 4px; }
+.job-title-line  { display: flex; align-items: center; gap: 16px; }
+.job-title  { font-size: 18px; font-weight: 600; color: #0F1729; white-space: nowrap; }
+.job-salary { font-size: 16px; color: #0F1729; }
+
+/* Status badge */
+.job-status {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 24px; padding: 0 8px; border-radius: 16px;
+  font-size: 12px; font-weight: 500; border: 1px solid; white-space: nowrap;
+}
+.job-status.active   { background: #EFF6FF; border-color: #ADCCF4; color: #1D4ED8; }
+.job-status.inactive { background: #F3F5F7; border-color: #CDD1D8; color: #5D646D; }
+
+/* Three-dot menu */
+.job-menu-btn {
+  background: none; border: none; cursor: pointer; padding: 4px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 4px; transition: background 0.15s;
+}
+.job-menu-btn:hover { background: #F3F5F7; }
+
+/* Bottom row */
+.job-bottom-row {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.job-tags { display: flex; align-items: center; gap: 8px; }
+.job-tag {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 24px; padding: 0 8px; border-radius: 16px;
+  font-size: 14px; font-weight: 500; border: 1px solid;
+}
+.job-tag.remote   { background: #E8FDE9; border-color: #A2D595; color: #068C38; }
+.job-tag.fulltime { background: #FFF8E7; border-color: #FFEAB3; color: #E8A700; }
+
+.job-meta { display: flex; align-items: center; gap: 24px; }
+.job-date       { font-size: 14px; color: #6C7C93; }
+.job-applicants { font-size: 16px; font-weight: 500; color: #053F5C; }
+
+/* PAGINATION */
+.pagination-row {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-shrink: 0; padding: 4px 0;
+}
+.pag-left, .pag-right { display: flex; align-items: center; gap: 16px; }
+.pag-label { font-size: 16px; font-weight: 500; color: #3A3E44; white-space: nowrap; }
+.pag-info  { font-size: 14px; color: #5F6F84; white-space: nowrap; }
+.pag-select {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 60px; height: 32px; padding: 5px 8px;
+  background: #fff; border: 1px solid #053F5C; border-radius: 4px;
+  font-size: 16px; font-weight: 500; color: #053F5C; gap: 4px;
+}
+.pag-pages { display: flex; align-items: center; gap: 8px; }
+.pag-page {
+  width: 34px; height: 32px; border-radius: 4px; border: 1px solid #CDD1D8;
+  background: #fff; font-family: 'Urbanist', sans-serif; font-size: 16px;
+  font-weight: 600; color: #053F5C; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s;
+}
+.pag-page.active { background: #D4E7F9; border-color: #053F5C; }
+.pag-page:hover:not(.active) { background: #EFF6FD; }
+.pag-nav {
+  width: 34px; height: 32px; border-radius: 4px; border: 1px solid #CDD1D8;
+  background: #fff; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s; flex-shrink: 0;
+}
+.pag-nav.next { background: #053F5C; border-color: #053F5C; }
+.pag-nav:not(.next):hover { background: #EFF6FD; }
+.pag-nav.next:hover { background: #042f46; }
+</style>

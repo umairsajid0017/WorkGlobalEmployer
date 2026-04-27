@@ -1,0 +1,846 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+
+const bgTextureSrc = '/assets/ui/bg-texture.png';
+---
+
+<Layout title="WorkGlobal — Company Details">
+  <div class="flex flex-col bg-white" style="height:100dvh;overflow:hidden;">
+    <Header variant="welcome" />
+
+    <div style="flex:1;min-height:0;overflow:hidden;position:relative;">
+      <div style="max-width:1440px;width:100%;height:100%;margin:0 auto;position:relative;">
+
+        <!-- ══ LEFT BLUE PANEL ════════════════════════════════════════ -->
+        <div class="absolute rounded-[32px] overflow-hidden"
+             style="top:20px;bottom:20px;left:36px;width:575px;">
+          <div class="absolute inset-0 bg-[#d4e7f9]"></div>
+          <div class="absolute inset-0 overflow-hidden" style="opacity:.3;">
+            <img alt="" src={bgTextureSrc}
+                 style="position:absolute;max-width:none;width:317.34%;height:168.17%;left:-1.84%;top:-44%;" />
+          </div>
+          <div class="absolute inset-0 flex flex-col justify-between" style="padding:60px;">
+            <p class="font-urbanist font-bold text-[#053F5C] uppercase text-center"
+               style="font-size:clamp(24px,3.5vw,48px);line-height:1.15;">
+              The best match is<br />waiting for you!
+            </p>
+            <div class="flex justify-between font-urbanist font-semibold text-[#053F5C]"
+                 style="font-size:clamp(16px,1.8vw,24px);">
+              <span>Swipe</span><span>Match</span><span>Work</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ RIGHT FORM PANEL ════════════════════════════════════════ -->
+        <div class="absolute flex items-center justify-center"
+             style="top:20px;bottom:20px;left:611px;right:36px;">
+
+          <div class="flex flex-col gap-5" style="width:375px;padding:20px 0;">
+
+            <!-- Title -->
+            <div class="flex flex-col items-center gap-2 text-[#053F5C] text-center">
+              <h1 class="font-urbanist font-bold" style="font-size:36px;line-height:40px;">
+                Create Account
+              </h1>
+              <p class="font-urbanist font-semibold text-[16px] leading-[22px]">Step 5 of 5</p>
+            </div>
+
+            <!-- Section heading -->
+            <p class="font-urbanist font-semibold text-[#3A3E44] text-center"
+               style="font-size:28px;line-height:normal;">
+              Company Details
+            </p>
+
+            <!-- ── FIELDS ─────────────────────────────────────────── -->
+            <div class="flex flex-col gap-3 w-full">
+
+              <!-- Company Name -->
+              <input
+                id="f-company"
+                type="text"
+                placeholder="Company Name"
+                class="field-input w-full"
+              />
+
+              <!-- Industry dropdown -->
+              <div class="custom-select" id="sel-industry">
+                <div class="select-trigger" tabindex="0">
+                  <span class="select-value placeholder-text">Industry</span>
+                  <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M4 6l4 4 4-4" stroke="#5F6F84" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="dropdown-panel">
+                  <div class="dropdown-search-wrap">
+                    <svg class="dropdown-search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none">
+                      <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/>
+                      <path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    <input class="dropdown-search" type="text" placeholder="Search industry…" />
+                  </div>
+                  <div class="dropdown-list"></div>
+                </div>
+              </div>
+
+              <!-- Country dropdown -->
+              <div class="custom-select" id="sel-country">
+                <div class="select-trigger" tabindex="0">
+                  <span class="select-value placeholder-text">Country</span>
+                  <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M4 6l4 4 4-4" stroke="#5F6F84" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="dropdown-panel">
+                  <div class="dropdown-search-wrap">
+                    <svg class="dropdown-search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none">
+                      <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/>
+                      <path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    <input class="dropdown-search" type="text" placeholder="Search country…" />
+                  </div>
+                  <div class="dropdown-list"></div>
+                </div>
+              </div>
+
+              <!-- City dropdown -->
+              <div class="custom-select" id="sel-city">
+                <div class="select-trigger" tabindex="0">
+                  <span class="select-value placeholder-text">City</span>
+                  <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M4 6l4 4 4-4" stroke="#5F6F84" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="dropdown-panel">
+                  <div class="dropdown-search-wrap">
+                    <svg class="dropdown-search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none">
+                      <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/>
+                      <path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    <input class="dropdown-search" type="text" placeholder="Search city…" />
+                  </div>
+                  <div class="dropdown-list"></div>
+                </div>
+              </div>
+
+              <!-- Language dropdown -->
+              <div class="custom-select" id="sel-language">
+                <div class="select-trigger" tabindex="0">
+                  <span class="select-value placeholder-text">Language</span>
+                  <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M4 6l4 4 4-4" stroke="#5F6F84" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="dropdown-panel">
+                  <div class="dropdown-search-wrap">
+                    <svg class="dropdown-search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none">
+                      <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/>
+                      <path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    <input class="dropdown-search" type="text" placeholder="Search language…" />
+                  </div>
+                  <div class="dropdown-list"></div>
+                </div>
+              </div>
+
+              <!-- Phone row: country code picker + number -->
+              <div class="flex gap-2 w-full">
+
+                <!-- Country code picker -->
+                <div class="custom-select phone-code-select" id="sel-phone-code" style="width:110px;flex-shrink:0;">
+                  <div class="select-trigger" tabindex="0" style="padding:0 10px;gap:6px;">
+                    <img id="phone-flag" src="https://flagcdn.com/24x18/pk.png" alt=""
+                         style="width:24px;height:18px;border-radius:2px;object-fit:cover;flex-shrink:0;" />
+                    <span class="select-value" style="color:#3A3E44;font-size:14px;">PAK</span>
+                    <svg class="chevron" width="14" height="14" viewBox="0 0 16 16" fill="none">
+                      <path d="M4 6l4 4 4-4" stroke="#5F6F84" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                  <div class="dropdown-panel" style="width:240px;">
+                    <div class="dropdown-search-wrap">
+                      <svg class="dropdown-search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none">
+                        <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                      </svg>
+                      <input class="dropdown-search" type="text" placeholder="Search country…" />
+                    </div>
+                    <div class="dropdown-list"></div>
+                  </div>
+                </div>
+
+                <!-- Phone number input -->
+                <div class="flex-1 relative">
+                  <span id="dial-code-prefix" class="absolute font-urbanist text-[14px] text-[#3A3E44]"
+                        style="left:16px;top:50%;transform:translateY(-50%);pointer-events:none;">
+                    (+92)
+                  </span>
+                  <input
+                    id="f-phone"
+                    type="tel"
+                    inputmode="numeric"
+                    placeholder="000 0000 000"
+                    class="field-input w-full"
+                    style="padding-left:56px;"
+                  />
+                </div>
+              </div>
+
+            </div><!-- /fields -->
+
+            <!-- Next button -->
+            <button id="next-btn" disabled class="next-btn">
+              Next
+            </button>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  /* ── Field input ───────────────────────────────────────────────── */
+  .field-input {
+    height: 56px;
+    background: #F3F5F7;
+    border: 1.5px solid transparent;
+    border-radius: 16px;
+    padding: 0 20px;
+    font-family: 'Urbanist', sans-serif;
+    font-size: 16px;
+    color: #5F6F84;        /* placeholder colour */
+    outline: none;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .field-input::placeholder { color: #5F6F84; }
+  .field-input:focus { border-color: #8C95A3; }
+  .field-input.has-value { color: #3A3E44; }   /* filled → darker grey */
+
+  /* ── Custom select wrapper ─────────────────────────────────────── */
+  .custom-select {
+    position: relative;
+    width: 100%;
+  }
+
+  /* Trigger (looks like a field) */
+  .select-trigger {
+    height: 56px;
+    background: #F3F5F7;
+    border: 1.5px solid transparent;
+    border-radius: 16px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+    font-family: 'Urbanist', sans-serif;
+    font-size: 16px;
+    user-select: none;
+    transition: border-color 0.15s;
+  }
+  .select-trigger:focus,
+  .custom-select.open .select-trigger {
+    border-color: #8C95A3;
+    outline: none;
+  }
+
+  /* Placeholder vs filled text */
+  .select-value { flex: 1; }
+  .placeholder-text { color: #5F6F84; }
+  .filled-text      { color: #3A3E44; }
+
+  /* Chevron rotates when open */
+  .chevron { flex-shrink: 0; transition: transform 0.2s; }
+  .custom-select.open .chevron { transform: rotate(180deg); }
+
+  /* Dropdown panel */
+  .dropdown-panel {
+    visibility: hidden;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background: #fff;
+    border: 1px solid #E5E9EC;
+    border-radius: 20px;
+    box-shadow: 0 12px 40px rgba(5,63,92,0.14), 0 2px 8px rgba(5,63,92,0.06);
+    z-index: 100;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+    transform-origin: top center;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
+  }
+  .custom-select.open .dropdown-panel {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0s;
+  }
+
+  /* Search bar with icon */
+  .dropdown-search-wrap {
+    position: relative;
+    padding: 12px 12px 8px;
+    border-bottom: 1px solid #F0F2F5;
+  }
+  .dropdown-search-icon {
+    position: absolute;
+    left: 24px;
+    top: 50%;
+    transform: translateY(-50%) translateY(2px);
+    pointer-events: none;
+    color: #8C95A3;
+  }
+  .dropdown-search {
+    width: 100%;
+    height: 38px;
+    padding: 0 14px 0 36px;
+    border: 1.5px solid #E5E9EC;
+    border-radius: 12px;
+    font-family: 'Urbanist', sans-serif;
+    font-size: 13px;
+    color: #3A3E44;
+    background: #F8F9FA;
+    outline: none;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .dropdown-search:focus {
+    border-color: #8C95A3;
+    background: #fff;
+  }
+  .dropdown-search::placeholder { color: #AAB4BF; }
+
+  /* List container */
+  .dropdown-list {
+    max-height: 196px;
+    overflow-y: auto;
+    padding: 6px 8px 8px;
+  }
+  .dropdown-list::-webkit-scrollbar { width: 3px; }
+  .dropdown-list::-webkit-scrollbar-thumb { background: #D4E7F9; border-radius: 3px; }
+  .dropdown-list::-webkit-scrollbar-track { background: transparent; }
+
+  /* Individual option */
+  .dropdown-option {
+    padding: 9px 12px;
+    margin-bottom: 1px;
+    border-radius: 10px;
+    font-family: 'Urbanist', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #3A3E44;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.12s;
+  }
+  .dropdown-option:hover    { background: #EFF6FD; color: #053F5C; }
+  .dropdown-option.selected {
+    background: #D4E7F9;
+    color: #053F5C;
+    font-weight: 600;
+  }
+  .dropdown-option.selected::after {
+    content: '';
+    display: block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #053F5C;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+  .dropdown-option.hidden   { display: none; }
+
+  /* Empty state inside list */
+  .dropdown-empty {
+    padding: 16px 12px;
+    font-family: 'Urbanist', sans-serif;
+    font-size: 13px;
+    color: #AAB4BF;
+    text-align: center;
+    display: none;
+  }
+
+  /* "Press Enter to use …" hint row */
+  .dropdown-custom-hint {
+    margin: 4px 8px 8px;
+    padding: 8px 12px 8px 16px;
+    border-radius: 10px;
+    background: #F8F9FA;
+    font-family: 'Urbanist', sans-serif;
+    font-size: 13px;
+    color: #3A3E44;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.12s;
+  }
+  .dropdown-custom-hint:hover { background: #EFF6FD; }
+  .dropdown-custom-hint .hint-label { font-weight: 600; color: #3A3E44; }
+  .dropdown-custom-hint .hint-sub   { color: #AAB4BF; font-size: 11px; font-weight: 400; }
+
+  /* ── Phone code select tweaks ───────────────────────────────────── */
+  .phone-code-select .select-trigger {
+    border-radius: 16px;
+    justify-content: flex-start;
+  }
+
+  /* ── Next button ───────────────────────────────────────────────── */
+  .next-btn {
+    width: 100%;
+    height: 48px;
+    border: none;
+    border-radius: 24px;
+    font-family: 'Urbanist', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    color: #fff;
+    background: #8C95A3;
+    cursor: not-allowed;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .next-btn:not([disabled]) {
+    background: #053F5C;
+    cursor: pointer;
+  }
+  .next-btn:not([disabled]):hover  { background: #042e44; }
+  .next-btn:not([disabled]):active { transform: scale(0.98); }
+</style>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════
+   DATA
+═══════════════════════════════════════════════════════════════════ */
+const INDUSTRIES = [
+  'Agriculture & Farming','Automotive','Aviation & Aerospace',
+  'Banking & Financial Services','Biotechnology','Construction & Real Estate',
+  'Consulting','Consumer Goods','Defense & Security','E-Commerce',
+  'Education & Training','Energy & Utilities','Entertainment & Media',
+  'Fashion & Apparel','Food & Beverage','Government & Public Sector',
+  'Healthcare & Pharmaceuticals','Hospitality & Tourism','Human Resources',
+  'Information Technology','Insurance','Legal & Compliance',
+  'Logistics & Supply Chain','Manufacturing','Marketing & Advertising',
+  'Mining & Metals','Non-Profit & NGO','Oil & Gas','Retail',
+  'Telecommunications','Transportation','Travel',
+];
+
+const LANGUAGES = [
+  'Arabic','Bengali','Chinese (Mandarin)','Dutch','English','French',
+  'German','Hindi','Indonesian','Italian','Japanese','Korean',
+  'Malay','Persian','Polish','Portuguese','Punjabi','Russian',
+  'Spanish','Swahili','Tamil','Turkish','Urdu','Vietnamese',
+];
+
+interface CountryData {
+  name: string;
+  code: string;   // ISO2
+  dial: string;
+  flag: string;
+  cities: string[];
+}
+
+const COUNTRIES: CountryData[] = [
+  { name:'Pakistan',      code:'PK', dial:'+92',  flag:'🇵🇰',
+    cities:['Karachi','Lahore','Islamabad','Rawalpindi','Faisalabad','Multan','Peshawar','Quetta','Sialkot','Hyderabad','Gujranwala','Abbottabad','Bahawalpur','Sargodha'] },
+  { name:'United States', code:'US', dial:'+1',   flag:'🇺🇸',
+    cities:['New York','Los Angeles','Chicago','Houston','Phoenix','Philadelphia','San Antonio','San Diego','Dallas','San Jose','Austin','Jacksonville','Fort Worth','Columbus','Charlotte','Indianapolis','San Francisco','Seattle','Denver','Nashville'] },
+  { name:'United Kingdom',code:'GB', dial:'+44',  flag:'🇬🇧',
+    cities:['London','Birmingham','Manchester','Leeds','Glasgow','Liverpool','Sheffield','Edinburgh','Bristol','Leicester','Coventry','Bradford','Nottingham','Cardiff','Southampton','Oxford','Cambridge','Aberdeen','Belfast'] },
+  { name:'United Arab Emirates', code:'AE', dial:'+971', flag:'🇦🇪',
+    cities:['Dubai','Abu Dhabi','Sharjah','Ajman','Ras Al Khaimah','Fujairah','Umm Al Quwain','Al Ain'] },
+  { name:'Saudi Arabia',  code:'SA', dial:'+966', flag:'🇸🇦',
+    cities:['Riyadh','Jeddah','Mecca','Medina','Dammam','Khobar','Tabuk','Qassim','Abha','Taif'] },
+  { name:'India',         code:'IN', dial:'+91',  flag:'🇮🇳',
+    cities:['Mumbai','Delhi','Bangalore','Hyderabad','Ahmedabad','Chennai','Kolkata','Pune','Jaipur','Surat','Lucknow','Kanpur','Nagpur','Indore','Thane','Bhopal','Visakhapatnam','Patna','Vadodara','Ghaziabad'] },
+  { name:'Canada',        code:'CA', dial:'+1',   flag:'🇨🇦',
+    cities:['Toronto','Montreal','Vancouver','Calgary','Edmonton','Ottawa','Winnipeg','Quebec City','Hamilton','Brampton','Surrey','Halifax','Laval','London','Markham'] },
+  { name:'Australia',     code:'AU', dial:'+61',  flag:'🇦🇺',
+    cities:['Sydney','Melbourne','Brisbane','Perth','Adelaide','Gold Coast','Canberra','Newcastle','Wollongong','Hobart','Darwin'] },
+  { name:'Germany',       code:'DE', dial:'+49',  flag:'🇩🇪',
+    cities:['Berlin','Hamburg','Munich','Cologne','Frankfurt','Stuttgart','Düsseldorf','Dortmund','Essen','Leipzig','Bremen','Dresden','Hanover','Nuremberg'] },
+  { name:'France',        code:'FR', dial:'+33',  flag:'🇫🇷',
+    cities:['Paris','Marseille','Lyon','Toulouse','Nice','Nantes','Montpellier','Strasbourg','Bordeaux','Lille','Rennes','Reims','Le Havre','Saint-Étienne'] },
+  { name:'China',         code:'CN', dial:'+86',  flag:'🇨🇳',
+    cities:['Beijing','Shanghai','Guangzhou','Shenzhen','Chengdu','Chongqing','Tianjin','Wuhan','Xi\'an','Hangzhou','Nanjing','Shenyang','Harbin','Qingdao'] },
+  { name:'Japan',         code:'JP', dial:'+81',  flag:'🇯🇵',
+    cities:['Tokyo','Osaka','Yokohama','Nagoya','Sapporo','Kobe','Kyoto','Fukuoka','Kawasaki','Saitama','Hiroshima','Sendai'] },
+  { name:'Singapore',     code:'SG', dial:'+65',  flag:'🇸🇬',
+    cities:['Singapore'] },
+  { name:'Malaysia',      code:'MY', dial:'+60',  flag:'🇲🇾',
+    cities:['Kuala Lumpur','George Town','Ipoh','Shah Alam','Petaling Jaya','Johor Bahru','Kota Kinabalu','Kuching','Malacca'] },
+  { name:'Turkey',        code:'TR', dial:'+90',  flag:'🇹🇷',
+    cities:['Istanbul','Ankara','Izmir','Bursa','Adana','Gaziantep','Konya','Antalya','Kayseri','Mersin'] },
+  { name:'Egypt',         code:'EG', dial:'+20',  flag:'🇪🇬',
+    cities:['Cairo','Alexandria','Giza','Shubra El-Kheima','Port Said','Suez','Mansoura','Tanta','Assiut','Ismailia'] },
+  { name:'Nigeria',       code:'NG', dial:'+234', flag:'🇳🇬',
+    cities:['Lagos','Kano','Ibadan','Abuja','Port Harcourt','Benin City','Maiduguri','Zaria','Aba','Jos'] },
+  { name:'South Africa',  code:'ZA', dial:'+27',  flag:'🇿🇦',
+    cities:['Johannesburg','Cape Town','Durban','Pretoria','Port Elizabeth','Bloemfontein','East London','Nelspruit','Polokwane'] },
+  { name:'Brazil',        code:'BR', dial:'+55',  flag:'🇧🇷',
+    cities:['São Paulo','Rio de Janeiro','Brasília','Salvador','Fortaleza','Belo Horizonte','Manaus','Curitiba','Recife','Porto Alegre','Belém','Goiânia'] },
+  { name:'Mexico',        code:'MX', dial:'+52',  flag:'🇲🇽',
+    cities:['Mexico City','Guadalajara','Monterrey','Puebla','Tijuana','León','Juárez','Zapopan','Mérida','San Luis Potosí'] },
+  { name:'Spain',         code:'ES', dial:'+34',  flag:'🇪🇸',
+    cities:['Madrid','Barcelona','Valencia','Seville','Zaragoza','Málaga','Murcia','Palma','Las Palmas','Bilbao','Alicante'] },
+  { name:'Italy',         code:'IT', dial:'+39',  flag:'🇮🇹',
+    cities:['Rome','Milan','Naples','Turin','Palermo','Genoa','Bologna','Florence','Bari','Catania','Venice'] },
+  { name:'Netherlands',   code:'NL', dial:'+31',  flag:'🇳🇱',
+    cities:['Amsterdam','Rotterdam','The Hague','Utrecht','Eindhoven','Groningen','Tilburg','Almere','Breda','Nijmegen'] },
+  { name:'Qatar',         code:'QA', dial:'+974', flag:'🇶🇦',
+    cities:['Doha','Al Wakrah','Al Khor','Al Rayyan','Umm Salal','Dukhan'] },
+  { name:'Kuwait',        code:'KW', dial:'+965', flag:'🇰🇼',
+    cities:['Kuwait City','Hawalli','Salmiya','Farwaniya','Fahaheel','Jahra'] },
+  { name:'Bahrain',       code:'BH', dial:'+973', flag:'🇧🇭',
+    cities:['Manama','Riffa','Muharraq','Hamad Town','A\'ali','Isa Town'] },
+  { name:'Oman',          code:'OM', dial:'+968', flag:'🇴🇲',
+    cities:['Muscat','Salalah','Sohar','Nizwa','Sur','Ibra','Rustaq'] },
+  { name:'Jordan',        code:'JO', dial:'+962', flag:'🇯🇴',
+    cities:['Amman','Zarqa','Irbid','Aqaba','Salt','Madaba','Jerash'] },
+  { name:'Lebanon',       code:'LB', dial:'+961', flag:'🇱🇧',
+    cities:['Beirut','Tripoli','Sidon','Tyre','Jounieh','Zahlé','Baalbek'] },
+  { name:'Bangladesh',    code:'BD', dial:'+880', flag:'🇧🇩',
+    cities:['Dhaka','Chittagong','Khulna','Rajshahi','Sylhet','Comilla','Barishal','Mymensingh'] },
+  { name:'Sri Lanka',     code:'LK', dial:'+94',  flag:'🇱🇰',
+    cities:['Colombo','Kandy','Galle','Jaffna','Negombo','Batticaloa','Trincomalee'] },
+  { name:'Philippines',   code:'PH', dial:'+63',  flag:'🇵🇭',
+    cities:['Manila','Quezon City','Davao','Caloocan','Cebu City','Zamboanga','Antipolo','Taguig','Pasig','Cagayan de Oro'] },
+  { name:'Indonesia',     code:'ID', dial:'+62',  flag:'🇮🇩',
+    cities:['Jakarta','Surabaya','Bandung','Medan','Semarang','Makassar','Palembang','Tangerang','Depok','Bekasi','Yogyakarta'] },
+  { name:'Vietnam',       code:'VN', dial:'+84',  flag:'🇻🇳',
+    cities:['Ho Chi Minh City','Hanoi','Da Nang','Haiphong','Can Tho','Bien Hoa','Nha Trang','Hue'] },
+  { name:'South Korea',   code:'KR', dial:'+82',  flag:'🇰🇷',
+    cities:['Seoul','Busan','Incheon','Daegu','Daejeon','Gwangju','Suwon','Ulsan','Changwon','Seongnam'] },
+  { name:'Russia',        code:'RU', dial:'+7',   flag:'🇷🇺',
+    cities:['Moscow','Saint Petersburg','Novosibirsk','Yekaterinburg','Kazan','Nizhny Novgorod','Chelyabinsk','Samara','Omsk','Rostov-on-Don'] },
+  { name:'Ukraine',       code:'UA', dial:'+380', flag:'🇺🇦',
+    cities:['Kyiv','Kharkiv','Odessa','Dnipro','Lviv','Zaporizhzhia','Mykolaiv','Vinnytsia','Mariupol'] },
+  { name:'Poland',        code:'PL', dial:'+48',  flag:'🇵🇱',
+    cities:['Warsaw','Kraków','Łódź','Wrocław','Poznań','Gdańsk','Szczecin','Bydgoszcz','Lublin','Katowice'] },
+  { name:'Sweden',        code:'SE', dial:'+46',  flag:'🇸🇪',
+    cities:['Stockholm','Gothenburg','Malmö','Uppsala','Västerås','Örebro','Linköping','Helsingborg'] },
+  { name:'Norway',        code:'NO', dial:'+47',  flag:'🇳🇴',
+    cities:['Oslo','Bergen','Trondheim','Stavanger','Drammen','Fredrikstad','Kristiansand'] },
+  { name:'Switzerland',   code:'CH', dial:'+41',  flag:'🇨🇭',
+    cities:['Zurich','Geneva','Basel','Bern','Lausanne','Winterthur','Lucerne'] },
+  { name:'Kenya',         code:'KE', dial:'+254', flag:'🇰🇪',
+    cities:['Nairobi','Mombasa','Kisumu','Nakuru','Eldoret','Thika','Malindi'] },
+  { name:'Ghana',         code:'GH', dial:'+233', flag:'🇬🇭',
+    cities:['Accra','Kumasi','Tamale','Takoradi','Cape Coast','Obuasi'] },
+  { name:'Ethiopia',      code:'ET', dial:'+251', flag:'🇪🇹',
+    cities:['Addis Ababa','Dire Dawa','Mekelle','Gondar','Hawassa','Bahir Dar','Adama'] },
+  { name:'Morocco',       code:'MA', dial:'+212', flag:'🇲🇦',
+    cities:['Casablanca','Rabat','Fes','Marrakesh','Agadir','Tangier','Meknes','Oujda','Kenitra'] },
+  { name:'Algeria',       code:'DZ', dial:'+213', flag:'🇩🇿',
+    cities:['Algiers','Oran','Constantine','Annaba','Blida','Batna','Djelfa','Sétif'] },
+  { name:'Argentina',     code:'AR', dial:'+54',  flag:'🇦🇷',
+    cities:['Buenos Aires','Córdoba','Rosario','Mendoza','La Plata','Tucumán','Mar del Plata','Salta'] },
+  { name:'Chile',         code:'CL', dial:'+56',  flag:'🇨🇱',
+    cities:['Santiago','Valparaíso','Concepción','La Serena','Antofagasta','Temuco','Iquique','Rancagua'] },
+  { name:'Colombia',      code:'CO', dial:'+57',  flag:'🇨🇴',
+    cities:['Bogotá','Medellín','Cali','Barranquilla','Cartagena','Cúcuta','Bucaramanga','Pereira'] },
+  { name:'Peru',          code:'PE', dial:'+51',  flag:'🇵🇪',
+    cities:['Lima','Arequipa','Trujillo','Chiclayo','Iquitos','Piura','Cusco','Chimbote'] },
+  { name:'New Zealand',   code:'NZ', dial:'+64',  flag:'🇳🇿',
+    cities:['Auckland','Wellington','Christchurch','Hamilton','Tauranga','Napier','Dunedin','Palmerston North'] },
+];
+
+/* ═══════════════════════════════════════════════════════════════════
+   BOOTSTRAP
+═══════════════════════════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', () => {
+  const nextBtn = document.getElementById('next-btn') as HTMLButtonElement;
+  const companyInput = document.getElementById('f-company') as HTMLInputElement;
+  const phoneInput   = document.getElementById('f-phone')   as HTMLInputElement;
+  const dialPrefix   = document.getElementById('dial-code-prefix')!;
+  const phoneFlag    = document.getElementById('phone-flag')!;
+
+  let selectedCountry: CountryData | null = null;
+
+  /* ── text inputs → darker text when filled ──────────────────── */
+  [companyInput, phoneInput].forEach(inp => {
+    inp.addEventListener('input', () => {
+      inp.classList.toggle('has-value', inp.value.trim().length > 0);
+      syncNext();
+    });
+  });
+
+  /* ── Build a custom-select ───────────────────────────────────── */
+  type SelectOption = { label: string; value: string; prefix?: string; flagCode?: string };
+
+  function buildSelect(
+    id: string,
+    options: SelectOption[],
+    onChange?: (val: string) => void,
+    freeText = false
+  ) {
+    const wrap    = document.getElementById(id)!;
+    const trigger = wrap.querySelector<HTMLElement>('.select-trigger')!;
+    const valueEl = wrap.querySelector<HTMLElement>('.select-value')!;
+    const panel   = wrap.querySelector<HTMLElement>('.dropdown-panel')!;
+    const search  = wrap.querySelector<HTMLInputElement>('.dropdown-search')!;
+    const list    = wrap.querySelector<HTMLElement>('.dropdown-list')!;
+
+    let currentValue = '';
+
+    /* render options + optional free-text hint */
+    function renderOptions(opts: SelectOption[]) {
+      list.innerHTML = '';
+
+      // remove old hint if present
+      panel.querySelector('.dropdown-custom-hint')?.remove();
+
+      const q = search.value.trim();
+
+      if (opts.length === 0 && !freeText) {
+        list.innerHTML = '<div class="dropdown-empty" style="display:block;">No results</div>';
+      } else {
+        opts.forEach(opt => {
+          const div = document.createElement('div');
+          div.className = 'dropdown-option' + (opt.value === currentValue ? ' selected' : '');
+          div.dataset.value = opt.value;
+          if (opt.flagCode) {
+            const flag = document.createElement('img');
+            flag.src = `https://flagcdn.com/24x18/${opt.flagCode}.png`;
+            flag.alt = '';
+            flag.style.cssText = 'width:22px;height:16px;border-radius:2px;object-fit:cover;flex-shrink:0;display:inline-block;vertical-align:middle;';
+            div.appendChild(flag);
+          }
+          const label = document.createElement('span');
+          label.textContent = opt.label;
+          div.appendChild(label);
+          div.addEventListener('click', () => selectOption(opt));
+          list.appendChild(div);
+        });
+      }
+
+      /* show "Press Enter to use …" hint when typing and no exact match */
+      if (freeText && q) {
+        const exactMatch = options.some(o => o.label.toLowerCase() === q.toLowerCase());
+        if (!exactMatch) {
+          const hint = document.createElement('div');
+          hint.className = 'dropdown-custom-hint';
+          hint.innerHTML = `<span class="hint-label">"${q}"</span><span class="hint-sub">&nbsp;— press Enter to use</span>`;
+          hint.addEventListener('click', () => commitCustom(q));
+          panel.appendChild(hint);
+        }
+      }
+
+      if (opts.length === 0 && freeText && !q) {
+        list.innerHTML = '<div class="dropdown-empty" style="display:block;">Start typing to search or add</div>';
+      }
+    }
+
+    function filterOptions() {
+      const q = search.value.trim().toLowerCase();
+      const filtered = q ? options.filter(o => o.label.toLowerCase().includes(q)) : options;
+      renderOptions(filtered);
+    }
+
+    function selectOption(opt: SelectOption) {
+      currentValue = opt.value;
+      valueEl.textContent = opt.label;
+      valueEl.classList.remove('placeholder-text');
+      valueEl.classList.add('filled-text');
+      closePanel();
+      onChange?.(opt.value);
+      syncNext();
+    }
+
+    function commitCustom(text: string) {
+      if (!text.trim()) return;
+      const label = text.trim();
+      currentValue = label;
+      valueEl.textContent = label;
+      valueEl.classList.remove('placeholder-text');
+      valueEl.classList.add('filled-text');
+      closePanel();
+      syncNext();
+    }
+
+    function openPanel() {
+      document.querySelectorAll('.custom-select.open').forEach(el => {
+        if (el !== wrap) el.classList.remove('open');
+      });
+      wrap.classList.add('open');
+      search.value = '';
+      renderOptions(options);
+      search.focus();
+    }
+
+    function closePanel() {
+      wrap.classList.remove('open');
+      panel.querySelector('.dropdown-custom-hint')?.remove();
+    }
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      wrap.classList.contains('open') ? closePanel() : openPanel();
+    });
+    trigger.addEventListener('keydown', (e: KeyboardEvent) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPanel(); }
+      if (e.key === 'Escape') closePanel();
+    });
+    search.addEventListener('input', filterOptions);
+    search.addEventListener('click', e => e.stopPropagation());
+    search.addEventListener('keydown', (e: KeyboardEvent) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const q = search.value.trim();
+        if (!q) return;
+        // if there's exactly one filtered match, select it
+        const filtered = options.filter(o => o.label.toLowerCase().includes(q.toLowerCase()));
+        if (filtered.length === 1) {
+          selectOption(filtered[0]);
+        } else if (freeText) {
+          commitCustom(q);
+        }
+      }
+      if (e.key === 'Escape') closePanel();
+    });
+
+    renderOptions(options);
+
+    return {
+      getValue: () => currentValue,
+      setOptions: (opts: SelectOption[]) => {
+        options = opts;
+        currentValue = '';
+        valueEl.textContent = wrap.dataset.placeholder || 'City';
+        valueEl.classList.add('placeholder-text');
+        valueEl.classList.remove('filled-text');
+        renderOptions(opts);
+      },
+    };
+  }
+
+  /* ── Phone code select (special: shows flag + code in trigger) ── */
+  function buildPhoneSelect() {
+    const wrap    = document.getElementById('sel-phone-code')!;
+    const trigger = wrap.querySelector<HTMLElement>('.select-trigger')!;
+    const codeEl  = trigger.querySelector<HTMLElement>('.select-value')!;
+    const panel   = wrap.querySelector<HTMLElement>('.dropdown-panel')!;
+    const search  = wrap.querySelector<HTMLInputElement>('.dropdown-search')!;
+    const list    = wrap.querySelector<HTMLElement>('.dropdown-list')!;
+
+    let phoneCountries = [...COUNTRIES].sort((a,b)=>a.name.localeCompare(b.name));
+
+    function renderOptions(arr: CountryData[]) {
+      list.innerHTML = '';
+      if (arr.length === 0) {
+        list.innerHTML = '<div class="dropdown-empty" style="display:block;">No results</div>';
+        return;
+      }
+      arr.forEach(c => {
+        const div = document.createElement('div');
+        div.className = 'dropdown-option';
+        const flagImg = document.createElement('img');
+        flagImg.src = `https://flagcdn.com/24x18/${c.code.toLowerCase()}.png`;
+        flagImg.alt = '';
+        flagImg.style.cssText = 'width:22px;height:16px;border-radius:2px;object-fit:cover;flex-shrink:0;display:inline-block;vertical-align:middle;';
+        const nameSpan = document.createElement('span');
+        nameSpan.textContent = c.name;
+        const dialSpan = document.createElement('span');
+        dialSpan.style.cssText = 'margin-left:auto;color:#8C95A3;font-size:13px;';
+        dialSpan.textContent = c.dial;
+        div.appendChild(flagImg);
+        div.appendChild(nameSpan);
+        div.appendChild(dialSpan);
+        div.addEventListener('click', () => {
+          (phoneFlag as HTMLImageElement).src = `https://flagcdn.com/24x18/${c.code.toLowerCase()}.png`;
+          codeEl.textContent     = c.code;
+          dialPrefix.textContent = `(${c.dial})`;
+          // adjust phone input left padding based on dial code length
+          const px = 16 + dialPrefix.offsetWidth + 8;
+          phoneInput.style.paddingLeft = px + 'px';
+          wrap.classList.remove('open');
+        });
+        list.appendChild(div);
+      });
+    }
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      document.querySelectorAll('.custom-select.open').forEach(el => {
+        if (el !== wrap) el.classList.remove('open');
+      });
+      wrap.classList.toggle('open');
+      if (wrap.classList.contains('open')) {
+        search.value = '';
+        renderOptions(phoneCountries);
+        search.focus();
+      }
+    });
+
+    search.addEventListener('input', () => {
+      const q = search.value.toLowerCase();
+      const filtered = q ? phoneCountries.filter(c =>
+        c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q) || c.dial.includes(q)
+      ) : phoneCountries;
+      renderOptions(filtered);
+    });
+    search.addEventListener('click', e => e.stopPropagation());
+
+    renderOptions(phoneCountries);
+  }
+
+  /* ── Instantiate all selects ─────────────────────────────────── */
+  const industryOpts = INDUSTRIES.map(i => ({ label: i, value: i }));
+  const countryOpts  = [...COUNTRIES].sort((a,b)=>a.name.localeCompare(b.name))
+                        .map(c => ({ label: c.name, value: c.code, flagCode: c.code.toLowerCase() }));
+  const languageOpts = LANGUAGES.map(l => ({ label: l, value: l }));
+
+  const selIndustry = buildSelect('sel-industry', industryOpts, undefined, true);
+
+  const citySelect = buildSelect('sel-city', [], undefined, true);
+  (document.getElementById('sel-city')! as HTMLElement).dataset.placeholder = 'City';
+
+  const selCountry = buildSelect('sel-country', countryOpts, (code) => {
+    const country = COUNTRIES.find(c => c.code === code);
+    selectedCountry = country || null;
+    const cityOpts = country
+      ? country.cities.map(ci => ({ label: ci, value: ci }))
+      : [];
+    citySelect.setOptions(cityOpts);
+  });
+
+  const selLanguage = buildSelect('sel-language', languageOpts, undefined, true);
+
+  buildPhoneSelect();
+
+  /* Adjust phone input padding after render */
+  requestAnimationFrame(() => {
+    const px = 16 + (document.getElementById('dial-code-prefix')?.offsetWidth ?? 36) + 8;
+    phoneInput.style.paddingLeft = px + 'px';
+  });
+
+  /* ── Close dropdowns on outside click ───────────────────────── */
+  document.addEventListener('click', () => {
+    document.querySelectorAll('.custom-select.open').forEach(el => el.classList.remove('open'));
+  });
+
+  /* ── Form validation ─────────────────────────────────────────── */
+  function syncNext() {
+    const allFilled =
+      companyInput.value.trim() !== '' &&
+      selIndustry.getValue()    !== '' &&
+      selCountry.getValue()     !== '' &&
+      citySelect.getValue()     !== '' &&
+      selLanguage.getValue()    !== '' &&
+      phoneInput.value.trim()   !== '';
+    nextBtn.disabled = !allFilled;
+  }
+
+  nextBtn.addEventListener('click', () => {
+    if (!nextBtn.disabled) window.location.href = '/loading';
+  });
+});
+</script>
